@@ -11,7 +11,7 @@
 ## Wiki 
 
 - [Getting Started](/Divine-Star-Software/DivineVoxelEngine/wiki/Getting-Started)
-- [Importing and Initializing](Divine-Star-Software/DivineVoxelEngine/wiki/Importing-and-Initializing)
+- [Importing and Initializing](/Divine-Star-Software/DivineVoxelEngine/wiki/Importing-and-Initializing)
 - Register Textures
 - Register Voxel Shapes
 - Register Voxels
