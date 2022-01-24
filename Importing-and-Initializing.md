@@ -43,7 +43,7 @@ const DVEW = new DivineVoxelEngineWorld(self as any);
 //register your textures
 //register your voxels
 
-//on init donoe function
+//on init done function
 const start = () => {
 }
 
@@ -65,7 +65,7 @@ import { DivineVoxelEngineBuilder } from "../../../out/Builder/DivineVoxelEngine
 
 const DVEB = new DivineVoxelEngineBuilder();
 
-//register custom shapes
+//register your custom shapes
 
 DVEB.$INIT((self as any));
 ```
