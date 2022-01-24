@@ -1,0 +1,109 @@
+To create a voxel you must create a class that implements the VoxelInterface. 
+
+Note that in this example class the functions getUVS, getAO, and getLight are used. This will soon be removed and the process function will be the only one called. But the idea will be the same. 
+```ts
+import type {
+ VoxelAOCalcData,
+ VoxelData,
+ VoxelInteface,
+ VoxelLightCalcData,
+ VoxelProcessData,
+} from "../../../../out/Meta/World/Voxels/Voxel.types";
+import type { VoxelHelperInterface } from "../../../../out/Meta/World/Voxels/VoxelHelper.interface";
+
+export class DebugBox implements VoxelInteface {
+ constructor(public voxelHelper: VoxelHelperInterface) {}
+ data = <VoxelData>{
+  name: "Debug Box",
+  shapeId: "Box",
+  id: "dve:debugbox",
+  substance: "solid",
+  defaultState: ["dve:debugbox", 0],
+ };
+ trueShapeId = 0;
+ hooks = {};
+ getShapeId(voxelData: any[]): number {
+  return this.trueShapeId;
+ }
+ getUVs(
+  uvs: number[],
+  chunkX: number,
+  chunkZ: number,
+  voxelExposedFaceEncodedBit: number,
+  voxelData: any[]
+ ): void {
+  let topUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "debug",
+   "top"
+  );
+  let bottomUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "debug",
+   "bottom"
+  );
+  let northUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "debug",
+   "north"
+  );
+  let southUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "debug",
+   "south"
+  );
+  let eastUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "debug",
+   "east"
+  );
+  let westUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "debug",
+   "west"
+  );
+
+  if (this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "top")) {
+   uvs.push(topUV);
+  }
+  if (
+   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "bottom")
+  ) {
+   uvs.push(bottomUV);
+  }
+  if (
+   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "east")
+  ) {
+   uvs.push(eastUV);
+  }
+  if (
+   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "west")
+  ) {
+   uvs.push(westUV);
+  }
+  if (
+   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "south")
+  ) {
+   uvs.push(southUV);
+  }
+  if (
+   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "north")
+  ) {
+   uvs.push(northUV);
+  }
+ }
+
+ getAO(data: VoxelAOCalcData): void {
+  this.voxelHelper.calculateVoxelAO(data, this);
+ }
+
+ getLight(data: VoxelLightCalcData): void {
+  this.voxelHelper.calculateVoxelLight(data, this);
+ }
+
+
+ process(data: VoxelProcessData): void {
+ }
+}
+
+```
