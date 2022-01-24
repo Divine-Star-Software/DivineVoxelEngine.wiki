@@ -10,7 +10,7 @@
 
 ## Wiki 
 
-- Getting Started
+- [Getting Started](/Getting-Started)
 - Importing and Initializing
 - Register Textures
 - Register Voxel Shapes
