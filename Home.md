@@ -30,16 +30,24 @@ You can look through the code in the **TestWords** folder to start to get an ide
 - [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
 - Use Textures
 ### Voxels
+- What is are voxels?
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
 - Use Voxels
+### Voxel Palettes 
+- What is a voxel palette?
+- Use a global voxel palette.
+- Create and use a per chunk voxel palette.
 ### Chunks
+- What is a chunk?
 - Create Chunks
 - Build Chunks
 ### World Data
+- What is World Data?
 - Populating the world data.
 - Updating the world data.
 ### Voxel Shapes
+- What are voxel shapes?
 - Create Custom Voxel Shape
 - Register Custom Voxel Shapes
 - Use Custom Voxel Shapes
