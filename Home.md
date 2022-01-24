@@ -10,7 +10,7 @@
 
 ## Wiki 
 
-This wiki is still in development Stuff will keep changing. 
+This wiki is still in development and not finished. 
 
 To just test things download the repo and run:
 
