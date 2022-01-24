@@ -14,6 +14,7 @@
 - [Importing and Initializing](/Divine-Star-Software/DivineVoxelEngine/wiki/Importing-and-Initializing)
 - [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
 - Register Voxel Shapes
-- Register Voxels
+- [Create Voxels]()
+- [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
 - Create Chunks
 - Build Chunks
