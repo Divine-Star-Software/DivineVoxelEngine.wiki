@@ -23,4 +23,6 @@
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
 ### Other
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
+- [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
 - [Research](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
+- [Contributions & Code Style Guide](/Divine-Star-Software/DivineVoxelEngine/wiki/Contributions-&-Code-Style-Guide)
