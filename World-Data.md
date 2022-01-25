@@ -1,0 +1,18 @@
+The **WorldData** class is very important because it holds all of the data for the chunks of the world. 
+
+It has two important functions called getData and setData:
+
+```ts
+DVEW.worldData.getData(x,y,z);
+DVEW.worldData.setData(x,y,z,[-1,0,0b1111111111111111])
+```
+
+With them, you can add and access voxel data anywhere without worrying about the relative position. 
+
+But given a chunk X,Y, and Z the actual positon of a voxel is defined as:
+
+```ts
+const trueX = voxelRelativePosition.x + ChunkX;
+const trueY = voxelRelativePosition.y + ChunkY;
+const trueZ = voxelRelativePosition.z + ChunkZ;
+```
