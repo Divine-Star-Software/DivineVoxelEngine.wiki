@@ -31,7 +31,18 @@ VoxelProcess data is defined as:
 | y | The current y position relative to the chunk. |
 | z | The current z position relative to the chunk. |
 
+In the process function, the UVS for each face that will be represented must be added to the UV template. 
+To run the default sun light, AO shading, color, and RGB lighting run:
+```ts
+  this.voxelHelper.processVoxelLight(data, this);
+```
 
+Also in the process function, you must provide the current shape id for the voxel. To pass it the default id just do:
+```ts
+  data.shapeTemplate.push(this.trueShapeId);
+```
+
+If you want to override them you must push data onto the correct templates. 
 
 Here is an example voxel:
 ```ts
