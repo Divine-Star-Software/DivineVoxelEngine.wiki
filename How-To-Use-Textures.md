@@ -17,7 +17,8 @@ await DVE.$INIT({
 The main engine also has a **reStart** function which you can pass the same options (minus the worker info) to change the size of textures and other things on the fly.
 
 
-Then you must create your textures and store each of them in a folder. The name of the folder must be its id. 
+
+After all of that, you must create your textures and store each of them in a folder. The name of the folder must be its id. 
 
 Please see [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures) for more info.
 
