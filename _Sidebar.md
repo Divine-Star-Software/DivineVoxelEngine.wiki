@@ -8,11 +8,7 @@
 - [What are voxels?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxels)
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
-- Use Voxels
-### Voxel Palettes 
-- What is a voxel palette?
-- Use a global voxel palette.
-- Create and use a per chunk voxel palette.
+- [Use Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Voxels)
 ### Chunks
 - What is a chunk?
 - Create Chunks
