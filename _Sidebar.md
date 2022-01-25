@@ -15,7 +15,7 @@
 - [Build Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Build--Chunks)
 ### World Generation
 - [World Data](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Data)
-- [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/Build--Chunks)
+- [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Generation-Helper)
 ### Voxel Shapes
 - What are voxel shapes?
 - Create Custom Voxel Shape
