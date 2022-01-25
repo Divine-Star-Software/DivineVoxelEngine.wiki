@@ -10,9 +10,9 @@
 
 ## Wiki 
 
-This wiki is still in development and not finished. 
+The best way to learn how to use the engine is to check out the examples in the **TestWolrds** folder.
 
-To just test things download the repo and run:
+To just test things download a stable release and run:
 
 ```console
 npm i -S
