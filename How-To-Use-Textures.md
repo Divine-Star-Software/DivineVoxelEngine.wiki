@@ -16,7 +16,8 @@ After your textures are registered you can access the actual UV information from
   );
 ```
 
-You have to populate the UV template for the given chunk in the voxel process function: 
+You have to populate the UV template for the given chunk in each voxel process function. 
+Here is an example:
 ```ts
  process(data: VoxelProcessData): void {
   let topUV = this.voxelHelper.textureManager.getTextureUV(
