@@ -2,9 +2,24 @@ In order to use textures, you must follow some guidelines.
 
 Each texture must be the same width and height. That is the limitation of the 2d Texture Array buffer. 
 
+To set the width and height for your textures you can pass this to the $INIT function for the main engine:
+```ts
+await DVE.$INIT({
+ worldWorkerPath: "../../../js/World1/World/index.js",
+ builderWorkerPath: "../../../js/Shared/Builder/builder.js",
+ fluidBuilderWorkerPath: "../../../js/Shared/FluidBuilder/fluidbuilder.js",
+ textureOptions : {
+     width : 32,
+     height : 32
+ }
+});
+```
+The main engine also has a **reStart** function which you can pass the same options (minus the worker info) to change the size of textures and other things on the fly.
+
+
 Then you must create your textures and store each of them in a folder. The name of the folder must be its id. 
 
-Please see [Register Textures]((/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures) for more info.
+Please see [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures) for more info.
 
 After your textures are registered you can access the actual UV information from within each voxel. 
 
