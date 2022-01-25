@@ -9,7 +9,7 @@ DVEW.worldData.setData(x,y,z,[-1,0,0b1111111111111111])
 
 With them, you can add and access voxel data anywhere without worrying about the relative position. 
 
-But given a chunk X,Y, and Z the actual positon of a voxel is defined as:
+But given a chunk X, Y, and Z the actual positon of a voxel is defined as:
 
 ```ts
 const trueX = voxelRelativePosition.x + ChunkX;
