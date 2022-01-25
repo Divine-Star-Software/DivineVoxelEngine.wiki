@@ -1,108 +1,87 @@
 To create a voxel you must create a class that implements the VoxelInterface. 
 
-Note that in this example class the functions getUVS, getAO, and getLight are used. This will soon be removed and the process function will be the only one called. But the idea will be the same. 
+Here is an example:
 ```ts
 import type {
- VoxelAOCalcData,
  VoxelData,
  VoxelInteface,
- VoxelLightCalcData,
  VoxelProcessData,
 } from "../../../../out/Meta/World/Voxels/Voxel.types";
 import type { VoxelHelperInterface } from "../../../../out/Meta/World/Voxels/VoxelHelper.interface";
 
-export class DebugBox implements VoxelInteface {
- constructor(public voxelHelper: VoxelHelperInterface) {}
+export class Dreamestone implements VoxelInteface {
+ topUV: number;
+ bottomUV: number;
+ sideUV: number;
+
  data = <VoxelData>{
-  name: "Debug Box",
+  name: "Dream Stone",
   shapeId: "Box",
-  id: "dve:debugbox",
+  id: "dve:dreamstone",
   substance: "solid",
-  defaultState: ["dve:debugbox", 0],
+  defaultState: ["dve:dreamstone", 0],
  };
- trueShapeId = 0;
  hooks = {};
- getShapeId(voxelData: any[]): number {
-  return this.trueShapeId;
- }
- getUVs(
-  uvs: number[],
-  chunkX: number,
-  chunkZ: number,
-  voxelExposedFaceEncodedBit: number,
-  voxelData: any[]
- ): void {
-  let topUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "debug",
-   "top"
-  );
-  let bottomUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "debug",
-   "bottom"
-  );
-  let northUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "debug",
-   "north"
-  );
-  let southUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "debug",
-   "south"
-  );
-  let eastUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "debug",
-   "east"
-  );
-  let westUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "debug",
-   "west"
-  );
+ trueShapeId = 0;
 
-  if (this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "top")) {
-   uvs.push(topUV);
-  }
-  if (
-   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "bottom")
-  ) {
-   uvs.push(bottomUV);
-  }
-  if (
-   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "east")
-  ) {
-   uvs.push(eastUV);
-  }
-  if (
-   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "west")
-  ) {
-   uvs.push(westUV);
-  }
-  if (
-   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "south")
-  ) {
-   uvs.push(southUV);
-  }
-  if (
-   this.voxelHelper.util.isFaceExposexd(voxelExposedFaceEncodedBit, "north")
-  ) {
-   uvs.push(northUV);
-  }
- }
-
- getAO(data: VoxelAOCalcData): void {
-  this.voxelHelper.calculateVoxelAO(data, this);
- }
-
- getLight(data: VoxelLightCalcData): void {
-  this.voxelHelper.calculateVoxelLight(data, this);
+ constructor(public voxelHelper: VoxelHelperInterface) {
+  this.topUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "dreamstone",
+   "grassy-top"
+  );
+  this.bottomUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "dreamstone"
+  );
+  this.sideUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "dreamstone",
+   "grassy-side"
+  );
  }
 
 
  process(data: VoxelProcessData): void {
+  let topUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "dreamstone",
+   "grassy-top"
+  );
+  let bottomUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "dreamstone"
+  );
+  let sideUV = this.voxelHelper.textureManager.getTextureUV(
+   "solid",
+   "dreamstone",
+   "grassy-side"
+  );
+
+  if (data.exposedFaces[0]) {
+   data.uvTemplate.push(topUV);
+  } else {
+   sideUV = bottomUV;
+  }
+  if (data.exposedFaces[1]) {
+   data.uvTemplate.push(bottomUV);
+  }
+  if (data.exposedFaces[2]) {
+   data.uvTemplate.push(sideUV);
+  }
+  if (data.exposedFaces[3]) {
+   data.uvTemplate.push(sideUV);
+  }
+  if (data.exposedFaces[4]) {
+   data.uvTemplate.push(sideUV);
+  }
+  if (data.exposedFaces[5]) {
+   data.uvTemplate.push(sideUV);
+  }
+  
+  data.shapeTemplate.push(this.trueShapeId);
+  this.voxelHelper.processVoxelLight(data, this);
+  return;
  }
 }
 
