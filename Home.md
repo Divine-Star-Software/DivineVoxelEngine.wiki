@@ -43,6 +43,7 @@ To change the example world go into **app/index.html** and change the file impor
 - [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Generation-Helper)
 ### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
+- [Built-In Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Built-In-Voxel-Shapes)
 - [Create Custom Voxel Shape](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Custom-Voxel-Shape)
 - [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
