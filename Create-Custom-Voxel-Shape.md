@@ -1,6 +1,6 @@
-To make a custom voxel shape you must first a class that implements the **VoxelShapeInterface**.
+To make a custom voxel shape you must first make a class that implements the **VoxelShapeInterface**.
 
-It only has one function called **addToChunkMesh**. The function takes this data:
+It only has one function called **addToChunkMesh** that needs to be implemented. The function takes this data:
 
 | Property | Info |
 | --- | --- |
@@ -25,11 +25,17 @@ It only has one function called **addToChunkMesh**. The function takes this data
 | aoIndex| The current index of the aoTemplate. | 
 | position | An object that has the x, y, and x of the voxel. |
 
-The function must return an object with these properities: 
+The function is called in a loop that builds each chunk mesh. You have direct access to update the data of the mesh based on the template data. 
+
+The **ShapeHelper** class has some functions to do the default calculations for RGB light, sun-light, colors, and AO.
+
+The function must return an object with the new indexes for the mesh indices and template indexes. 
+
+The return data type is as follows:
 
 | Property | Info |
 | --- | --- |
-| newIndicieIndex | The new index for the indicies of the whole chunk mesh. | 
+| newIndicieIndex | The new index for the indices of the whole chunk mesh. | 
 | newUVTemplateIndex | The new index for the uv template of the whole chunk mesh. | 
 | newColorIndex | The new index for the color template of the whole chunk mesh. | 
 | newRGBLightIndex | The new index for the RGB light color template of the whole chunk mesh. | 
