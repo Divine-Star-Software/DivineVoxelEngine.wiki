@@ -24,23 +24,7 @@ export class Dreamestone implements VoxelInteface {
  hooks = {};
  trueShapeId = 0;
 
- constructor(public voxelHelper: VoxelHelperInterface) {
-  this.topUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "dreamstone",
-   "grassy-top"
-  );
-  this.bottomUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "dreamstone"
-  );
-  this.sideUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "dreamstone",
-   "grassy-side"
-  );
- }
-
+ constructor(public voxelHelper: VoxelHelperInterface) {}
 
  process(data: VoxelProcessData): void {
   let topUV = this.voxelHelper.textureManager.getTextureUV(
@@ -78,11 +62,12 @@ export class Dreamestone implements VoxelInteface {
   if (data.exposedFaces[5]) {
    data.uvTemplate.push(sideUV);
   }
-  
+
   data.shapeTemplate.push(this.trueShapeId);
   this.voxelHelper.processVoxelLight(data, this);
   return;
  }
 }
+
 
 ```
