@@ -4,6 +4,7 @@
 ### Set Up
 - [Getting Started](/Divine-Star-Software/DivineVoxelEngine/wiki/Getting-Started)
 - [Importing and Initializing](/Divine-Star-Software/DivineVoxelEngine/wiki/Importing-and-Initializing)
+- [Getting Started](/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
 ### Textures
 - [How do I use textures?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
 - [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
