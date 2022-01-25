@@ -22,8 +22,12 @@ const trueZ = voxelRelativePosition.z + ChunkZ;
 To get and set chunks you can do:
 
 ```ts
+//set
 DVEW.worldData.setChunk(x, y, z, chunkData);
+//get
 const otherChunk = DVEW.worldData.getChunk(x, y, z);
+//remove
+DVEW.worldData.removeChunk(x, y, z);
 ```
 
 ### Add or Remove Voxels
