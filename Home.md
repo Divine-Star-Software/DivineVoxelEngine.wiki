@@ -21,7 +21,6 @@ npm run start
 This will install the needed dependencies and start an Electron app with an example world. 
 To change the example world go into **app/index.html** and change the file imported from the TestWorld folder.
 
-You can look through the code in the **TestWords** folder to start to get an idea of how to  use it.
 
 ### Set Up
 - [Getting Started](/Divine-Star-Software/DivineVoxelEngine/wiki/Getting-Started)
