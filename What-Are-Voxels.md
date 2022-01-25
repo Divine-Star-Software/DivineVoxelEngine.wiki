@@ -9,3 +9,23 @@ Voxels in this engine are stored in a 3D array as an array of numbers. They one 
 Each voxel in the engine is first created as an object then its id and states are mapped to a number either on a global or per-chunk level. 
 The numbers are then used to populate the chunk data.  
 
+## Voxel Substances
+
+The engine categorizes voxels into four substances. Them being:
+| Substance | Info | 
+| --- | --- |
+| solid | A solid object. |
+| transparent | A see-through solid object. |
+| fluid | Any fluid-like object. |
+| magma | Any magma-like object. |
+| flora | Any plant-life-like object. |
+
+Solid and transparent voxels are combined into the same mesh per chunk. 
+
+Fluid, magma, and flora voxels have their own mesh. Flora and magma meshes have a per chunk mesh.
+
+While the fluid voxel type is combined into one mesh for the whole world. 
+
+The voxel substances are also used to calculate exactly which face is exposed. So, for instance, flora voxels don't get culled when next to a solid one.
+
+
