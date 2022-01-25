@@ -10,10 +10,6 @@ import type {
 import type { VoxelHelperInterface } from "../../../../out/Meta/World/Voxels/VoxelHelper.interface";
 
 export class Dreamestone implements VoxelInteface {
- topUV: number;
- bottomUV: number;
- sideUV: number;
-
  data = <VoxelData>{
   name: "Dream Stone",
   shapeId: "Box",
