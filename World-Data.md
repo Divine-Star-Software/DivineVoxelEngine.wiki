@@ -16,3 +16,12 @@ const trueX = voxelRelativePosition.x + ChunkX;
 const trueY = voxelRelativePosition.y + ChunkY;
 const trueZ = voxelRelativePosition.z + ChunkZ;
 ```
+
+### Chunks
+
+To get and set chunks you can do:
+
+```ts
+DVEW.worldData.setChunk(x, y, z, chunkData);
+DVEW.worldData.getChunk(x, y, z);
+```
