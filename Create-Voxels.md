@@ -11,6 +11,7 @@ The data is defined as:
 | shapeId | The string id of the default shape of the voxel. |  
 | substance | The voxel substance type. |
 | defaultState | The default state information for voxel palettes. |  
+| states | An array of state information. This is not required. |  
 
 All voxels must have a process function which is passed VoxelProccessData. 
 
