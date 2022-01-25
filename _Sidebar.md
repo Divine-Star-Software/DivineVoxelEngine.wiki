@@ -13,10 +13,9 @@
 - [What is a chunk?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
 - [Create Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Chunks)
 - [Build Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Build--Chunks)
-### World Data
-- What is World Data?
-- Populating the world data.
-- Updating the world data.
+### World Generation
+- [World Data](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Data)
+- [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/Build--Chunks)
 ### Voxel Shapes
 - What are voxel shapes?
 - Create Custom Voxel Shape
