@@ -17,7 +17,7 @@
 - [World Data](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Data)
 - [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Generation-Helper)
 ### Voxel Shapes
-- What are voxel shapes?
+- [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
 - Create Custom Voxel Shape
 - Register Custom Voxel Shapes
 - Use Custom Voxel Shapes
