@@ -12,4 +12,4 @@ A chunk as an object has these properties:
 | heightMap | A 2d array of numbers that define the chunks height map. |
 | isEmpty | Used to define an empty chunk. |
 
-To see more about creating and updating a chunk please see [Create Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Chunks)
+To see more about creating and updating a chunk please see [Create Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Chunks).
