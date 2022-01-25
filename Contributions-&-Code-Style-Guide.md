@@ -1,5 +1,3 @@
-# Code Style and Contributions
-
 In case anyone wants to contribute to the project here are the guidelines:
 
 ## Contributions
