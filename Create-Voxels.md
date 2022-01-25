@@ -1,6 +1,39 @@
 To create a voxel you must create a class that implements the VoxelInterface. 
 
-Here is an example:
+
+All voxels must have VoxelData attached to them. 
+
+The data is defined as:
+|Property| Info|
+|---|---|
+| name | The full name of the voxel |
+| id |  The id of the voxel. |
+| shapeId | The string id of the default shape of the voxel. |  
+| substance | The voxel substance type. |
+| defaultState | The default state information for voxel palettes. |  
+
+All voxels must have a process function which is passed VoxelProccessData. 
+
+VoxelProcess data is defined as:
+|Property| Info|
+|---|---|
+| exposedFaces | An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
+| voxelPalettee | The current voxel palette. |
+| aoTemplate | The template being created for the ambient occlusion shading. |
+| RGBLightTemplate| The template being created for the RGB lighting shading. |
+| sunLightTemplate| The template being created for the sun light shading. |
+| uvTemplate | The template being created for UV mapping of the mesh. |
+| shapeTemplate | The template being created that represents the numbered version of the shapeId for each voxel. |
+| chunkX | The current chunk X position. |
+| chunkY | The current chunk Y position. |
+| chunkZ | The current chunk Z position. |
+| x | The current x position relative to the chunk. |
+| y | The current y position relative to the chunk. |
+| z | The current z position relative to the chunk. |
+
+
+
+Here is an example voxel:
 ```ts
 import type {
  VoxelData,
@@ -64,6 +97,4 @@ export class Dreamestone implements VoxelInteface {
   return;
  }
 }
-
-
 ```
