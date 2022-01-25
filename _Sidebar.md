@@ -19,5 +19,5 @@
 ### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
 - [Create Custom Voxel Shape](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Custom-Voxel-Shape)
-- Register Custom Voxel Shapes
+- [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
 - Use Custom Voxel Shapes
