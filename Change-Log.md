@@ -1,4 +1,3 @@
-##### Change Log
 1-23-2022
 - Added a research file to save links and other important information.
 - Added some stuff to the notes section.
