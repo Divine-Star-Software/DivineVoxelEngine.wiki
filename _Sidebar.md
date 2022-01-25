@@ -4,7 +4,6 @@
 ### Textures
 - [How do I use textures?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
 - [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
-- Use Textures
 ### Voxels
 - What are voxels?
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
