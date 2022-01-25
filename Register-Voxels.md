@@ -1,4 +1,25 @@
-To register your custom voxels you must do the following: 
+When you register a voxel to a voxel palette you must pass it some data that define its state.
+Most voxels will you just a default state. So in that case it is an array like this:
+```ts
+const defaultState = ["dve:dreamstone", 0]
+```
+The state array is the voxel id and then anything else you could need to get the true data for the voxel.
+
+Please note that the state array is not stored in the voxel data. It is mapped to a number and the number is stored. 
+
+So you could have multiple states attached to the same voxel. 
+
+To register the default state for the global palette you must do this:
+
+```ts
+  DVEW.worldGeneration.addToGlobalVoxelPallet(
+   `${dreamStone.data.id}:defualt`,
+   dreamStone.data.defaultState
+  );
+```
+
+
+Fiannly to register all your voxels you must do the following: 
 
 ```ts
 import { Dreamestone } from "../Voxels/Solid/DreamStone.js";
@@ -66,7 +87,7 @@ export function RegisterVoxels(
  }
 }
 ```
-First, you import your custom voxels then initialize them. You must pass it the VoxelHelper.
+First, you import your custom voxels then initialize them. You must pass the VoxelHelper to each voxel.
 
 After that, you run **registerVoxelData** from the VoxelManager.
 
