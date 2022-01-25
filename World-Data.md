@@ -25,3 +25,13 @@ To get and set chunks you can do:
 DVEW.worldData.setChunk(x, y, z, chunkData);
 const otherChunk = DVEW.worldData.getChunk(x, y, z);
 ```
+
+### Add or Remove Voxels
+
+To remove or add a voxel and auto rebuild you can do this:
+```ts
+//add
+DVEW.worldData.requestVoxelAdd(chunkX, chunkY, chunkZ, x, y, z, voxelData);
+//remove
+DVEW.worldData.requestVoxelBeRemove(chunkX, chunkY, chunkZ, x, y, z);
+```
