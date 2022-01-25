@@ -1,6 +1,8 @@
+### About
+- [Features](/Divine-Star-Software/DivineVoxelEngine/wiki/Features)
+- [General Overview](/Divine-Star-Software/DivineVoxelEngine/wiki/General-Overview)
 ### Set Up
 - [Getting Started](/Divine-Star-Software/DivineVoxelEngine/wiki/Getting-Started)
-- [General Overview](/Divine-Star-Software/DivineVoxelEngine/wiki/General-Overview)
 - [Importing and Initializing](/Divine-Star-Software/DivineVoxelEngine/wiki/Importing-and-Initializing)
 ### Textures
 - [How do I use textures?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
