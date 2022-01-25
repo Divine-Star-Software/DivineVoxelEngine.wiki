@@ -23,5 +23,5 @@ To get and set chunks you can do:
 
 ```ts
 DVEW.worldData.setChunk(x, y, z, chunkData);
-DVEW.worldData.getChunk(x, y, z);
+const otherChunk = DVEW.worldData.getChunk(x, y, z);
 ```
