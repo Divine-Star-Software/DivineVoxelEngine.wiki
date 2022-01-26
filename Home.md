@@ -10,16 +10,16 @@
 
 ## Wiki 
 
-The best way to learn how to use the engine is to check out the examples in the **TestWolrds** folder.
+The best way to learn how to use the engine is to check out the examples in the **TestWolrds** folder which is inside the **electron** folder..
 
-To just test things download a stable release and run:
+To just test things download a stable release go into the electron directory and run:
 
 ```console
 npm i -S
 npm run start
 ```
 This will install the needed dependencies and start an Electron app with an example world. 
-To change the example world go into **app/index.html** and change the file imported from the TestWorld folder.
+To change the example world go into **electron/app/index.html** and change the file imported from the TestWorld folder.
 
 
 ### About
