@@ -36,7 +36,7 @@ The return data type is as follows:
 | newIndicieIndex | The new index for the indices of the whole chunk mesh. | 
 | newUVTemplateIndex | The new index for the uv template of the whole chunk mesh. | 
 | newColorIndex | The new index for the color template of the whole chunk mesh. | 
-| lightIndex | The new index for the light color template of the whole chunk mesh. | 
+| newLightIndex | The new index for the light color template of the whole chunk mesh. | 
 | newAOIndex | The new index for the s AO color template of the whole chunk mesh. | 
 
 Here is an example shape:
