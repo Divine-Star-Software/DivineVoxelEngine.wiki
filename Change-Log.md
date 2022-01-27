@@ -1,3 +1,19 @@
+1-26-2022
+- Re-wrote the RGB light propagation algorithm again now it is much faster and more accurate. 
+- Added the RGB light removal algorithm.
+- Wrote the sunlight propagation algorithm.
+- Reworked how lighting is calculated for voxels and processed by the mesh builders.
+  - All light values are stored in air and transparent voxels. Solid voxels now only store their colors.
+- Created the Illumination Manager and Chunk Data Helper underneath the World Generation class. 
+  - The illumination manager handles all the light adding/removing. 
+  - The Chunk Data Helper processes chunk data for specific things. Such as filling it with air and creating a heightmap. 
+- Moved all the test worlds and electron app contents into the electron folder and created a seperate NPM project for it.
+- Removed electron as a dev-dependency. 
+- Made first dist. version with rollup
+- Published version few versions to NPM. 
+- Created a stable release for people to use.
+- Started work on the wiki and moved extra files to it.
+
 1-23-2022
 - Added a research file to save links and other important information.
 - Added some stuff to the notes section.
