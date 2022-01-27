@@ -15,11 +15,11 @@ It only has one function called **addToChunkMesh** that needs to be implemented.
 | indicieIndex | The index for the indicie count of the whole chunk mesh. | 
 | unTemplate | An UInt16 Array that has each UV index created from the voxel. |
 | uvTemplateIndex | The current index of the uvTemplate | 
-| colorTemplate | An Float32 Array that has each color created from the voxel. |
+| colorTemplate | A Float32 Array that has each color created from the voxel. |
 | colorTemplateIndex | The current index of the colorTemplate. | 
-| lightTemplate | An Float32 Array that has each RGB light color created from the voxel. |
-| lightIndex | The current index of the RGBLightTemplate . | 
-| aoTemplate|  An Float32 Array that has each sun light color created from the voxel. |
+| lightTemplate | A Float32 Array that has each encoded light color created from the voxel. |
+| lightIndex | The current index of the light template. | 
+| aoTemplate|  A Float32 Array that has each sun light color created from the voxel. |
 | aoIndex| The current index of the aoTemplate. | 
 | position | An object that has the x, y, and x of the voxel. |
 
