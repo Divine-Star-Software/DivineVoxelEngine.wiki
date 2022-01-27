@@ -17,10 +17,8 @@ It only has one function called **addToChunkMesh** that needs to be implemented.
 | uvTemplateIndex | The current index of the uvTemplate | 
 | colorTemplate | An Float32 Array that has each color created from the voxel. |
 | colorTemplateIndex | The current index of the colorTemplate. | 
-| RGBLightTemplate | An Float32 Array that has each RGB light color created from the voxel. |
-| rgbLightIndex | The current index of the RGBLightTemplate . | 
-| sunLightTemplate | An Float32 Array that has each sunlight color created from the voxel. |
-| sunlightIndex | The current index of the sunLightTemplate. | 
+| lightTemplate | An Float32 Array that has each RGB light color created from the voxel. |
+| lightIndex | The current index of the RGBLightTemplate . | 
 | aoTemplate|  An Float32 Array that has each sun light color created from the voxel. |
 | aoIndex| The current index of the aoTemplate. | 
 | position | An object that has the x, y, and x of the voxel. |
@@ -38,8 +36,7 @@ The return data type is as follows:
 | newIndicieIndex | The new index for the indices of the whole chunk mesh. | 
 | newUVTemplateIndex | The new index for the uv template of the whole chunk mesh. | 
 | newColorIndex | The new index for the color template of the whole chunk mesh. | 
-| newRGBLightIndex | The new index for the RGB light color template of the whole chunk mesh. | 
-| newSunLightIndex | The new index for the sun-light color template of the whole chunk mesh. | 
+| lightIndex | The new index for the light color template of the whole chunk mesh. | 
 | newAOIndex | The new index for the s AO color template of the whole chunk mesh. | 
 
 Here is an example shape:
@@ -86,29 +83,23 @@ export class BoxVoxelShape implements VoxelShapeInterface {
    );
    const uv = data.unTemplate[data.uvTemplateIndex];
    data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateRGBLightColor(
+   this.shapeHelper.calculateLightColor(
     data.RGBLightColors,
-    data.RGBLightTemplate,
-    data.rgbLightIndex
+    data.sunLightColors,
+    data.lightTemplate,
+    data.lightIndex
    );
    this.shapeHelper.calculateAOColor(
     data.AOColors,
     data.aoTemplate,
     data.aoIndex
    );
-   this.shapeHelper.calculateSunightColor(
-    data.sunLightColors,
-    data.sunLightTemplate,
-    data.sunlightIndex
-   );
-
 
    return {
     newIndicieIndex: data.indicieIndex + 4,
     newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newRGBLightIndex: data.rgbLightIndex + 4,
+    newlightIndex: data.lightIndex + 4,
     newColorIndex: data.colorIndex + 4,
-    newSunLightIndex: data.sunlightIndex + 4,
     newAOIndex: data.aoIndex + 4,
    };
   },
@@ -139,29 +130,23 @@ export class BoxVoxelShape implements VoxelShapeInterface {
    );
    const uv = data.unTemplate[data.uvTemplateIndex];
    data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateRGBLightColor(
+   this.shapeHelper.calculateLightColor(
     data.RGBLightColors,
-    data.RGBLightTemplate,
-    data.rgbLightIndex
+    data.sunLightColors,
+    data.lightTemplate,
+    data.lightIndex
    );
    this.shapeHelper.calculateAOColor(
     data.AOColors,
     data.aoTemplate,
     data.aoIndex
    );
-   this.shapeHelper.calculateSunightColor(
-    data.sunLightColors,
-    data.sunLightTemplate,
-    data.sunlightIndex
-   );
-
 
    return {
     newIndicieIndex: data.indicieIndex + 4,
     newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newRGBLightIndex: data.rgbLightIndex + 4,
+    newlightIndex: data.lightIndex + 4,
     newColorIndex: data.colorIndex + 4,
-    newSunLightIndex: data.sunlightIndex + 4,
     newAOIndex: data.aoIndex + 4,
    };
   },
@@ -195,29 +180,22 @@ export class BoxVoxelShape implements VoxelShapeInterface {
    );
    const uv = data.unTemplate[data.uvTemplateIndex];
    data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
+   this.shapeHelper.calculateLightColor(
+    data.RGBLightColors,
+    data.sunLightColors,
+    data.lightTemplate,
+    data.lightIndex
+   );
    this.shapeHelper.calculateAOColor(
     data.AOColors,
     data.aoTemplate,
     data.aoIndex
    );
-   this.shapeHelper.calculateRGBLightColor(
-    data.RGBLightColors,
-    data.RGBLightTemplate,
-    data.rgbLightIndex
-   );
-   this.shapeHelper.calculateSunightColor(
-    data.sunLightColors,
-    data.sunLightTemplate,
-    data.sunlightIndex
-   );
-
-
    return {
     newIndicieIndex: data.indicieIndex + 4,
     newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newRGBLightIndex: data.rgbLightIndex + 4,
+    newlightIndex: data.lightIndex + 4,
     newColorIndex: data.colorIndex + 4,
-    newSunLightIndex: data.sunlightIndex + 4,
     newAOIndex: data.aoIndex + 4,
    };
   },
@@ -249,29 +227,22 @@ export class BoxVoxelShape implements VoxelShapeInterface {
    );
    const uv = data.unTemplate[data.uvTemplateIndex];
    data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateRGBLightColor(
+   this.shapeHelper.calculateLightColor(
     data.RGBLightColors,
-    data.RGBLightTemplate,
-    data.rgbLightIndex
+    data.sunLightColors,
+    data.lightTemplate,
+    data.lightIndex
    );
    this.shapeHelper.calculateAOColor(
     data.AOColors,
     data.aoTemplate,
     data.aoIndex
    );
-   this.shapeHelper.calculateSunightColor(
-    data.sunLightColors,
-    data.sunLightTemplate,
-    data.sunlightIndex
-   );
-
-
    return {
     newIndicieIndex: data.indicieIndex + 4,
     newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newRGBLightIndex: data.rgbLightIndex + 4,
+    newlightIndex: data.lightIndex + 4,
     newColorIndex: data.colorIndex + 4,
-    newSunLightIndex: data.sunlightIndex + 4,
     newAOIndex: data.aoIndex + 4,
    };
   },
@@ -304,29 +275,22 @@ export class BoxVoxelShape implements VoxelShapeInterface {
    );
    const uv = data.unTemplate[data.uvTemplateIndex];
    data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateRGBLightColor(
+   this.shapeHelper.calculateLightColor(
     data.RGBLightColors,
-    data.RGBLightTemplate,
-    data.rgbLightIndex
+    data.sunLightColors,
+    data.lightTemplate,
+    data.lightIndex
    );
    this.shapeHelper.calculateAOColor(
     data.AOColors,
     data.aoTemplate,
     data.aoIndex
    );
-   this.shapeHelper.calculateSunightColor(
-    data.sunLightColors,
-    data.sunLightTemplate,
-    data.sunlightIndex
-   );
-
-
    return {
     newIndicieIndex: data.indicieIndex + 4,
     newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newRGBLightIndex: data.rgbLightIndex + 4,
+    newlightIndex: data.lightIndex + 4,
     newColorIndex: data.colorIndex + 4,
-    newSunLightIndex: data.sunlightIndex + 4,
     newAOIndex: data.aoIndex + 4,
    };
   },
@@ -356,28 +320,22 @@ export class BoxVoxelShape implements VoxelShapeInterface {
    );
    const uv = data.unTemplate[data.uvTemplateIndex];
    data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateRGBLightColor(
+   this.shapeHelper.calculateLightColor(
     data.RGBLightColors,
-    data.RGBLightTemplate,
-    data.rgbLightIndex
+    data.sunLightColors,
+    data.lightTemplate,
+    data.lightIndex
    );
    this.shapeHelper.calculateAOColor(
     data.AOColors,
     data.aoTemplate,
     data.aoIndex
    );
-   this.shapeHelper.calculateSunightColor(
-    data.sunLightColors,
-    data.sunLightTemplate,
-    data.sunlightIndex
-   );
-
    return {
     newIndicieIndex: data.indicieIndex + 4,
     newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newRGBLightIndex: data.rgbLightIndex + 4,
+    newlightIndex: data.lightIndex + 4,
     newColorIndex: data.colorIndex + 4,
-    newSunLightIndex: data.sunlightIndex + 4,
     newAOIndex: data.aoIndex + 4,
    };
   },
@@ -392,64 +350,58 @@ export class BoxVoxelShape implements VoxelShapeInterface {
    const newData = this.faces[0](data);
    data.indicieIndex = newData.newIndicieIndex;
    data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.rgbLightIndex = newData.newRGBLightIndex;
+   data.lightIndex = newData.newlightIndex;
    data.aoIndex = newData.newAOIndex;
    data.colorIndex = newData.newColorIndex;
-   data.sunlightIndex = newData.newSunLightIndex;
   }
   if (this.shapeHelper.util.isFaceExposexd(data.face, "bottom")) {
    const newData = this.faces[1](data);
    data.indicieIndex = newData.newIndicieIndex;
    data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.rgbLightIndex = newData.newRGBLightIndex;
+   data.lightIndex = newData.newlightIndex;
    data.aoIndex = newData.newAOIndex;
    data.colorIndex = newData.newColorIndex;
-   data.sunlightIndex = newData.newSunLightIndex;
   }
   if (this.shapeHelper.util.isFaceExposexd(data.face, "west")) {
    const newData = this.faces[2](data);
    data.indicieIndex = newData.newIndicieIndex;
    data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.rgbLightIndex = newData.newRGBLightIndex;
+   data.lightIndex = newData.newlightIndex;
    data.aoIndex = newData.newAOIndex;
    data.colorIndex = newData.newColorIndex;
-   data.sunlightIndex = newData.newSunLightIndex;
   }
   if (this.shapeHelper.util.isFaceExposexd(data.face, "east")) {
    const newData = this.faces[3](data);
    data.indicieIndex = newData.newIndicieIndex;
    data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.rgbLightIndex = newData.newRGBLightIndex;
+   data.lightIndex = newData.newlightIndex;
    data.aoIndex = newData.newAOIndex;
    data.colorIndex = newData.newColorIndex;
-   data.sunlightIndex = newData.newSunLightIndex;
   }
   if (this.shapeHelper.util.isFaceExposexd(data.face, "north")) {
    const newData = this.faces[4](data);
    data.indicieIndex = newData.newIndicieIndex;
    data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.rgbLightIndex = newData.newRGBLightIndex;
+   data.lightIndex = newData.newlightIndex;
    data.aoIndex = newData.newAOIndex;
    data.colorIndex = newData.newColorIndex;
-   data.sunlightIndex = newData.newSunLightIndex;
   }
   if (this.shapeHelper.util.isFaceExposexd(data.face, "south")) {
    const newData = this.faces[5](data);
    data.indicieIndex = newData.newIndicieIndex;
    data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.rgbLightIndex = newData.newRGBLightIndex;
+   data.lightIndex = newData.newlightIndex;
    data.aoIndex = newData.newAOIndex;
    data.colorIndex = newData.newColorIndex;
-   data.sunlightIndex = newData.newSunLightIndex;
   }
   return {
    newIndicieIndex: data.indicieIndex,
    newUVTemplateIndex: data.uvTemplateIndex,
    newColorIndex: data.colorIndex,
-   newRGBLightIndex: data.rgbLightIndex,
-   newSunLightIndex: data.sunlightIndex,
+   newlightIndex: data.lightIndex,
    newAOIndex: data.aoIndex,
   };
  }
 }
+
 ```
