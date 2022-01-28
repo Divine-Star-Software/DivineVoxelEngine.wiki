@@ -5,7 +5,8 @@ The first is the voxels id, the second is the voxel shape state, the third is th
 ```ts
 //get palette id
 const dreamstonepillarID = this.DVEW.worldGeneration.getVoxelIdFromGlobalPalette(
-   "dve:dreamstonepillar:defualt"
+   "dve:dreamstonepillar",
+   "default"
   );
 //create voxel data
 const dreamStoneVovxel = [dreamstonepillarID, 0, 0b1111111111111111)];
