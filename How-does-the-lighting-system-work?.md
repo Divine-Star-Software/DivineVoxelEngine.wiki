@@ -33,9 +33,9 @@ Breadth-First Search is used for the propagation, removal, and update algorithm.
 
 So, the algorithm is not my design but the TypeScript port of it was all done by me.
 
-Instead of going into too much more depth, I will just post the code for each algorithem. I will also post the code for the LightByte helper class which does all the bit-wise logic.
+Instead of going into too much more depth, I will just post the code for each algorithm. I will also post the code for the LightByte helper class which does all the bit-wise logic. Also, please note that I did not use a Que like the examples in the posts above did. Instead, I used an array that in JavaScript can function like a Que. And for the actual logic of the operations of comparing and setting the light values check the LightByte class. 
 
-## RGB Light Propgation & Removal
+## RGB Light Propagation & Removal
 
 ```ts
 import { PositionMatrix } from "Meta/Util.types";
