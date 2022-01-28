@@ -27,9 +27,11 @@ const redRGBLight = 0b0000_0000_1111_0000;
 
 Each light type has a max value of 15. 
 
-Breadth-First Search is used for the propagation, removal, and update algorithm. It is actually an implementation of the algorithms discussed in these posts:
+Breadth-First Search for a 3D array is used for the propagation, removal, and update algorithm. It is actually an implementation of the algorithms discussed in these posts:
 - [Reddit: Fast Flood Fill In A Voxel Game: Part 1](https://www.reddit.com/r/gamedev/comments/2iru8i/fast_flood_fill_lighting_in_a_blocky_voxel_game/)
 - [Reddit: Fast Flood Fill In A Voxel Game: Part 2](https://www.reddit.com/r/gamedev/comments/2k7gxt/fast_flood_fill_lighting_in_a_blocky_voxel_game/)
+
+_Please note that these posts were reposted on Reddit from the author's blog site which is no longer live._
 
 So, the algorithm is not my design but the TypeScript port of it was all done by me.
 
