@@ -17,7 +17,7 @@ Just a public to-do list for the project.
 - [ ] Create different voxel shapes for each level.
 - [ ] Create auto-update on voxel add o remove.
 ## Voxel 
-- [ ] Change voxel palettes to map to a string key of a voxel state.
+- [x] Change voxel palettes to map to a string key of a voxel state.
 - [ ] Implement hooks.
 - [ ] Implement colored voxels. 
 - [ ] Add a material property to voxels. 
@@ -51,7 +51,7 @@ Just a public to-do list for the project.
      - [ ] South State
 ## Chunks
 - [ ] Create a way to process a specific type of voxel substance for a chunk instead of all of it all the time. 
-- [ ] Create per-chunk voxel palettes. 
+- [x] Create per-chunk voxel palettes. 
 - [ ] Add data property for data linked to rich voxels
 
 ## Lighting
