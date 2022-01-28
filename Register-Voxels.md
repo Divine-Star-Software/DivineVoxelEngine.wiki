@@ -29,10 +29,6 @@ import { DreamStonePillar } from "../Voxels/Solid/DreamStonePillar.js";
 import { DreamGrass } from "../Voxels/Flora/DreamGrass.js";
 import { LiquidDreamEther } from "../Voxels/Fluid/LiquidDreamEther.js";
 
-export function RegisterVoxels(
- DVEW: DivineVoxelEngineWorld,
- voxelPalletMode: "global" | "per-chunk"
-) {
  //solid
  const debugBlock = new DebugBox(DVEW.voxelHelper);
  DVEW.voxelManager.registerVoxelData(debugBlock);
@@ -51,44 +47,22 @@ export function RegisterVoxels(
  const liquidDreamEther = new LiquidDreamEther(DVEW.voxelHelper);
  DVEW.voxelManager.registerVoxelData(liquidDreamEther);
 
- if (voxelPalletMode == "global") {
+ if (voxelPaletteMode == "global") {
   //solid
-  DVEW.worldGeneration.addToGlobalVoxelPallet(
-   `${debugBlock.data.id}:defualt`,
-   debugBlock.data.defaultState
+  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(debugBlock);
+  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(dreamStone);
+  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(
+   dreamStonePillar
   );
-
-  DVEW.worldGeneration.addToGlobalVoxelPallet(
-   `${dreamStone.data.id}:defualt`,
-   dreamStone.data.defaultState
-  );
-
-  DVEW.worldGeneration.addToGlobalVoxelPallet(
-   `${dreamStonePillar.data.id}:defualt`,
-   dreamStonePillar.data.defaultState
-  );
-
-  DVEW.worldGeneration.addToGlobalVoxelPallet(
-   `${dreamGrassBlock.data.id}:defualt`,
-   dreamGrassBlock.data.defaultState
-  );
-
+  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(dreamGrassBlock);
   //flora
-  DVEW.worldGeneration.addToGlobalVoxelPallet(
-   `${dreamGrass.data.id}:defualt`,
-   dreamGrass.data.defaultState
-  );
-
+  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(dreamGrass);
   //fluid
-  DVEW.worldGeneration.addToGlobalVoxelPallet(
-   `${liquidDreamEther.data.id}:defualt`,
-   liquidDreamEther.data.defaultState
-  );
+  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(liquidDreamEther);
  }
-}
 ```
 First, you import your custom voxels then initialize them. You must pass the VoxelHelper to each voxel.
 
 After that, you run **registerVoxelData** from the VoxelManager.
 
-If you are using a global voxel palette you then must add it to the global voxel palette. You do that by providing the id for the desired state and the actual data for it. 
+If you are using a global voxel palette you then must add it to the global voxel palette. You do that easily by calling **registerAllStatesFromVoxelToGlobalPalette** which will add all the voxel states to the palette. 
