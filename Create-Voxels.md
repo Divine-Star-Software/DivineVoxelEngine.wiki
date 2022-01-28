@@ -20,11 +20,14 @@ All voxels must have a process function that is passed VoxelProccessData.
 VoxelProcess data is defined as:
 |Property| Info|
 |---|---|
+| voxelState | The string ID for the voxel's state. |
+| voxelData | The data from the chunk for the voxel. It is an array of numbers. The second index is always the voxel's shape state. |
 | exposedFaces | An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
 | aoTemplate | The template being created for the ambient occlusion shading. |
 | lightTemplate| The template being created for the lighting shading. |
 | uvTemplate | The template being created for UV mapping of the mesh. |
 | shapeTemplate | The template being created that represents the numbered version of the shapeId for each voxel. |
+| shapeStateTemplate | The template being created that represents the shape states that will be passed to the voxel shape. |
 | chunkX | The current chunk X position. |
 | chunkY | The current chunk Y position. |
 | chunkZ | The current chunk Z position. |
@@ -104,7 +107,11 @@ export class Dreamestone implements VoxelInteface {
    data.uvTemplate.push(sideUV);
   }
 
+//pass the shape state that was given
+  data.shapeStateTemplate.push(data.voxelData[1]);
+//pass the default shape id
   data.shapeTemplate.push(this.trueShapeId);
+//do the default calculation for light colors
   this.voxelHelper.processVoxelLight(data, this);
   return;
  }
