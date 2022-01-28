@@ -12,8 +12,10 @@ The data is defined as:
 | substance | The voxel substance type. |
 | defaultState | The default state information for voxel palettes. |  
 | states | An array of state information. This is not required. |  
+| lightSource | An optional boolean that specifies if the voxel is a light source. |  
+| lightValue | An optional number that specifies if voxel's encoded light value.|  
 
-All voxels must have a process function which is passed VoxelProccessData. 
+All voxels must have a process function that is passed VoxelProccessData. 
 
 VoxelProcess data is defined as:
 |Property| Info|
@@ -21,8 +23,7 @@ VoxelProcess data is defined as:
 | exposedFaces | An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
 | voxelPalettee | The current voxel palette. |
 | aoTemplate | The template being created for the ambient occlusion shading. |
-| RGBLightTemplate| The template being created for the RGB lighting shading. |
-| sunLightTemplate| The template being created for the sun light shading. |
+| lightTemplate| The template being created for the lighting shading. |
 | uvTemplate | The template being created for UV mapping of the mesh. |
 | shapeTemplate | The template being created that represents the numbered version of the shapeId for each voxel. |
 | chunkX | The current chunk X position. |
