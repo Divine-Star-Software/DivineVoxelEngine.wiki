@@ -13,7 +13,7 @@ The data is defined as:
 | defaultState | The default state information for voxel palettes. |  
 | states | An array of state information. This is not required. |  
 | lightSource | An optional boolean that specifies if the voxel is a light source. |  
-| lightValue | An optional number that specifies if voxel's encoded light value.|  
+| lightValue | An optional number that specifies the voxel's encoded light value. |  
 
 All voxels must have a process function that is passed VoxelProccessData. 
 
