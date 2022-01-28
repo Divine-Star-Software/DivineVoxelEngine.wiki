@@ -1,3 +1,11 @@
+1-27-2022
+- Created the sunlight removal algorithm. Updated sunlight test to include an example of it working.
+- Updated voxel interface to add support for light sources.
+- Moved RGB light and Sunlight into the same encoded value. Removing the need for the sunlight template.
+- All light values are sent to the builders in the light template now. 
+- Added the light update test world to test the process of updating light values when voxels are added or removed. 
+- Updated wiki for the updated voxel interface and voxel shape types.
+
 1-26-2022
 - Re-wrote the RGB light propagation algorithm again now it is much faster and more accurate. 
 - Added the RGB light removal algorithm.
@@ -20,7 +28,6 @@
 - Did a temp fix for the fluid shader to make it ignore the light system.
 - Started work on the wiki. 
 - The shaders for fluid, flora, and magma materials need to be re-written for the light system. But will work on that soon. 
-
 
 1-22-2022
 - Wrote a new set of functions for World Data called getData and setData. They take any x,y,z and can get or insert any chunk.
@@ -60,8 +67,6 @@
   - If it encounters a solid block it stops filling air in that direction. So, if going along the z axis for the current x and y it will stop. 
   - But once it loops over the next layer on the y axis it can update an empty spaces that the light could wrap around into. 
 
-
-
 1-19-2022
 - Decided to add support for vertical chunks. Right now each chunk is 128 meters high. Might also try 64 tall chunks.
   - This is important to reduce the amount of time to update a big chunk. 
@@ -95,17 +100,12 @@
 
 
 1-12-2022
-
 - Voxel data is now stored in the chunk as a number. This number is used to access the real information about the voxel which is stored in something called a Voxel Palette.  
-
   - A voxel palette can either be "global" or "per-chunk". Global means there is one voxel palette at a given time for the world generation. While per-chunk means that the voxel palette is stored with the chunk data. 
   - Per chunk voxel palettes are good for Minecraft-type games where the world data is saved and may have voxels added on later.
   - Global voxel palettes are good for when the world data is not saved and everything is just generated. 
-
 - A set of functions are being developed to make it easy to develop a voxel palette. They will be in a new class called "WorldGeneration" which is just meant to assist in generating data. 
-
 - If you want to add a block now you have to do different things based on the voxel palette mode:
-
   - If it is global you must get the index number from the global voxel palette and insert that into the chunk voxel data. 
   - If it is per-chunk first you must check to see if the voxel palette id exists in the chunk palette and add it there if it does not exist. Then you get the index number from that which you will then insert into the chunk voxel data. 
 
@@ -121,8 +121,6 @@ const voxelPaletteIdDefault = `${voxelid}:default`;
 const voxelState = `rotated`;
 const voxelPaletteIdRotated = `${voxelid}:${voxelState}`;
 ```
-
- 
 
 1-10-2022 
 
