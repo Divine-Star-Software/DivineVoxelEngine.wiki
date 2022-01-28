@@ -15,7 +15,7 @@ To propagate RGB voxel light your first need to have either a voxel that is a li
 ```ts
 const fullLight = 0b1111_1111_1111_1111;
 DVEW.worldData.setLight(x, y, z, fullLight);
- DVEW.worldGeneration.illumantionManager.runRGBFloodFillAt(x, y, z);
+DVEW.worldGeneration.illumantionManager.runRGBFloodFillAt(x, y, z);
 ```
 
 To remove the light you must run **runRGBFloodRemoveAt**. If the first parameter is set to true it will replace the voxel at the position with air.
