@@ -1,23 +1,6 @@
-When you register a voxel to a voxel palette you must pass it some data that define its state.
-Most voxels will you just a default state. So in that case it is an array like this:
-```ts
-const defaultState = ["dve:dreamstone", 0]
-```
-The state array is the voxel id and then anything else you could need to get the true data for the voxel.
+ To register a voxel you must first import and initialize them. Then you call **registerVoxel** from the voxel manager and pass it the object.
 
-Please note that the state array is not stored in the voxel data. It is mapped to a number and the number is stored. 
-
-So you could have multiple states attached to the same voxel. 
-
-To register the default state for the global palette you must do this:
-
-```ts
-  DVEW.worldGeneration.addToGlobalVoxelPallet(
-   `${dreamStone.data.id}:defualt`,
-   dreamStone.data.defaultState
-  );
-```
-
+To add it to the global voxel palette you must call **registerAllStatesFromVoxelToGlobalPalette**. This will automatically add the voxel and all its states.
 
 Fiannly to register all your voxels you must do the following: 
 
