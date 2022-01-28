@@ -1,31 +1,36 @@
 These are the current features of the engine:
-
 - Different voxel types and shapes.
 - Chunk-based rendering and meshing.
 - Multi-threaded mesh building.
 - Ambient occlusion.
-- Animated and connected textures.
+- Animated textures.
+- Connected Textures.
 - Custom shaders and shader effects.
 - Vertical and horizontal chunks.
+- Pre-Baking Lighting system.
+  - Flood fill lighting system for local sources.
+  - Support for different colored lights.
+  - Sunlight calculation for global illumination (like Minecraft) 
+- World Data API - Easy way to create chunks and the needed data for it.
 
 These are the features being worked on:
-
+- Easy to use light API and light options
+- Easy to use auto-update world on voxel add/remove 
+  - Will auto update light sources for you. 
+- Fluid flow and magma flow like Minecraft.
 - Same voxel different colors
   - Set a color directly on voxel data. 
   - Options to create shade gradient with neighbors. 
-- Pre-Baking Lighting system.
-  - Flood fill lighting system for local sources.
-  - Suppourt for different colored lights.
-  - Sun light calculation for global illumanitation (like minecraft) 
 - Dynamic Lighting system.
-  - Uses Babylon.Js built in dyamic lights and shadow gen.
-  - A way to create a sun light or dynamic light that follows the player. 
-  - It will cast shadows. 
+  - Will use Babylon's built-in dyamic lights and shadow casting.
 - One mesh mode
   - If the world does not need to update a lot all the worlds chunk meshes can be combined into one for each substance.
-- World Data API - Easy way to create chunks and the needed data for it.
+- Well-written wiki with tutorials on how to do anything that you could possibly want.
+- Standard data format for the engine that will be called either .dsd or .dved for saving the world data and or structures.
+
+These are long term goals:
 - Basic physics and collision detection. 
   - Working to develop some helper functions to determine what voxel the player is looking at or touching. 
   - Instead of using collision detection with the actual meshes it will calculate collision in the world thread. 
-- Well written wiki with tutorials on how to do anything that you could possibably want.
-- Saving the world data.
+- More shader effects and custom voxel substances
+- Structure creator software. 
