@@ -4,6 +4,7 @@ Just a public to-do list for the project.
 - [ ] Create a way to save a section of chunks in an optimal way. 
 - [ ] Create a way to re-initialize the engine with different settings, voxels, and or textures. 
 - [ ] Make a proper distribution version.
+- [ ] Implment one mesh mode. 
 ## Shaders , Materials, & Meshes
 - [ ] Create a way to turn on and off shader effects.
 - [ ] Re-write fluid and magma shaders to ignore AO.
@@ -48,7 +49,11 @@ Just a public to-do list for the project.
      - [ ] East State
      - [ ] North State
      - [ ] South State
-  
+## Chunks
+- [ ] Create a way to process a specific type of voxel substance for a chunk instead of all of it all the time. 
+- [ ] Create per-chunk voxel palettes. 
+- [ ] Add data property for data linked to rich voxels
+
 ## Lighting
 - [ ] Create an easy way to update light up a world and do updates. 
 - [ ] Create auto-updating of light on voxel add and remove. 
@@ -60,4 +65,5 @@ Just a public to-do list for the project.
 - [ ] Create helper classes for world generation that have random number generators and types of useful noise. 
 - [ ] Create helper class that can do collision detection in the world thread.
 - [ ] Create a helper class that does pathfinding. 
+- [ ] Create a function to get what voxel is closest given a position, direction, and distance. 
 
