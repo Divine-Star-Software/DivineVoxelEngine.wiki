@@ -22,7 +22,7 @@
 - [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Generation-Helper)
 ### Light
 - [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
-- [Manual Light Propagation]
+- [Manual Light Propagation](/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
 
 ### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
