@@ -21,7 +21,6 @@ VoxelProcess data is defined as:
 |Property| Info|
 |---|---|
 | exposedFaces | An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
-| voxelPalettee | The current voxel palette. |
 | aoTemplate | The template being created for the ambient occlusion shading. |
 | lightTemplate| The template being created for the lighting shading. |
 | uvTemplate | The template being created for UV mapping of the mesh. |
