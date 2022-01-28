@@ -25,3 +25,36 @@ const chunkVoxels: any[][][] = [];
    }
   }
 ```
+
+To use voxels from the per chunk palette you must do the following. 
+
+When getting a blank chunk you must set the parameter to true to get a chunk with palette data.
+
+To register a and get voxel data to a chunk you can use the **Voxel Palette Helper**. It is a class attatched to World Generation to help with voxel palettes. 
+
+Here is an example of how to use it:
+```ts
+ const chunk = DVEW.worldGeneration.getBlankChunk(true,true);
+ DVEW.worldGeneration.voxelPaletteHelper.addToChunksVoxelPalette(
+  chunk,
+  dreamStonePillar.data.id,
+  "default"
+ );
+ const paletteId = DVEW.worldGeneration.voxelPaletteHelper.getVoxelPaletteId(
+  chunk,
+  dreamStonePillar.data.id,
+  "default"
+ );
+ if (paletteId) {
+  const voxelData = DVEW.worldGeneration.voxelPaletteHelper.getVoxelData(
+   chunk,
+   paletteId
+  );
+  if (voxelData) {
+   const voxelTrueId = voxelData[0];
+   const voxelStateId = voxelData[1];
+  }
+ }
+```
+
+
