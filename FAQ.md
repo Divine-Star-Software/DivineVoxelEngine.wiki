@@ -25,6 +25,13 @@ Will you be brave enough to wield its power and make something truly unique?
 
 Babylon.Js has a very nice API and the creator and maintainers work very hard to create a reliable feature-rich engine. Plus it is the only current 3d js engine that is preparing to support WebGPU. My choice is one based on the future of the engine as well as web tech and I feel Babylon.Js is currently the best option. Though actually most of the voxel engine could be replaced with pure WebGL cause the mesh data is the same. 
 
+## Is this a Minecraft clone?
+
+No, this project has no intention of cloning Minecraft. Although very inspired by it making Minecraft-style games was not the only intention. 
+I've seen a lot of people make a "voxel" game or engine and it looks exactly like Minecraft. All the test worlds and textures I made were meant to look like nothing you would find in Minecraft. Simply cause I want people to see the potential for something else other than just copying Minecraft. 
+
+And beyond that, this is just an engine, not a game. The part game is up to you. If you want to make Minecraft you can do it easily with this engine. Or if you want to make a racing game you could as well. The possibilities are endless!
+
 ## Chunk Render Amount
 
 The currently supported max render amount is 225 chunks. The engine is designed to run best with that max amount of chunks. 
