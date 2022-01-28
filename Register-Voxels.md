@@ -1,8 +1,12 @@
  To register a voxel you must first import and initialize them. Then you call **registerVoxel** from the voxel manager and pass it the object.
 
-To add it to the global voxel palette you must call **registerAllStatesFromVoxelToGlobalPalette**. This will automatically add the voxel and all its states.
+To add it to the global voxel palette you must call **registerVoxelForGlobalPalette**. 
 
-Fiannly to register all your voxels you must do the following: 
+To add the voxel to the per-chunk palette you must call **registerVoxelForPerChunkVoxelPalette**.
+
+This will automatically add the voxel and all its states.
+
+Here is an example:
 
 ```ts
 import { Dreamestone } from "../Voxels/Solid/DreamStone.js";
@@ -12,6 +16,10 @@ import { DreamStonePillar } from "../Voxels/Solid/DreamStonePillar.js";
 import { DreamGrass } from "../Voxels/Flora/DreamGrass.js";
 import { LiquidDreamEther } from "../Voxels/Fluid/LiquidDreamEther.js";
 
+export function RegisterVoxels(
+ DVEW: DivineVoxelEngineWorld,
+ voxelPaletteMode: "global" | "per-chunk"
+) {
  //solid
  const debugBlock = new DebugBox(DVEW.voxelHelper);
  DVEW.voxelManager.registerVoxelData(debugBlock);
@@ -32,20 +40,38 @@ import { LiquidDreamEther } from "../Voxels/Fluid/LiquidDreamEther.js";
 
  if (voxelPaletteMode == "global") {
   //solid
-  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(debugBlock);
-  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(dreamStone);
-  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(
+  DVEW.worldGeneration.registerVoxelForGlobalPalette(debugBlock);
+  DVEW.worldGeneration.regiregisterVoxelForGlobalPalettesterAllStatesFromVoxelToGlobalPalette(dreamStone);
+  DVEW.worldGeneration.registerVoxelForGlobalPalette(
    dreamStonePillar
   );
-  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(dreamGrassBlock);
+  DVEW.worldGeneration.registerVoxelForGlobalPalette(
+   dreamGrassBlock
+  );
   //flora
-  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(dreamGrass);
+  DVEW.worldGeneration.registerVoxelForGlobalPalette(dreamGrass);
   //fluid
-  DVEW.worldGeneration.registerAllStatesFromVoxelToGlobalPalette(liquidDreamEther);
+  DVEW.worldGeneration.registerVoxelForGlobalPalette(
+   liquidDreamEther
+  );
  }
+ if (voxelPaletteMode == "per-chunk") {
+  //solid
+  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(debugBlock);
+  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(dreamStone);
+  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(
+   dreamStonePillar
+  );
+  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(
+   dreamGrassBlock
+  );
+  //flora
+  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(dreamGrass);
+  //fluid
+  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(
+   liquidDreamEther
+  );
+ }
+}
 ```
-First, you import your custom voxels then initialize them. You must pass the VoxelHelper to each voxel.
 
-After that, you run **registerVoxelData** from the VoxelManager.
-
-If you are using a global voxel palette you then must add it to the global voxel palette. You do that easily by calling **registerAllStatesFromVoxelToGlobalPalette** which will add all the voxel states to the palette. 
