@@ -1,3 +1,5 @@
+IF you disable auto sun and RGB light propagation you will have to do it yourself.
+
 This will go over the steps on how to do manual light propagation. 
 
 First, you need to get a new chunk full of air and add it to the world's data. Which you can do by:
