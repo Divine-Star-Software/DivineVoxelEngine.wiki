@@ -28,4 +28,18 @@ While the fluid voxel type is combined into one mesh for the whole world.
 
 The voxel substances are also used to calculate exactly which face is exposed. So, for instance, flora voxels don't get culled when next to a solid one.
 
+## Voxel Data
+
+Voxels are stored as encoded numbers in the chunk data. Encoded means the actual data for the voxel is not the number itself but the bits of the number.
+
+In JavaScript, you can only work with 32 bits for a single number. For the voxel data number, the first 16 bits of the number are used to store RGB an d sunlight. While the last 16 bits are used to store the voxels palette id. Here is an example of an air voxel with full sunlight and a blue light RGB light.:
+
+```ts
+//Note first index is on the farthest right.
+const fullLightAir = 0b0000_0000_0000_0000_1111_0000_0000_1111;
+```
+
+The engine has functions to deal with the encoding and decoding of the values so you don't have to do it yourself. 
+
+
 
