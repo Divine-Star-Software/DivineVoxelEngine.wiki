@@ -1,3 +1,10 @@
+1-28-2022
+- Many breaking changes happened. The way voxel palettes work is a bit different now. 
+- Per chunk voxel palettes were added and a helper class to make them easy to use as well. 
+- Re-did how shaders are built. Still need to apply to flora, fluid, and magma shaders.
+- Created a way to manage settings and sync them across all the contexts. 
+- Added settings to disable AO, sunlight, RGB light, and voxels colors.
+
 1-27-2022
 - Created the sunlight removal algorithm. Updated sunlight test to include an example of it working.
 - Updated voxel interface to add support for light sources.
