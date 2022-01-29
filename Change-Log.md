@@ -1,3 +1,8 @@
+1-29-2022
+- Changed the way voxels are stored. All voxel data is stored in a single number in the chunk. 
+ - The first 16 bits are for light data and the last 16 bits are for the palette id.
+ - This reduced memory usage for 1000 chunks from 750 MB to 80 MB.
+ - The max number of voxels and states then per palette is 65k. 
 1-28-2022
 - Many breaking changes happened. The way voxel palettes work is a bit different now. 
 - Per chunk voxel palettes were added and a helper class to make them easy to use as well. 
