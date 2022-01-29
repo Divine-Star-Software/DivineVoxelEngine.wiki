@@ -9,6 +9,7 @@
 ---
 
 ## Wiki 
+This documentation is up to do date for release alpha 0.4+. 
 
 The best way to learn how to use the engine is to check out the examples in the **TestWolrds** folder which is inside the **electron** folder..
 
