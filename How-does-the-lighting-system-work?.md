@@ -3,12 +3,7 @@ If you were curious about how the lighting system works this page will go over t
 No solid voxels hold a light value (unless defined as a light source). Only air, fluid, magma, and flora voxels hold a light value.
 Air is needed to propagate light through the world. 
 
-Air is stored like this in the chunk voxel data:
-```ts
-const air = [-1,0b1111];
-```
-
-It is the only voxel allowed a negative palette id. Its last value is the light value.
+Air is the only voxel allowed a palette id of zero.
 
 When creating the actual shading for each voxel the voxels that hold light values are checked around each face and the levels are compared to form a light level for each vertex of the face. 
 
@@ -37,7 +32,7 @@ So, the algorithm is not my design but the TypeScript port of it was all done by
 
 Instead of going into too much more depth, I will just post the code for each algorithm. I will also post the code for the LightByte helper class which does all the bit-wise logic. Also, please note that I did not use a Que like the examples in the posts above did. Instead, I used an array that in JavaScript can function like a Que. And for the actual logic of the operations of comparing and setting the light values check the LightByte class. 
 
-And finally, the biggest difference between my implementation and those discussed is that all voxel data is stored in the same 3d array for each chunk. The author stored the light values in a 3d array and the voxels in a flat array. I decided to not go with that implementation and instead go with using air instead of a whole separate 3d array. 
+And finally, the biggest difference between my implementation and those discussed is that all voxel data is stored in the same 3d array for each chunk. The author stored the light values in a 3d array and the voxels in a flat array. I decided to not go with that implementation and instead go with using air instead of a whole separate 3d array. All voxel data is stored as a single number. The first 16 bits are for the light values and the last 16 are for the palette id.
 
 ## RGB Light Propagation & Removal
 
