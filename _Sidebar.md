@@ -24,6 +24,7 @@
 - [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
 - [Manual Light Propagation](/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
+- [Enable & Disable Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/Enable-&-Disable-Lighting)
 ### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
 - [Built-In Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Built-In-Voxel-Shapes)
