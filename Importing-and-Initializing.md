@@ -24,7 +24,7 @@ await DVE.$INIT({
 });
 
 //After the babylon.js scene is created run:
-DVE.$SCENEINIT({ scene: scene });
+await DVE.$SCENEINIT({ scene: scene });
 })();
 
 ```
