@@ -47,6 +47,7 @@ To change the example world go into **electron/app/index.html** and change the f
 ### Lighting
 - [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
 - [Manual Light Propagation](/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
+- [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
 ### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
 - [Built-In Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Built-In-Voxel-Shapes)
@@ -58,3 +59,4 @@ To change the example world go into **electron/app/index.html** and change the f
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
 - [Research](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
 - [Contributions & Code Style Guide](/Divine-Star-Software/DivineVoxelEngine/wiki/Contributions-&-Code-Style-Guide)
+- [To Do](/Divine-Star-Software/DivineVoxelEngine/wiki/To-Do)
