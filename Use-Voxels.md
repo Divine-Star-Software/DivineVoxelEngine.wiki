@@ -4,7 +4,7 @@ The array must have at least three numbers.
 The first is the voxels id, the second is the voxel shape state, the third is the voxel sun light and color number.
 ```ts
 //get palette id
-const dreamstonepillarID = this.DVEW.worldGeneration.getVoxelIdFromGlobalPalette(
+const dreamstonepillarID = this.DVEW.worldGeneration.getVoxelPaletteIdFromGlobalPalette(
    "dve:dreamstonepillar",
    "default"
   );
