@@ -13,3 +13,8 @@ Either first set the properties at the start of the program or call **reInit** f
 
 By default, all options are set to true.
 
+### Warning
+
+You should probably not switch these settings on or off if you are saving the world's data. This could break a lot of things because it changes what is stored and calculated. This only applies however if you are using the default shaders and materials. 
+
+
