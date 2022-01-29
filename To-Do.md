@@ -60,7 +60,7 @@ Just a public to-do list for the project.
 - [ ] Create a per-region voxel palette.
 
 ## Chunk
-- [ ] Change the way voxels are stored. Instead of 4D array use a 3D array of numbers. Encode the light values in the first 16 bits and the voxel id in the last 16 bits. 
+- [x] Change the way voxels are stored. Instead of 4D array use a 3D array of numbers. Encode the light values in the first 16 bits and the voxel id in the last 16 bits. 
 - [ ] Create a way to process a specific type of voxel substance for a chunk instead of all of it all the time. 
 - [x] Create per-chunk voxel palettes. 
 - [ ] Add data property for data linked to rich voxels
