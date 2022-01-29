@@ -1,4 +1,5 @@
 1-29-2022
+- Many more breaking changes happened but it was all good for the good.
 - Changed the way voxels are stored. All voxel data is stored in a single number in the chunk. 
    - The first 16 bits are for light data and the last 16 bits are for the palette id.
    - This reduced memory usage for 1000 chunks from 750 MB to 80 MB.
