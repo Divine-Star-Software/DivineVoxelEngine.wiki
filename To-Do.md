@@ -1,10 +1,12 @@
 Just a public to-do list for the project.
+
 ## General 
 - [ ] Create a way to load textures, voxels, and maybe more from JSOn data.
 - [ ] Create a way to save a section of chunks in an optimal way. 
 - [ ] Create a way to re-initialize the engine with different settings, voxels, and or textures. 
 - [ ] Make a proper distribution version.
 - [ ] Implment one mesh mode. 
+
 ## Shaders , Materials, & Meshes
 - [ ] Create a way to turn on and off shader effects.
 - [ ] Re-write fluid and magma shaders to ignore AO.
@@ -12,10 +14,12 @@ Just a public to-do list for the project.
 - [ ] Re-write solid, flora, magma, fluid shaders to account for colors.
 - [ ] Create a way to ignore AO, colors, RGB light, and sun light.
 - [ ] Implement Babylon's dynamic light to cretea a sun light that uses the Shadow Generator to create shadows. 
+
 ## Fluid And Magma Substance
 - [ ] Create flow algorithm. Could be like sunlight propagation with additional constraints. 
 - [ ] Create different voxel shapes for each level.
 - [ ] Create auto-update on voxel add o remove.
+
 ## Voxel 
 - [x] Change voxel palettes to map to a string key of a voxel state.
 - [ ] Implement hooks.
@@ -23,6 +27,7 @@ Just a public to-do list for the project.
 - [ ] Add a material property to voxels. 
 - [ ] Implement rich vovels.
    - Rich voxels contain data. Think of a chest in minecraft with items. 
+
 ## Voxel Shapes
 - [ ] Add normal calculation for lighting. 
 - [ ] Implement shape state template. 
@@ -49,10 +54,16 @@ Just a public to-do list for the project.
      - [ ] East State
      - [ ] North State
      - [ ] South State
+
 ## Chunks
 - [ ] Create a way to process a specific type of voxel substance for a chunk instead of all of it all the time. 
 - [x] Create per-chunk voxel palettes. 
 - [ ] Add data property for data linked to rich voxels
+
+## World Data & Chunk Processing
+- [ ] Create a chunk update, Que, when doing light updates, adding, removing, and so on.
+- [ ] Create a way to run the chunk update, Que. 
+- [ ] When building a chunk for the first time create a Que for light sources that need to be propagated.
 
 ## Lighting
 - [ ] Create an easy way to update light up a world and do updates. 
@@ -61,6 +72,7 @@ Just a public to-do list for the project.
 - [ ] When running a light update or remove create a list of chunks that need to be re-built and have a function to re-build them automatically. 
 - [ ] When creating a chunk for the first time create a list of light values and positions that need to be propagated. 
 - [ ] Update sunlight propagation to start at the highest solid or light holding voxel and fill with full sunlight. Then add only the air or light holding voxels that are at or one higher than the generated height map voxels. 
+
 ## Math & Physics
 - [ ] Create helper classes for world generation that have random number generators and types of useful noise. 
 - [ ] Create helper class that can do collision detection in the world thread.
