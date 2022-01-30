@@ -6,9 +6,22 @@ When generating data for the first time you can use the **paintVoxel** function.
 DVEW.worldData.paintVoxel("dve:dreamstonepillar","default",x ,y ,z);
 ```
 
-It has two important functions called getData and setData:
+### Add or Remove Voxels
+
+To remove or add a voxel and auto rebuild you can do this:
+```ts
+//add
+DVEW.worldData.requestVoxelAdd(chunkX, chunkY, chunkZ, x, y, z, voxelData);
+//remove
+DVEW.worldData.requestVoxelBeRemove(chunkX, chunkY, chunkZ, x, y, z);
+```
+
+## Other Functions
 
 ```ts
+DVEW.worldData.getLight(x,y,z);
+DVEW.worldData.setLight(x,y,z,0);
+DVEW.worldData.getVoxel(x,y,z);
 DVEW.worldData.getData(x,y,z);
 DVEW.worldData.setData(x,y,z,0)
 ```
@@ -36,12 +49,4 @@ const otherChunk = DVEW.worldData.getChunk(x, y, z);
 DVEW.worldData.removeChunk(x, y, z);
 ```
 
-### Add or Remove Voxels
 
-To remove or add a voxel and auto rebuild you can do this:
-```ts
-//add
-DVEW.worldData.requestVoxelAdd(chunkX, chunkY, chunkZ, x, y, z, voxelData);
-//remove
-DVEW.worldData.requestVoxelBeRemove(chunkX, chunkY, chunkZ, x, y, z);
-```
