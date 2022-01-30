@@ -21,7 +21,7 @@ VoxelProcess data is defined as:
 |Property| Info|
 |---|---|
 | voxelState | The string ID for the voxel's state. |
-| voxelData | The data from the chunk for the voxel. It is an array of numbers. The second index is always the voxel's shape state. |
+| voxelData | The data from the chunk for the voxel. It is the encoded byte data. |
 | exposedFaces | An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
 | aoTemplate | The template being created for the ambient occlusion shading. |
 | lightTemplate| The template being created for the lighting shading. |
@@ -107,8 +107,8 @@ export class Dreamestone implements VoxelInteface {
    data.uvTemplate.push(sideUV);
   }
 
-//pass the shape state that was given
-  data.shapeStateTemplate.push(data.voxelData[1]);
+//pass the default shape state
+  data.shapeStateTemplate.push(0);
 //pass the default shape id
   data.shapeTemplate.push(this.trueShapeId);
 //do the default calculation for light colors
