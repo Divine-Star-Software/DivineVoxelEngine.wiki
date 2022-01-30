@@ -38,6 +38,8 @@ To change the example world go into **electron/app/index.html** and change the f
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
 - [Use Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Voxels)
+### Regions
+- [What are regions?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
 ### Chunks
 - [What is a chunk?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
 - [Create Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Chunks)
@@ -49,6 +51,7 @@ To change the example world go into **electron/app/index.html** and change the f
 - [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
 - [Manual Light Propagation](/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
+- [Enable & Disable Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/Enable-&-Disable-Lighting)
 ### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
 - [Built-In Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Built-In-Voxel-Shapes)
