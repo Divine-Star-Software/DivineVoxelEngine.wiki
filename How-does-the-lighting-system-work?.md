@@ -1,19 +1,10 @@
 > ## How do I use it?
 
-The lighting system is enabled by default. If you just want to use it just generate the chunks using the functions specified in World Data. This will create the right type of data for the light system to work. Also to make a voxel a light source just add it to its data. 
+The lighting system is enabled by default. If you just want to use it just generate the chunks using the **paintVoxel** function specified in World Data. This will create the right type of data for the light system to work. Also to make a voxel a light source just add it to its data. 
 
 If you want to do things manually check out: [Manual Light Propagation](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
 
-## How does it work internally?
-
-If you were curious about how the lighting system works this page will go over the algorithms used and the "painting" of the chunk mesh.  
-
-No solid voxels hold a light value (unless defined as a light source). Only air, fluid, magma, and flora voxels hold a light value.
-Air is needed to propagate light through the world. 
-
-Air is the only voxel allowed a palette id of zero.
-
-When creating the actual shading for each voxel the voxels that hold light values are checked around each face and the levels are compared to form a light level for each vertex of the face. 
+## How do I define the Voxel Light?
 
 All light values are stored as a single number and encoded/decoded using bitwise logic. 
 
@@ -29,6 +20,19 @@ const redRGBLight = 0b0000_0000_1111_0000;
 ```
 
 Each light type has a max value of 15. 
+
+## How does it work internally?
+
+If you were curious about how the lighting system works this page will go over the algorithms used and the "painting" of the chunk mesh.  
+
+No solid voxels hold a light value (unless defined as a light source). Only air, fluid, magma, and flora voxels hold a light value.
+Air is needed to propagate light through the world. 
+
+Air is the only voxel allowed a palette id of zero.
+
+When creating the actual shading for each voxel the voxels that hold light values are checked around each face and the levels are compared to form a light level for each vertex of the face. 
+
+
 
 Breadth-First Search for a 3D array is used for the propagation, removal, and update algorithm. It is actually an implementation of the algorithms discussed in these posts:
 - [Reddit: Fast Flood Fill In A Voxel Game: Part 1](https://www.reddit.com/r/gamedev/comments/2iru8i/fast_flood_fill_lighting_in_a_blocky_voxel_game/)
@@ -49,6 +53,7 @@ import { PositionMatrix } from "Meta/Util.types";
 import { IlluminationManager } from "../IlluminationManager";
 
 export function runRGBFloodFill(this: IlluminationManager) {
+
  while (this._RGBlightUpdateQue.length != 0) {
   const node = this._RGBlightUpdateQue.shift();
   if (!node) {
@@ -68,7 +73,9 @@ export function runRGBFloodFill(this: IlluminationManager) {
     z,
     this.lightByte.getMinusOneForRGB(sl)
    );
+   this.DVEW.worldData.addToRebuildQue(x - 1, y, z, "all");
   }
+
   const n2 = this.DVEW.worldData.getLight(x + 1, y, z);
   if (n2 > -1 && this.lightByte.isLessThanForRGBAdd(n2, sl)) {
    this._RGBlightUpdateQue.push([x + 1, y, z]);
@@ -78,7 +85,9 @@ export function runRGBFloodFill(this: IlluminationManager) {
     z,
     this.lightByte.getMinusOneForRGB(sl)
    );
+   this.DVEW.worldData.addToRebuildQue(x + 1, y, z, "all");
   }
+
   const n3 = this.DVEW.worldData.getLight(x, y, z - 1);
   if (n3 > -1 && this.lightByte.isLessThanForRGBAdd(n3, sl)) {
    this._RGBlightUpdateQue.push([x, y, z - 1]);
@@ -88,7 +97,9 @@ export function runRGBFloodFill(this: IlluminationManager) {
     z - 1,
     this.lightByte.getMinusOneForRGB(sl)
    );
+   this.DVEW.worldData.addToRebuildQue(x, y, z - 1, "all");
   }
+
   const n4 = this.DVEW.worldData.getLight(x, y, z + 1);
   if (n4 > -1 && this.lightByte.isLessThanForRGBAdd(n4, sl)) {
    this._RGBlightUpdateQue.push([x, y, z + 1]);
@@ -98,7 +109,9 @@ export function runRGBFloodFill(this: IlluminationManager) {
     z + 1,
     this.lightByte.getMinusOneForRGB(sl)
    );
+   this.DVEW.worldData.addToRebuildQue(x, y, z + 1, "all");
   }
+
   const n5 = this.DVEW.worldData.getLight(x, y - 1, z);
   if (n5 > -1 && this.lightByte.isLessThanForRGBAdd(n5, sl)) {
    this._RGBlightUpdateQue.push([x, y - 1, z]);
@@ -108,7 +121,9 @@ export function runRGBFloodFill(this: IlluminationManager) {
     z,
     this.lightByte.getMinusOneForRGB(sl)
    );
+   this.DVEW.worldData.addToRebuildQue(x, y - 1, z, "all");
   }
+
   const n6 = this.DVEW.worldData.getLight(x, y + 1, z);
   if (n6 > -1 && this.lightByte.isLessThanForRGBAdd(n6, sl)) {
    this._RGBlightUpdateQue.push([x, y + 1, z]);
@@ -118,8 +133,10 @@ export function runRGBFloodFill(this: IlluminationManager) {
     z,
     this.lightByte.getMinusOneForRGB(sl)
    );
+   this.DVEW.worldData.addToRebuildQue(x, y + 1, z, "all");
   }
  }
+ 
 }
 
 export function runRGBFloodFillAt(
@@ -162,6 +179,7 @@ export function runRGBFloodRemove(
   const z = node[2];
   const sl = this.DVEW.worldData.getLight(x, y, z);
   const n1 = this.DVEW.worldData.getLight(x - 1, y, z);
+
   if (n1 > 0 && this.lightByte.isLessThanForRGBRemove(n1, sl)) {
    this._RGBlightRemovalQue.push([x - 1, y, z]);
   } else {
@@ -217,6 +235,7 @@ export function runRGBFloodRemove(
   }
 
   const n6 = this.DVEW.worldData.getLight(x, y + 1, z);
+
   if (n6 > 0 && this.lightByte.isLessThanForRGBRemove(n6, sl)) {
    this._RGBlightRemovalQue.push([x, y + 1, z]);
   } else {
@@ -228,13 +247,13 @@ export function runRGBFloodRemove(
   }
 
   this.DVEW.worldData.setLight(x, y, z, 0);
+  this.DVEW.worldData.addToRebuildQue(x, y, z, "all");
  }
 
  if (lightSource) {
-  this.DVEW.worldData.setLight(lightSource.x, lightSource.y, lightSource.z, 0);
+  this.DVEW.worldData.setAir(lightSource.x, lightSource.y, lightSource.z, 0);
   this._RGBlightUpdateQue.push([lightSource.x, lightSource.y, lightSource.z]);
  }
- this.runRGBFloodFill();
 }
 
 ```
