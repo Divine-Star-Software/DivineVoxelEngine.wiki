@@ -1,19 +1,19 @@
 Just a public to-do list for the project.
 
 ## General 
-- [ ] Create a way to load textures, voxels, and maybe more from JSOn data.
+- [ ] Create a way to load textures, voxels, and maybe more from JSON data.
 - [ ] Create a way to save a section of chunks in an optimal way. 
 - [ ] Create a way to re-initialize the engine with different settings, voxels, and or textures. 
 - [ ] Make a proper distribution version.
-- [ ] Implment one mesh mode. 
+- [ ] Implement one mesh mode. 
 
-## Shaders , Materials, & Meshes
+## Shaders, Materials, & Meshes
 - [ ] Create a way to turn on and off shader effects.
 - [ ] Re-write fluid and magma shaders to ignore AO.
 - [ ] Re-write flora and fluid shaders to account for RGB light and sunlight.
 - [ ] Re-write solid, flora, magma, fluid shaders to account for colors.
-- [ ] Create a way to ignore AO, colors, RGB light, and sun light.
-- [ ] Implement Babylon's dynamic light to cretea a sun light that uses the Shadow Generator to create shadows. 
+- [x] Create a way to ignore AO, colors, RGB light, and sunlight.
+- [ ] Implement Babylon's dynamic light to create sunlight that uses the Shadow Generator to create shadows. 
 
 ## Fluid And Magma Substance
 - [ ] Create flow algorithm. Could be like sunlight propagation with additional constraints. 
@@ -26,7 +26,7 @@ Just a public to-do list for the project.
 - [ ] Implement colored voxels. 
 - [ ] Add a material property to voxels. 
 - [ ] Implement rich vovels.
-   - Rich voxels contain data. Think of a chest in minecraft with items. 
+   - Rich voxels contain data. Think of a chest in Minecraft with items. 
 
 ## Voxel Shapes
 - [ ] Add normal calculation for lighting. 
@@ -66,15 +66,19 @@ Just a public to-do list for the project.
 - [ ] Add data property for data linked to rich voxels
 
 ## World Data & Chunk Processing
-- [ ] Create a chunk update, Que, when doing light updates, adding, removing, and so on.
-- [ ] Create a way to run the chunk update, Que. 
+- [x] Create a chunk update, Que, when doing light updates, adding, removing, and so on.
+- [x] Create a way to run the chunk update, Que. 
 - [ ] When building a chunk for the first time create a Que for light sources that need to be propagated.
+- [ ] When adding/removing a voxel update the heightmap.
+- [ ] Create an easy way to add voxels into the world. The user won't have to worry about creating chunks, height maps, or voxel palettes. 
 
 ## Lighting
+- [ ] Create a way to ignore AO, colors, RGB light, and sunlight calculations and processing.
 - [ ] Create an easy way to update light up a world and do updates. 
+- [ ] Create a light filter for colored glass.
 - [ ] Create auto-updating of light on voxel add and remove. 
 - [ ] Update sunlight propagation for going through the fluid substance. 
-- [ ] When running a light update or remove create a list of chunks that need to be re-built and have a function to re-build them automatically. 
+- [x] When running a light update or remove create a list of chunks that need to be re-built and have a function to re-build them automatically. 
 - [ ] When creating a chunk for the first time create a list of light values and positions that need to be propagated. 
 - [ ] Update sunlight propagation to start at the highest solid or light holding voxel and fill with full sunlight. Then add only the air or light holding voxels that are at or one higher than the generated height map voxels. 
 
