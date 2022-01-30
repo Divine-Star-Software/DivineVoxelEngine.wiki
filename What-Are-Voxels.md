@@ -46,7 +46,17 @@ Given the format of the data, we can store 65,536 voxels for any given voxel pal
 ## Voxel Palettes
 
 Voxel palettes are records that store voxel ids and their states. You can have one voxel in many states. Each state is registered to the voxel palette. 
+
 Voxel Palettes have three modes. They would be global, per-chunk, and pre-region. Global means there is one static voxel palette for the current world data. Per chunk means each chunk has its own voxel palette. Per-region means each region has its own voxel palette for each chunk to use. 
+
+They are used to make storing the voxel data more efficient. Luckily the engine handles all of this stuff for you so you don't have to worry too much about it. 
+
+## Voxel Interface
+
+Each voxel points to an object that implements the Voxel Interface. Though not an actual JavaScript object just a TypeScript type, it describes exactly what a voxel is and what it can do. The Voxel Interface specifies that each voxel object implements a process function which is called when a chunk is being processed. In that function, it can provide its textures, shape id, shape state, lighting, and colors. It can even check the voxels around it to change its textures as well as shape.
+ 
+The Voxel Interface also specifies that each voxel must have a data property. This property is used to store the actual data about the voxel. It can store its substance type, light-emitting value, and states. 
+
 
 
 
