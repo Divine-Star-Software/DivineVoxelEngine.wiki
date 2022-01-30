@@ -13,6 +13,8 @@
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
 - [Use Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Voxels)
+### Regions
+- [What are regions?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
 ### Chunks
 - [What is a chunk?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
 - [Create Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Chunks)
