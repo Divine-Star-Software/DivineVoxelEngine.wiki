@@ -20,7 +20,7 @@ Here are its parameters:
 To remove or add a voxel and auto rebuild you can do this:
 ```ts
 //add
-DVEW.worldData.requestVoxelAdd(x, y, z, voxelData);
+DVEW.worldData.requestVoxelAdd(x, y, z, voxelId, voxelStateId);
 //remove
 DVEW.worldData.requestVoxelBeRemoved(x, y, z);
 ```
