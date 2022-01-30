@@ -47,13 +47,18 @@ const DVEW = new DivineVoxelEngineWorld(self as any);
 const start = () => {
 }
 
-DVEW.$INIT({
- onReady: start,
- onMessage: (message: string, data: any[]) => {},
-});
+(async () => {
+ await DVEW.$INIT({
+  onReady: start,
+  onMessage: (message: string, data: any[]) => {},
+ });
+})();
+
 ```
 First, you import and create Divine Voxel Engine World. Then you register all your textures than your voxels. Then you can run **$INIT**. 
-You must pass it the a function to run once it is done, and a function to receive custom messages from the main thread. 
+You must pass it a start function to run once it is done, and a function to receive custom messages from the main thread. 
+
+If you need to do more stuff after initialization make sure to wrap it an async function and wait for it to be done.
 
 ## Mesh Builder Thread Initialization
 
