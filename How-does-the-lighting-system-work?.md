@@ -1,4 +1,4 @@
-## How do I use it?
+> ## How do I use it?
 
 The lighting system is enabled by default. If you just want to use it just generate the chunks using the functions specified in World Data. This will create the right type of data for the light system to work. Also to make a voxel a light source just add it to its data. 
 
@@ -38,7 +38,7 @@ _Please note that these posts were reposted on Reddit from the author's blog sit
 
 So, the algorithm is not my design but the TypeScript port of it was all done by me.
 
-Instead of going into too much more depth, I will just post the code for each algorithm. I will also post the code for the LightByte helper class which does all the bit-wise logic. Also, please note that I did not use a Que like the examples in the posts above did. Instead, I used an array that in JavaScript can function like a Que. And for the actual logic of the operations of comparing and setting the light values check the LightByte class. 
+Instead of going into too much more depth, I will just post the code for each algorithm. I will also post the code for the LightByte helper class which does all the bit-wise logic. Also, please note that I did not use a queue like the examples in the posts above did. Instead, I used an array that in JavaScript can function as a queue. And for the actual logic of the operations of comparing and setting the light values check the LightByte class. 
 
 And finally, the biggest difference between my implementation and those discussed is that all voxel data is stored in the same 3d array for each chunk. The author stored the light values in a 3d array and the voxels in a flat array. I decided to not go with that implementation and instead go with using air instead of a whole separate 3d array. All voxel data is stored as a single number. The first 16 bits are for the light values and the last 16 are for the palette id.
 
