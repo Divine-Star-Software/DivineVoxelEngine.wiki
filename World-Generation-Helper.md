@@ -1,4 +1,4 @@
-The World Generation class holds important classes and functions to help with things like lighting, voxel palettes, and generating the properly formatted world data.
+The World Generation class holds important classes and functions to help with things like lighting, voxel palettes, and generating the properly formatted world data. Though you only need to work with it if you are doing things manually.
 
 It's important classes and functions:
 
