@@ -56,8 +56,8 @@ Just a public to-do list for the project.
      - [ ] South State
 
 ## Regions
-- [ ] Create a region system to store collections of chunks. 
-- [ ] Create a per-region voxel palette.
+- [x] Create a region system to store collections of chunks. 
+- [x] Create a per-region voxel palette.
 
 ## Chunk
 - [x] Change the way voxels are stored. Instead of 4D array use a 3D array of numbers. Encode the light values in the first 16 bits and the voxel id in the last 16 bits. 
