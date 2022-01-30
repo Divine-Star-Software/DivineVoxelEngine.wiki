@@ -8,3 +8,4 @@ It's important classes and functions:
 | Voxel Palette Manager | Handles working with voxel palettes. |
 | Chunk Data Helper | Helps with processing new chunk data. |
 | getBlankChunk | Returns a blank chunk data object. |
+| paintVoxel | Given the voxel palette id it will produce the needed bit encoded value for the chunk data. |
