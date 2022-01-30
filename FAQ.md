@@ -1,3 +1,19 @@
+## Supported Chunk Render Amount
+
+The currently supported max render amount is 1000 chunks or about an area of 32x32 chunks. I aim to keep the engine at least stable and memory-efficient with that many chunks loaded on-screen. 
+
+Though how much the engine can actually handle depends on the device that it is being run on. 
+
+## Max Amount Of Voxels
+
+For any given voxel palette there are about 65k possible voxels and voxel states. 
+
+If you manage to exceed that by hand send me a screenshot. 
+
+## Saving Data
+
+To save the world data the best option would be to create a JSON string and convert that to a buffer. Then send it to a node backend and use [Zlib](https://nodejs.org/api/zlib.html) to compress it. I am currently working on creating a region file and an easy way to store data. But right now this seems like the best option.
+
 ## Can I use this for my game project?
 
 Yes of course! You are free to download the code and do whatever you want with it. 
@@ -31,19 +47,3 @@ No, this project has no intention of cloning Minecraft. Although very inspired b
 I've seen a lot of people make a "voxel" game or engine and it looks exactly like Minecraft. All the test worlds and textures I made were meant to look like nothing you would find in Minecraft. Simply cause I want people to see the potential for something else other than just copying Minecraft. 
 
 And beyond that, this is just an engine, not a game. The part game is up to you. If you want to make Minecraft you can do it easily with this engine. Or if you want to make a racing game you could as well. The possibilities are endless!
-
-## Supported Chunk Render Amount
-
-The currently supported max render amount is 1000 chunks or about an area of 32x32 chunks. I aim to keep the engine at least stable and memory-efficient with that many chunks loaded on-screen. 
-
-Though how much the engine can actually handle depends on the device that it is being run on. 
-
-## Max Amount Of Voxels
-
-For any given voxel palette there are about 65k possible voxels and voxel states. 
-
-If you manage to exceed that by hand send me a screenshot. 
-
-## Saving Data
-
-To save the world data the best option would be to create a JSON string and convert that to a buffer. Then send it to a node backend and use [Zlib](https://nodejs.org/api/zlib.html) to compress it. I am currently working on creating a region file and an easy way to store data. But right now this seems like the best option.
