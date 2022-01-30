@@ -1,4 +1,4 @@
-## Rebuild The Chunk Que
+## Run The Rebuild Chunk Que
 The engine keeps track of which chunks need to be re-built. 
 To run the re-build Que or to empty it you can use:
 
