@@ -1,4 +1,15 @@
-To use a voxel you must first get its palette id and then call **paintVoxel** from World Generation. This will produce the correct id for the chunk.
+## Easy Add
+
+To easily add a voxel to the world's data you can use the **paintVoxel** function from World Data.
+
+```ts
+DVEW.worldData.paintVoxel("dve:dreamstonepillar","default",x ,y ,z);
+```
+
+
+## Manual Adding
+
+To add a voxel manually you must first get its palette id and then call **paintVoxel** from World Generation. This will produce the correct id for the chunk.
 Once you have the id you can just simply add it to the chunk data. 
 
 ```ts
