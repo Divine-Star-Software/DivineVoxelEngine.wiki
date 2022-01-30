@@ -1,3 +1,11 @@
+## How do I use it?
+
+The lighting system is enabled by default. If you just want to use it just generate the chunks using the functions specified in World Data. This will create the right type of data for the light system to work. Also to make a voxel a light source just add it to its data. 
+
+If you want to do things manually check out: [Manual Light Propagation](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
+
+## How does it work internally?
+
 If you were curious about how the lighting system works this page will go over the algorithms used and the "painting" of the chunk mesh.  
 
 No solid voxels hold a light value (unless defined as a light source). Only air, fluid, magma, and flora voxels hold a light value.
