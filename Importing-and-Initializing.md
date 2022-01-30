@@ -48,13 +48,12 @@ const start = () => {
 }
 
 DVEW.$INIT({
- voxelPalletMode: "global",
  onReady: start,
  onMessage: (message: string, data: any[]) => {},
 });
 ```
 First, you import and create Divine Voxel Engine World. Then you register all your textures than your voxels. Then you can run **$INIT**. 
-You must pass it the voxel pallet mode, a function to run once it is done, and a function to receive custom messages from the main thread. 
+You must pass it the a function to run once it is done, and a function to receive custom messages from the main thread. 
 
 ## Mesh Builder Thread Initialization
 
