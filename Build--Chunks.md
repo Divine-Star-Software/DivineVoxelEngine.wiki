@@ -1,3 +1,17 @@
+## Rebuild The Chunk Que
+The engine keeps track of which chunks need to be re-built. 
+To run the re-build Que or to empty it you can use:
+
+```ts
+//run
+DVEW.runChunkRebuildQue();
+DVEW.runChunkRebuildQueAsync();
+//clear
+DVEW.clearChunkRebuildQue()
+```
+
+## Rebuild Single Chunks
+
 To build a chunk you must call either **buildChunk** or **buildChunkAsync** from the DivineVoxelEngineWorld class. 
 
 ```ts
