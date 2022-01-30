@@ -11,14 +11,15 @@ DVEW.worldData.paintVoxel("dve:dreamstonepillar","default",x ,y ,z);
 To remove or add a voxel and auto rebuild you can do this:
 ```ts
 //add
-DVEW.worldData.requestVoxelAdd(chunkX, chunkY, chunkZ, x, y, z, voxelData);
+DVEW.worldData.requestVoxelAdd(x, y, z, voxelData);
 //remove
-DVEW.worldData.requestVoxelBeRemove(chunkX, chunkY, chunkZ, x, y, z);
+DVEW.worldData.requestVoxelBeRemoved(x, y, z);
 ```
 
 ## Other Functions
 
 ```ts
+DVEW.worldData.setAir(x,y,z,0);
 DVEW.worldData.getLight(x,y,z);
 DVEW.worldData.setLight(x,y,z,0);
 DVEW.worldData.getVoxel(x,y,z);
