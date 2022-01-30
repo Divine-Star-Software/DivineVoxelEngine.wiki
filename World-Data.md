@@ -5,6 +5,15 @@ When generating data for the first time you can use the **paintVoxel** function.
 ```ts
 DVEW.worldData.paintVoxel("dve:dreamstonepillar","default",x ,y ,z);
 ```
+Here are its parameters:
+
+| Parameter | Info |
+| --- | --- |
+| voxeId | The string id of the voxel. |
+| voxelStateId | The voxel's state id. |
+| x | The world space position x to paint to. | 
+| y | The world space position y to paint to. | 
+| z | The world space position z to paint to. | 
 
 ### Add or Remove Voxels
 
