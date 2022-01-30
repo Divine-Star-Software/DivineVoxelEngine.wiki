@@ -32,7 +32,7 @@ The voxel substances are also used to calculate exactly which face is exposed. S
 
 Voxels are stored as encoded numbers in the chunk data. Encoded means the actual data for the voxel is not the number itself but the bits of the number.
 
-In JavaScript, you can only work with 32 bits for a single number. For the voxel data number, the first 16 bits of the number are used to store RGB an d sunlight. While the last 16 bits are used to store the voxels palette id. Here is an example of an air voxel with full sunlight and a blue light RGB light.:
+In JavaScript, you can only work with 32 bits for a single number when doing bitwise operations. For the voxel data number, the first 16 bits of the number are used to store RGB and sunlight values. While the last 16 bits are used to store the voxels palette id. Here is an example of an air voxel with full sunlight and a blue light RGB light.:
 
 ```ts
 //Note first index is on the farthest right.
