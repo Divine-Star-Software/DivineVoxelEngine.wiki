@@ -1,3 +1,8 @@
+1-30-2022
+- Added a way to auto rebuild and do light updates when first creating a chunk or updating it. 
+- Added regions. 
+- Change the light test demo world. 
+
 1-29-2022
 - Many more breaking changes happened but it was all for the better.
 - Changed the way voxels are stored. All voxel data is stored in a single number in the chunk. 
