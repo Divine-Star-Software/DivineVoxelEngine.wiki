@@ -1,6 +1,6 @@
-## Run The Rebuild Chunk Que
+## Run The Rebuild Chunk !ueue 
 The engine keeps track of which chunks need to be re-built. 
-To run the re-build Que or to empty it you can use:
+To run the re-build queue  or to empty it you can use:
 
 ```ts
 //run
