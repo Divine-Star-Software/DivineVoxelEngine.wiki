@@ -21,6 +21,7 @@ I want to post some of my sources and own thoughts.
 
 - [Reddit: What data structure should I use to store an almost infinite voxel world?](https://www.reddit.com/r/gamedev/comments/1gz0p3/what_data_structure_should_i_use_to_store_an/)
 - [Reddit: Minecraft style worlds... Best way to store voxel information: Array or Octree?](https://www.reddit.com/r/VoxelGameDev/comments/f8wv5q/minecraft_style_worlds_best_way_to_store_voxel/)
+- [Reddit: How does minecraft handle chunks from a memory standpoint?](https://www.reddit.com/r/technicalminecraft/comments/gjioyz/how_does_minecraft_handle_chunks_from_a_memory/)
 - [Minecraft Wiki: Chunk Format](https://minecraft.fandom.com/wiki/Chunk_format)
 - [Minecraft Wiki:  Region File Format](https://minecraft.fandom.com/wiki/Region_file_format)
 
