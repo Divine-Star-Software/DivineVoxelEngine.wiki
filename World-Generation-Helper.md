@@ -1,3 +1,10 @@
-The engine has a class called **WorldGeneration** it holds the global voxel palette as well supplies templates for new chunks. 
+The World Generation class holds important classes and functions to help with things like lighting, voxel palettes, and generating the properly formatted world data.
 
-In the future, more will be added to the class to assist in world generation and chunk processing. 
+It's important classes and functions:
+
+| Property | Info | 
+| --- | --- |
+| Illumination Manager | Handles running the light propagation algorithms. |
+| Voxel Palette Manager | Handles working with voxel palettes. |
+| Chunk Data Helper | Helps with processing new chunk data. |
+| getBlankChunk | Returns a blank chunk data object. |
