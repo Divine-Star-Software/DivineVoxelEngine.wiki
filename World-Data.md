@@ -24,6 +24,24 @@ DVEW.worldData.requestVoxelAdd(x, y, z, voxelId, voxelStateId);
 //remove
 DVEW.worldData.requestVoxelBeRemoved(x, y, z);
 ```
+#### Request Voxel Add
+
+| Parameter | Info |
+| --- | --- |
+| voxeId | The string id of the voxel. |
+| voxelStateId | The voxel's state id. |
+| x | The world space position x to add the voxel to. | 
+| y | The world space position y to add the voxel to. | 
+| z | The world space position z to add the voxel to. | 
+
+#### Request Voxel Remove
+
+| Parameter | Info |
+| --- | --- |
+| x | The world space position x to remove. | 
+| y | The world space position y to remove. | 
+| z | The world space position z to remove. | 
+
 
 ## Other Functions
 
