@@ -36,7 +36,7 @@ In JavaScript, you can only work with 32 bits for a single number when doing bit
 
 ```ts
 //Note first index is on the farthest right.
-const fullLightAir = 0b0000_0000_0000_0000_1111_0000_0000_1111;
+const full_Sun_And_Blue_RGB_Light_Air = 0b0000_0000_0000_0000_1111_0000_0000_1111;
 ```
 
 The engine has functions to deal with the encoding and decoding of the values so you don't have to do it yourself. 
