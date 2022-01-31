@@ -5,6 +5,12 @@ I want to post some of my sources and own thoughts.
 
 [SimonDev: I made an EVEN BETTER Minecraft](https://www.youtube.com/watch?v=MQt0exToUEY)
 
+## Similar Open Source Projects
+
+[noa-engine](https://github.com/fenomas/noa)
+[Minetest](https://github.com/minetest/minetest)
+[Terasology](https://github.com/MovingBlocks/Terasology)
+
 ## Lighting
 
 - [Reddit: Fast Flood Fill In A Voxel Game: Part 1](https://www.reddit.com/r/gamedev/comments/2iru8i/fast_flood_fill_lighting_in_a_blocky_voxel_game/)
