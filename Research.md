@@ -7,9 +7,9 @@ I want to post some of my sources and own thoughts.
 
 ## Similar Open Source Projects
 
-[noa-engine](https://github.com/fenomas/noa)
-[Minetest](https://github.com/minetest/minetest)
-[Terasology](https://github.com/MovingBlocks/Terasology)
+- [noa-engine](https://github.com/fenomas/noa)
+- [Minetest](https://github.com/minetest/minetest)
+- [Terasology](https://github.com/MovingBlocks/Terasology)
 
 ## Lighting
 
