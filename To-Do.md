@@ -69,7 +69,7 @@ Just a public to-do list for the project.
      - Stage 1 indicates that its RGB light values have been propagated.
      - Stage 2 indicates that its sunlight values have been propagated.
      - Stage 3 indicates that all fluid updates have been propagated.
-     - Stage 4 indicates that all fluid updates have been propagated.
+     - Stage 4 indicates that all magma updates have been propagated.
      - Stage 5 may be used for structure generation completion. 
 
 ## World Data & Chunk Processing
