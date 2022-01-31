@@ -31,7 +31,7 @@ I want to post some of my sources and own thoughts.
 - [Minecraft Wiki: Chunk Format](https://minecraft.fandom.com/wiki/Chunk_format)
 - [Minecraft Wiki:  Region File Format](https://minecraft.fandom.com/wiki/Region_file_format)
 - [0 FPS: An Analysis of Minecraft-like Engines](https://0fps.net/2012/01/14/an-analysis-of-minecraft-like-engines/)
-- [Implementing Multidimensional Arrays in JavaScript](https://0fps.net/2013/05/22/implementing-multidimensional-arrays-in-javascript/)
+- [0 FPS: Implementing Multidimensional Arrays in JavaScript](https://0fps.net/2013/05/22/implementing-multidimensional-arrays-in-javascript/)
 
 ## Custom Meshing
 
