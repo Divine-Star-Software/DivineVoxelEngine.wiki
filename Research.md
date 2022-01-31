@@ -1,5 +1,4 @@
-Making this voxel engine took a lot of time and research.
-I want to post some of my sources and own thoughts.
+Here is a collection of sources that I found when conducting research to build the engine.
 
 ## Original Inspiration
 
