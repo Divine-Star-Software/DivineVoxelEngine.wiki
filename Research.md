@@ -32,6 +32,7 @@ I want to post some of my sources and own thoughts.
 - [Minecraft Wiki:  Region File Format](https://minecraft.fandom.com/wiki/Region_file_format)
 - [0 FPS: An Analysis of Minecraft-like Engines](https://0fps.net/2012/01/14/an-analysis-of-minecraft-like-engines/)
 - [0 FPS: Implementing Multidimensional Arrays in JavaScript](https://0fps.net/2013/05/22/implementing-multidimensional-arrays-in-javascript/)
+- [Stack Exchange: How can I optimise a Minecraft-esque voxel world?](https://gamedev.stackexchange.com/questions/12938/how-can-i-optimise-a-minecraft-esque-voxel-world)
 
 ## Custom Meshing
 
