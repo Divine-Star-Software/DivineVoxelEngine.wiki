@@ -64,6 +64,13 @@ Just a public to-do list for the project.
 - [ ] Create a way to process a specific type of voxel substance for a chunk instead of all of it all the time. 
 - [x] Create per-chunk voxel palettes. 
 - [ ] Add data property for data linked to rich voxels
+- [ ] Implement the proto property for chunks to store what stage in their generation they are at.
+     - Stage 0 indicates that has never been built or its light values added.
+     - Stage 1 indicates that its RGB light values have been propagated.
+     - Stage 2 indicates that its sunlight values have been propagated.
+     - Stage 3 indicates that all fluid updates have been propagated.
+     - Stage 4 indicates that all fluid updates have been propagated.
+     - Stage 5 may be used for structure generation completion. 
 
 ## World Data & Chunk Processing
 - [x] Create a chunk update, Que, when doing light updates, adding, removing, and so on.
@@ -74,9 +81,10 @@ Just a public to-do list for the project.
 
 ## Lighting
 - [ ] Create a way to ignore AO, colors, RGB light, and sunlight calculations and processing.
-- [ ] Create an easy way to update light up a world and do updates. 
+- [x] Create an easy way to update light up a world and do updates. 
 - [ ] Create a light filter for colored glass.
-- [ ] Create auto-updating of light on voxel add and remove. 
+- [x] Create auto-updating of light on voxel light source add and remove. 
+- [ ] Create auto-updating of light on normal voxel add and remove. 
 - [ ] Update sunlight propagation for going through the fluid substance. 
 - [x] When running a light update or remove create a list of chunks that need to be re-built and have a function to re-build them automatically. 
 - [ ] When creating a chunk for the first time create a list of light values and positions that need to be propagated. 
