@@ -9,7 +9,7 @@ Just a public to-do list for the project.
 
 ## Shaders, Materials, & Meshes
 - [ ] Create a way to turn on and off shader effects.
-- [ ] Re-write fluid and magma shaders to ignore AO.
+- [x] Re-write fluid and magma shaders to ignore AO.
 - [ ] Re-write flora and fluid shaders to account for RGB light and sunlight.
 - [ ] Re-write solid, flora, magma, fluid shaders to account for colors.
 - [x] Create a way to ignore AO, colors, RGB light, and sunlight.
