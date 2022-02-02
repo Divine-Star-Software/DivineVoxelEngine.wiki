@@ -14,8 +14,8 @@ The numbers are then used to populate the chunk data. The mapped voxel data is c
 The engine categorizes voxels into four substances. Them being:
 | Substance | Info | 
 | --- | --- |
-| solid | A solid object. |
-| transparent | A see-through solid object. |
+| solid | Any solid object. |
+| transparent | Any see-through solid object. |
 | fluid | Any fluid-like object. |
 | magma | Any magma-like object. |
 | flora | Any plant-life-like object. |
