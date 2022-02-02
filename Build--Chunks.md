@@ -24,7 +24,7 @@ DVEW.removeChunk(x,y,z);
 ```
 
 ## Run The Rebuild Chunk Queue 
-The engine keeps track of which chunks need to be re-built. 
+The engine keeps track of which chunks need to be re-built after lighting updates and voxel add/remove. 
 To run the re-build queue  or to empty it you can use:
 
 ```ts
