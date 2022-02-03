@@ -63,6 +63,7 @@ Just a public to-do list for the project.
 
 - [x] Change the way voxels are stored. Instead of 4D array use a 3D array of numbers. Encode the light values in the first 16 bits and the voxel id in the last 16 bits. 
 - [ ] Change the way voxels are stored again. Instead of a 3d use a 1d array and derive the x,y,z from the index. May not affect chunk process time too much but will for easier transport of the data between threads. 
+- [ ] Move all chunk processing to the builder threads. Send the data via the transferable API. Will have to send its neighbors as well. But more chunks will be able to be processed at once. Since the chunk data is doing nothing while it is held in the world data. Consider moving it to a batch of shared array buffers temporarily. Could also use the technique to load chunks into other threads for physics or other stuff. The chunks data could be marked in the region as loaded while it's in the shared array buffer pool. Each context that needs it is set the shared array buffer and the chunk's position so it can properly map it.
 - [ ] Create a way to process a specific type of voxel substance for a chunk instead of all of it all the time. 
 - [x] Create per-chunk voxel palettes. 
 - [ ] Add data property for data linked to rich voxels
