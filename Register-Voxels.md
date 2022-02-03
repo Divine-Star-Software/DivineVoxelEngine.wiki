@@ -41,7 +41,7 @@ export function RegisterVoxels(
  if (voxelPaletteMode == "global") {
   //solid
   DVEW.worldGeneration.registerVoxelForGlobalPalette(debugBlock);
-  DVEW.worldGeneration.regiregisterVoxelForGlobalPalettesterAllStatesFromVoxelToGlobalPalette(dreamStone);
+  DVEW.worldGeneration.registerVoxelForGlobalPalette(dreamStone);
   DVEW.worldGeneration.registerVoxelForGlobalPalette(
    dreamStonePillar
   );
