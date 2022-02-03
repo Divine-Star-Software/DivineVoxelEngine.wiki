@@ -16,7 +16,7 @@ Here is a high-level overview of how to use the engine:
 
 Assuming a world that has data already the basic steps for rendering the world is as follows:
 1. Chunk is requested to be built. 
-2. The **ChunkProcessor** goes through the 3d array of voxel data for the chunk.
+2. The **ChunkProcessor** goes through the voxel data for the chunk.
 3. It checks to see if the voxel is exposed and if it is it will add it to a template.
 4. It builds a chunk template for each voxel substance type.
 5. It then sends the template data to the mesh builder threads.
