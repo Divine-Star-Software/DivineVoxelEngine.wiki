@@ -10,7 +10,9 @@ Just a public to-do list for the project.
 ## Shaders, Materials, & Meshes
 - [ ] Create a way to turn on and off shader effects.
 - [x] Re-write fluid and magma shaders to ignore AO.
-- [ ] Re-write flora and fluid shaders to account for RGB light and sunlight.
+- [ ] Re-write flora shaders to account for RGB light and sunlight.
+- [x] Re-write fluid shaders to account for RGB light and sunlight.
+- [ ] Fix lighting problems with the fluid substance. Including smooth shading and light updating. 
 - [ ] Re-write solid, flora, magma, fluid shaders to account for colors.
 - [x] Create a way to ignore AO, colors, RGB light, and sunlight.
 - [ ] Implement Babylon's dynamic light to create sunlight that uses the Shadow Generator to create shadows. 
