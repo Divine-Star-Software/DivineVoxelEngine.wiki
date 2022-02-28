@@ -4,7 +4,7 @@ Voxels are defined as:
 In the case of this engine, Voxels are used to create a 3d scene that uses polygon-based rendering. So, it does not do voxel base rendering but rather produces a standard 3d scene from voxel information. 
 
 
-Voxels in this engine are stored in a 3D array as an encoded number. They one way or another point to an object that given its data can produce its visual representation and possible side effects from the neighboring voxels. They can be any shape or size and can define their own data for things like light, ambient occlusion, and color calculation and grading. 
+Voxels in this engine are stored in a flat array that is accessed like a 3d array. Each voxel is stored as an encoded number. They one way or another point to an object that given its data can produce its visual representation and possible side effects from the neighboring voxels. They can be any shape or size and can define their own data for things like light, ambient occlusion, and color calculation and grading. 
 
 Each voxel in the engine is first created as an object then its id and states are mapped to a number either on a global or per-chunk level. 
 The numbers are then used to populate the chunk data. The mapped voxel data is called a **Voxel Palette**. It is called that because the numbers from the palette are what is actually used to "paint" the world data with voxels. 
