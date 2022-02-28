@@ -1,4 +1,4 @@
-Just a public to-do list for the project.
+To-Do List for the project. This contains some far-off goals for the project as well. But mostly bug fixes and features that need to be implemented. 
 
 ## General 
 - [ ] Create a way to load textures, voxels, and maybe more from JSON data.
@@ -64,7 +64,7 @@ Just a public to-do list for the project.
 ## Chunk
 
 - [x] Change the way voxels are stored. Instead of 4D array use a 3D array of numbers. Encode the light values in the first 16 bits and the voxel id in the last 16 bits. 
-- [ ] Change the way voxels are stored again. Instead of a 3d use a 1d array and derive the x,y,z from the index. May not affect chunk process time too much but will for easier transport of the data between threads. 
+- [x] Change the way voxels are stored again. Instead of a 3d use a 1d array and derive the x,y,z from the index. May not affect chunk process time too much but will for easier transport of the data between threads. 
 - [ ] Create a way to process a specific type of voxel substance for a chunk instead of all of it all the time. 
 - [x] Create per-chunk voxel palettes. 
 - [ ] Add data property for data linked to rich voxels
@@ -99,4 +99,10 @@ Just a public to-do list for the project.
 - [ ] Create helper class that can do collision detection in the world thread.
 - [ ] Create a helper class that does pathfinding. 
 - [ ] Create a function to get what voxel is closest given a position, direction, and distance. 
+
+## Multi-Threading 
+- [ ] Create an _active_ chunk system. ACtive chunks will be loaded into a shared array buffer that can be accessed by multiple threads. 
+- [ ] Crete a chunk cache system that will store the _un-active_ chunks. 
+- [ ] Create a way to sync voxel data between theads. 
+- [ ] Create a way to interpret the voxel data for each thread that may need to. 
 
