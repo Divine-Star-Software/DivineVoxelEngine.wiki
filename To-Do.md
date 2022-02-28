@@ -103,6 +103,6 @@ To-Do List for the project. This contains some far-off goals for the project as 
 ## Multi-Threading 
 - [ ] Create an _active_ chunk system. ACtive chunks will be loaded into a shared array buffer that can be accessed by multiple threads. 
 - [ ] Crete a chunk cache system that will store the _un-active_ chunks. 
-- [ ] Create a way to sync voxel data between theads. 
+- [ ] Create a way to sync voxel data between threads by passing the shared array buffer to each thread and mapping to its location hash. 
 - [ ] Create a way to interpret the voxel data for each thread that may need to. 
 
