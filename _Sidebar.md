@@ -33,9 +33,10 @@
 - [Create Custom Voxel Shape](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Custom-Voxel-Shape)
 - [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
+### Research
+- [Research](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
 ### Other
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
-- [Research](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
 - [Contributions & Code Style Guide](/Divine-Star-Software/DivineVoxelEngine/wiki/Contributions-&-Code-Style-Guide)
 - [To Do](/Divine-Star-Software/DivineVoxelEngine/wiki/To-Do)
