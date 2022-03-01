@@ -1,0 +1,11 @@
+## Lighting
+
+- [Reddit: Fast Flood Fill In A Voxel Game: Part 1](https://www.reddit.com/r/gamedev/comments/2iru8i/fast_flood_fill_lighting_in_a_blocky_voxel_game/)
+- [Reddit: Fast Flood Fill In A Voxel Game: Part 2](https://www.reddit.com/r/gamedev/comments/2k7gxt/fast_flood_fill_lighting_in_a_blocky_voxel_game/)
+- [0 FPS: Voxel Lighting](https://0fps.net/2018/02/21/voxel-lighting/)
+- [0 FPS: Voxel AO](https://0fps.net/2013/07/03/ambient-occlusion-for-minecraft-like-worlds/)
+- [Stack Exchange: How can I implement lighting in a voxel engine?](https://gamedev.stackexchange.com/questions/21245/how-can-i-implement-lighting-in-a-voxel-engine)
+- [Stack Exchange: How can I implement voxel-based lighting with occlusion in a Minecraft-style game?](https://gamedev.stackexchange.com/questions/19207/how-can-i-implement-voxel-based-lighting-with-occlusion-in-a-minecraft-style-gam)
+- [Stack Exchange: Minecraft-Style Voxel Sunlight Algorithm](https://gamedev.stackexchange.com/questions/170011/minecraft-style-voxel-sunlight-algorithm)
+## Data Saving
+- [Node.JS Docs: Zlib](https://nodejs.org/api/zlib.html)
