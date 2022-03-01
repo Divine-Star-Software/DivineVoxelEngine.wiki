@@ -33,7 +33,7 @@ this.DVEW.worldGeneration.voxelPalette.getVoxelPaletteIdFromGlobalPalette(
   );
 //create 3d array for chunk 
 const chunkVoxels: number[] = [];
-  for (let x = 0; x < +this.chunkWidth; x++) {
+  for (let x = 0; x < this.chunkWidth; x++) {
    for (let z = 0; z < this.chunkDepth; z++) {
     for (let y = 0; y < this.chunkHeight; y++) {
      if (y <= 61) {
