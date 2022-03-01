@@ -21,6 +21,7 @@ To make that process easier you can use the Flat3DArray helper class. You can ge
 ```ts
   this._3dArray = this.DVEW.UTIL.getFlat3DArray();
 ```
+Now here is a full example: 
 
 ```ts
 //get palette id
