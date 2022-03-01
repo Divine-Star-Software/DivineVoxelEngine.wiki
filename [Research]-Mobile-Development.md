@@ -1,0 +1,4 @@
+- [web workers](https://caniuse.com/webworkers)
+- [shared array buffer](https://caniuse.com/sharedarraybuffer)
+- [typed arrays](https://caniuse.com/typedarrays)
+- [webgl 2](https://caniuse.com/webgl2)
