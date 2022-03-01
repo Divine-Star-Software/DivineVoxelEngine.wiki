@@ -1,3 +1,8 @@
+2-28-2022
+- All voxel data is now stored in a flat array. 
+- Chunk bounds data is now stored in a single class called Chunk Bounds. 
+- Replaced all 3d arrays with Flat3DArray
+
 2-27-2022
 - Fixed light gradient bugs. 
 - Added a hook for voxels to run after all textures are registered. 
