@@ -16,6 +16,12 @@ DVEW.worldData.requestVoxelAdd("dve:dreamstonepillar","default", x, y, z);
 To add a voxel manually you must first get its palette id and then call **paintVoxel** from World Generation. This will produce the correct id for the chunk.
 Once you have the id you can just simply add it to the chunk data. 
 
+To make that process easier you can use the Flat3DArray helper class. You can get an instance of it from the __UTIL__ class in any context.
+
+```ts
+  this._3dArray = this.DVEW.UTIL.getFlat3DArray();
+```
+
 ```ts
 //get palette id
 const dreamstone = this.DVEW.worldGeneration.paintVoxel(
@@ -30,9 +36,7 @@ const chunkVoxels: any[][][] = [];
    for (let z = 0; z < this.chunkDepth; z++) {
     for (let y = 0; y < this.chunkHeight; y++) {
      if (y <= 61) {
-      chunkVoxels[x] ??= [];
-      chunkVoxels[x][z] ??= [];
-      chunkVoxels[x][z][y] = dreamstone;
+       this._3dArray.setValue(x, y, z, chunkVoxels, dreamstone);
      }
     }
    }
