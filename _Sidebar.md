@@ -35,6 +35,7 @@
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
 ### Research
 - [Research](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
+- [Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Lighting)
 ### Other
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
