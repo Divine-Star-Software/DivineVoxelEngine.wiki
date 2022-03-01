@@ -7,5 +7,3 @@
 - [Stack Exchange: How can I implement lighting in a voxel engine?](https://gamedev.stackexchange.com/questions/21245/how-can-i-implement-lighting-in-a-voxel-engine)
 - [Stack Exchange: How can I implement voxel-based lighting with occlusion in a Minecraft-style game?](https://gamedev.stackexchange.com/questions/19207/how-can-i-implement-voxel-based-lighting-with-occlusion-in-a-minecraft-style-gam)
 - [Stack Exchange: Minecraft-Style Voxel Sunlight Algorithm](https://gamedev.stackexchange.com/questions/170011/minecraft-style-voxel-sunlight-algorithm)
-## Data Saving
-- [Node.JS Docs: Zlib](https://nodejs.org/api/zlib.html)
