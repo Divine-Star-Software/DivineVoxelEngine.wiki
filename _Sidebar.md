@@ -34,8 +34,14 @@
 - [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
 ### Research
-- [Research](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
+- [Main](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
 - [Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Lighting)
+- [Data](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Data)
+- [Meshing](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Meshing)
+- [Texturing](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Texturing)
+- [World Interaction](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-World-Interaction)
+- [Phyiscs](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Physics)
+- [Mobile Development](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Mobile-Development)
 ### Other
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
