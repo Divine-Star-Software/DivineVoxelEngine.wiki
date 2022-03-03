@@ -9,6 +9,9 @@
 - Created a class to handle a flat array as a 3d array 
 - Replaced voxel data with a flat array instead of a 3d array. 
 
+2-1-2022
+Taking a break from the engine for a while. Will just work on adding more examples and thinking deeply about a physics/interaction engine. 
+
 1-30-2022
 - Added a way to auto rebuild and do light updates when first creating a chunk or updating it. 
 - Added regions. 
