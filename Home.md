@@ -60,6 +60,7 @@ To change the example world go into **electron/app/index.html** and change the f
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
 ### Research
 - [Main](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
+- [Multi-Threading](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Multi---Threading)
 - [Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Lighting)
 - [Data](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Data)
 - [Meshing](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Meshing)
