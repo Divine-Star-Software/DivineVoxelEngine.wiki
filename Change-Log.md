@@ -1,3 +1,7 @@
+3-5-2022
+- Per Chunk Voxel Pallets will no longer be a thing. There will only be per-region and global voxel pallets. 
+  - This will make it much easier to sync data between threads. 
+
 2-28-2022
 - All voxel data is now stored in a flat array. 
 - Chunk bounds data is now stored in a single class called Chunk Bounds. 
