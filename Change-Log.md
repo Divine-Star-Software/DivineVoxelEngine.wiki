@@ -1,6 +1,9 @@
 3-5-2022
 - Per Chunk Voxel Pallets will no longer be a thing. There will only be per-region and global voxel pallets. 
   - This will make it much easier to sync data between threads. 
+- Added the Matrix and Matrix hub classes to connect shared chunk array data between multiple threads.
+  - Now voxel data stored in chunks can be either a number array or an Uint32Array. 
+- Fixed light gradient issues again. But still, need to fix the grading around light level 0 sources. 
 
 2-28-2022
 - All voxel data is now stored in a flat array. 
