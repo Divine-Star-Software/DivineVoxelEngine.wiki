@@ -9,6 +9,7 @@ Here is a collection of sources that I found when conducting research to build t
 - [noa-engine](https://github.com/fenomas/noa)
 - [Minetest](https://github.com/minetest/minetest)
 - [Terasology](https://github.com/MovingBlocks/Terasology)
+- [PlanetBuilderWeb](http://svenfrankson.github.io/PlanetBuilderWeb/index.html)
 
 ## Posts
 
