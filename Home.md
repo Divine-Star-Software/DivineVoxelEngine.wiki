@@ -67,6 +67,7 @@ To change the example world go into **electron/app/index.html** and change the f
 - [Texturing](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Texturing)
 - [World Interaction](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-World-Interaction)
 - [Phyiscs](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Physics)
+- [Server Use](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Server-Use)
 - [Mobile Development](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Mobile-Development)
 ### Other
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
