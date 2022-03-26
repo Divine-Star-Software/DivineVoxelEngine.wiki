@@ -14,3 +14,4 @@ Here is a collection of sources that I found when conducting research to build t
 ## Posts
 
 - [The Poor Mans Voxel Engine](https://www.reddit.com/r/gamedev/comments/2wdaw4/the_poor_mans_voxel_engine/)
+- [The Perfect Voxel Engine](https://voxely.net/blog/the-perfect-voxel-engine/)
