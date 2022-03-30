@@ -1,3 +1,4 @@
 - [Stackoverflow - Reduce mutex overhead in multi-threading voxel algorithms](https://stackoverflow.com/questions/23235018/reduce-mutex-overhead-in-multi-threading-voxel-algorithms)
 - [Shared Array Buffer - MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer)
+- [Atomics](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics)
 - [Race Conditions - Baeldung](https://www.baeldung.com/cs/race-conditions)
