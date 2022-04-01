@@ -41,13 +41,13 @@ const full_Sun_And_Blue_RGB_Light_Air = 0b0000_0000_0000_0000_1111_0000_0000_111
 
 The engine has functions to deal with the encoding and decoding of the values so you don't have to do it yourself. 
 
-Given the format of the data, we can store 65,536 voxels for any given voxel palette. While for the light values we can only work with levels 0 -15. 
+Given the format of the data, we can store 65,536 voxels for any given voxel palette. While for the light values the engine stores sunlight and RGB light in 4 bits for each type which uses the rest of the available bits. This limits the values to a level of 0 - 15 for all light types.
 
 ## Voxel Palettes
 
 Voxel palettes are records that store voxel ids and their states. You can have one voxel in many states. Each state is registered to the voxel palette. 
 
-Voxel Palettes have three modes. They would be global, per-chunk, and pre-region. Global means there is one static voxel palette for the current world data. Per chunk means each chunk has its own voxel palette. Per-region means each region has its own voxel palette for each chunk to use. 
+Voxel Palettes have two modes. They would be global and pre-region. Global means there is one static voxel palette for the current world data. Per-region means each region has its own voxel palette for each chunk to use. 
 
 They are used to make storing the voxel data more efficient. Luckily the engine handles all of this stuff for you so you don't have to worry too much about it. 
 
