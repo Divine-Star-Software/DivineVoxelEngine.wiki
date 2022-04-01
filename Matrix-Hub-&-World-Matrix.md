@@ -7,7 +7,10 @@ The `WorldMatrix` class is basically the same as `WorldData` but in a different 
 const worldMatrix = new WorldMatrix();
 const matrixHub = new MatrixHub(worldMatrix);
 
+//returns voxel id and state id
 worldMatrix.getVoxel(0,0,0);
+//returns the raw voxel data
 worldMatrix.getData(0,0,0);
+//writes raw voxel data
 worldMatrix.setData(0,0,0);
 ```
