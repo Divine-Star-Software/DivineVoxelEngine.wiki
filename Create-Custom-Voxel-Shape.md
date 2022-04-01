@@ -1,3 +1,6 @@
+A pre-requisite for creating a custom Voxel Shape is an understanding of mesh data. Babylon.Js has some good documentation about creating a custom mesh from scratch which you can check out [here](https://doc.babylonjs.com/divingDeeper/mesh/creation/custom/custom). It will help you to understand what exactly is going when creating a Voxel Shape because all it is really doing is producing raw mesh data. 
+
+
 To make a custom voxel shape you must first make a class that implements the **VoxelShapeInterface**.
 
 It only has one function called **addToChunkMesh** that needs to be implemented. The function takes this data:
