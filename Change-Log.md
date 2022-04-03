@@ -1,3 +1,10 @@
+4-3-2022
+- Started working on the Nexus which handles physics/entities
+- Added a way to navigate through all the demos.
+- Fixed up all the demos and moved all shared code into functions. 
+- Started fixing up and organizing some of the core code.
+
+
 3-5-2022
 - Per Chunk Voxel Pallets will no longer be a thing. There will only be per-region and global voxel pallets. 
   - This will make it much easier to sync data between threads. 
