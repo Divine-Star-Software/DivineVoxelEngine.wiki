@@ -1,4 +1,11 @@
 4-3-2022
+- Renamed the class "DivineVoxelEngine" to "DivineVoxelEngineRender" and DVE to DVER. 
+ - I did this because this part of the engine is only meant to run on the main thread of the browser and render through Babylon. 
+- Added a new class called "DivineVoxelEngineServer" will fill out later but this is to run the engine on a server. 
+ - It will kind of act the same as "DivineVoxelEngineRender" by tieing together all the threads.
+- Created the first working demo for entities using "DivineVoxelEngineNexus" which is just an implementation of the Matrix. 
+
+4-3-2022
 - Started working on the Nexus which handles physics/entities
 - Added a way to navigate through all the demos.
 - Fixed up all the demos and moved all shared code into functions. 
