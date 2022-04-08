@@ -19,3 +19,4 @@ Here is a collection of sources that I found when conducting research to build t
 ## Other
 
 - [User-Friendly Programming](http://www.oualline.com/style/c08.html)
+- [We've been lied to: JavaScript is very fast](https://jyelewis.com/blog/2021-09-28-javascript-is-fast/)
