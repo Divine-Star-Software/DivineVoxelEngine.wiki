@@ -1,4 +1,15 @@
-4-3-2022
+5-1-2022
+- Started moving away from classes to just objects for certain things. Now you don't have to import a class and instantiate it to start the engine. You can just import the object directly and run its INIT function. 
+- Started moving towards better multi-threading chunk processing by moving the responsibility of processing and meshing to the builder threads. This way chunks can be built in parallel. 
+- Textures now must be registered in the Render thread and the data synced with the builder threads before any chunks can be built. 
+- The VoxelInterface is now obsolete. Now there are types for each thread that a voxel needs to exist in. For instance, there is a specific TypeScript Type for an object that must be created and registered in the Builder thread for the voxel to be actually processed. All the new types reside in the same file as the VoxelInterace. The Builder thread and the World thread each have their own VoxelManager that registers and records these specific voxel types. Each voxel type does hold a reference to one common thing and that is the VoxelData. 
+- When syncing voxel palette data to the WorldMatrix you must also supply the voxel palette record. This way the WorldMatrix can properly work by returning an array of strings from the record. The voxel palette just maps the concatenated voxel id and voxel state to a numeric value, which is its actual representation in the voxel data. The voxel palette record maps the concatenated voxel id and voxel state to an array of strings. The first string in the array is the voxel id and the second is the voxel state. This is to save on processing time from splitting the string. 
+
+
+
+
+
+4-5-2022
 - Renamed the class "DivineVoxelEngine" to "DivineVoxelEngineRender" and DVE to DVER. 
  - I did this because this part of the engine is only meant to run on the main thread of the browser and render through Babylon. 
 - Added a new class called "DivineVoxelEngineServer" will fill out later but this is to run the engine on a server. 
