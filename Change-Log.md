@@ -1,3 +1,11 @@
+5-13-2022
+- Chunks are now built-in parallel. When you call `buildChunk` it sends it to a builder thread to be built. 
+- When you call `setChunk` it will auto-sync the chunk's data in the builder thread. 
+- Chunks are now stored inside a region object in the WorldMatrix. 
+- Converted more class-based objects to just plain objects (VoxelByte, LightByte, InfoByte, and Flat3DArray). 
+- Fixed the examples. The TextureManager was not being synced to the repo for some reason. 
+- Still have a bit of clean-up work to do before I release Alpha 1.0 but other than that the engine is coming along very well. 
+
 5-1-2022
 - Started moving away from classes to just objects for certain things. Now you don't have to import a class and instantiate it to start the engine. You can just import the object directly and run its INIT function. 
 - Started moving towards better multi-threading chunk processing by moving the responsibility of processing and meshing to the builder threads. This way chunks can be built in parallel. 
