@@ -1,3 +1,8 @@
+## Chunk Data
+- [BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
+With a BigInt the engine could store more data about a voxel. Currently, each voxel only has 32 bits to work with. If JavaScript can perform bitwise operations without casting the number to a 32-bit number then the other 32 bits of that number could be used to store more information. 
+
+
 ## Data Saving
 - [Node.JS Docs: Zlib](https://nodejs.org/api/zlib.html)
 
