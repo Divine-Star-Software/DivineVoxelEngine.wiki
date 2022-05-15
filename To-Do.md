@@ -5,7 +5,6 @@ To-Do List for the project. This contains some far-off goals for the project as 
 - [ ] Create a way to save a section of chunks in an optimal way. 
 - [ ] Create a way to re-initialize the engine with different settings, voxels, and or textures. 
 - [ ] Make a proper distribution version.
-- [ ] Implement one mesh mode. 
 
 ## Shaders, Materials, & Meshes
 - [ ] Create a way to turn on and off shader effects.
@@ -101,8 +100,9 @@ To-Do List for the project. This contains some far-off goals for the project as 
 - [ ] Create a function to get what voxel is closest given a position, direction, and distance. 
 
 ## Multi-Threading 
-- [ ] Create an _active_ chunk system. ACtive chunks will be loaded into a shared array buffer that can be accessed by multiple threads. 
-- [ ] Crete a chunk cache system that will store the _un-active_ chunks. 
-- [ ] Create a way to sync voxel data between threads by passing the shared array buffer to each thread and mapping to its location hash. 
-- [ ] Create a way to interpret the voxel data for each thread that may need to. 
+- [x] Create an _active_ chunk system. Active chunks will be loaded into a shared array buffer that can be accessed by multiple threads. 
+  - Note: This was redefined as "Matrix Loaded". A chunk is "Active" if it is loaded into the Matrix and synced between threads. 
+- [x] Crete a chunk cache system that will store the _un-active_ chunks. 
+- [x] Create a way to sync voxel data between threads by passing the shared array buffer to each thread and mapping it to its location hash. 
+- [x] Create a way to interpret the voxel data for each thread that may need to. 
 
