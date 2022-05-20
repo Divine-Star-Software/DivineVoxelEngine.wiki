@@ -1,3 +1,14 @@
+5-19-2022
+- Created functions in the `Matrix` and `MatrixCentralHub` to sync and release whole regions. 
+- Added a new half box shape. 
+- Transparent voxels are actually added to the template now. 
+- Disabled back face culling for the fluid mesh and fixed rendering alpha issues. 
+- Solid mesh can not have transparent pixels but it can have alpha pixels like the flora mesh. 
+- Moved a lot of common code into the `UTIL` helper object. Such as grabbing the current worker and creating a promise that checks something on an interval.
+- Added a new object to the `UTIL` object called `WorldBounds` that calculates voxel, chunk, and regions positions and keys. And replaced all code that was doing that with that object. 
+- Redid all inter-thread communication with the new InterComm object on all threads. 
+- Got rid of all classes and just used objects instead. 
+
 5-13-2022
 - Chunks are now built-in parallel. When you call `buildChunk` it sends it to a builder thread to be built. 
 - When you call `setChunk` it will auto-sync the chunk's data in the builder thread. 
