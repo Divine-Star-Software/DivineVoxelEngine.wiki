@@ -8,6 +8,8 @@
 - Added a new object to the `UTIL` object called `WorldBounds` that calculates voxel, chunk, and regions positions and keys. And replaced all code that was doing that with that object. 
 - Redid all inter-thread communication with the new InterComm object on all threads. 
 - Got rid of all classes and just used objects instead. 
+- When you create a chunk with `WorldGeneration` it auto-created the `SharedArrayBuffer` for the chunk's voxel data.  
+- Added a new property to chunks called `position` which is just a number array with the chunk's position. Used for easy access of its position for syncing/desyncing. 
 
 5-13-2022
 - Chunks are now built-in parallel. When you call `buildChunk` it sends it to a builder thread to be built. 
