@@ -1,66 +1,72 @@
 When your first initialize or re-initialize the engine you can pass it several options as an object. 
 
 ### Texture Options
-_Textures must be the same width and height._
-|Property| Info|
-|---|---|
-| width | The width of the textures. |
-| height | The height of the textures. |
-| animationTime | The time in milliseconds to run the texture animation interval. |
+
+
+Properties for `textureOptions`.
+|Property| Type| Info|
+|---|---|---|
+| width | number | The width of the textures. |
+| height | number | The height of the textures. |
+| animationTime | number | The time in milliseconds to run the texture animation interval. |
+
+_Note: Textures must be the same width and height._
 
 ### World Options
-|Property| Info|
-|---|---|
-| voxelPaletteMode  | The voxel palette mode for finding the true id of voxels. |
+|Property| Type| Info|
+|---|---|---|
+| voxelPaletteMode | "global" | "per-region" | The voxel palette mode for finding the true id of voxels. |
+| maxX | number \| Infinity | The max X range for the world. |
+| minX | number \| -Infinity | The min X range for the world. |
+| maxZ | number \| Infinity | The max Z range for the world. |
+| minZ | number \| -Infinity | The min Z range for the world. |
+| maxY | number | The max Y range for the world. |
+| minY | number | The min Y range for the world. |
+
+_Note: Infinite Y range can be done but will not work with sunlight propagation._
 
 ### Region Options
-|Property| Info|
-|---|---|
-| regionXPow2 | The X size of a region defined as a power of 2. Ex. 4 would result in 16 meters. |
-| regionZPow2 | The Z size of a region defined as a power of 2. |
-| regionYPow2 | The Y size of a region defined as a power of 2. |
+|Property| Type| Info|
+|---|---|---|
+| regionXPow2 | number | The X size of a region defined as a power of 2. |
+| regionZPow2 | number | The Z size of a region defined as a power of 2. |
+| regionYPow2 | number | The Y size of a region defined as a power of 2. |
 
 ### Chunk Options
-|Property| Info|
-|---|---|
-| chunkXPow2 | The X size of a chunk defined as a power of 2. Ex. 4 would result in 16 meters. |
-| chunkZPow2 | The Z size of a chunk defined as a power of 2. |
-| chunkYPow2 | The Y size of a chunk defined as a power of 2. |
+|Property| Type| Info|
+|---|---|---|
+| chunkXPow2 | number | The X size of a chunk defined as a power of 2. The max is 5. |
+| chunkZPow2 | number | The Z size of a chunk defined as a power of 2. The max is 5. |
+| chunkYPow2 | number | The Y size of a chunk defined as a power of 2. The max is 7. |
 
 ### Updating Options 
-|Property| Info|
-|---|---|
-| autoRebuild | Wether or not to rebuild on voxel add or remove. |
-| rebuildMode  | Either "sync" or "async". Async mode will use the async build chunk functions. |
+|Property| Type| Info|
+|---|---|---|
+| autoRebuild | boolean | Whether or not to rebuild on voxel add or remove. |
 
 ### Light Options
-|Property| Info|
-|---|---|
-| doAO | Whether or not to calculate and display ambient occlusion. |
-| doSunLight | Whether or not to calculate and display sunlight. |
-| doRGBLight | Whether or not to calculate and display RGB light.  |
-| autoRGBLight | Whether or not to auto calculate RGB light propagation and rebuild chunks. |
-| autoSunLight | Whether or not to auto calculate Sun light propagation and rebuild chunks. |
+|Property| Type| Info|
+|---|---|---|
+| doAO | boolean | Whether or not to calculate and display ambient occlusion. |
+| doSunLight | boolean | Whether or not to calculate and display sunlight. |
+| doRGBLight | boolean | Whether or not to calculate and display RGB light.  |
+| autoRGBLight | boolean | Whether or not to auto calculate RGB light propagation and rebuild chunks. |
+| autoSunLight | boolean | Whether or not to auto calculate Sun light propagation and rebuild chunks. |
 
 
 ### Voxel Options 
-|Property| Info|
-|---|---|
-| doColors | Whether or not to calculate and display colored voxels. |
+|Property| Type| Info|
+|---|---|---|
+| doColors | boolean | This is a WIP. Whether or not to calculate and display colored voxels. |
 
 ### Material Options 
-|Property| Info|
-|---|---|
-| doAO | Whether or not to display ambient occlusion. |
-| doSunLight | Whether or not display sunlight. |
-| doRGBLight | Whether or not to display RGB light.  |
-| disableFloraShaderEffects | Whether or not to disable the default flora shader effects. |
-| disableFluidShaderEffects | Whether or not to disable the default fluid shader effects. |
-
-### Meshing Options 
-|Property| Info|
-|---|---|
-| maxBuilderThreads | The max amount of builder workers allowed to be created. |
+|Property| Type| Info|
+|---|---|---|
+| doAO |boolean | Whether or not to display ambient occlusion. |
+| doSunLight boolean || Whether or not display sunlight. |
+| doRGBLight |boolean | Whether or not to display RGB light.  |
+| disableFloraShaderEffects |boolean | This is a WIP. Whether or not to disable the default flora shader effects. |
+| disableFluidShaderEffects |boolean | This is a WIP. Whether or not to disable the default fluid shader effects. |
 
 Here is the settings type defintion:
 
