@@ -72,7 +72,7 @@ export const DebugBoxVoxelData: VoxelData = {
 
 ```
 
-#### Voxel Data
+#### VoxelBuilderThreadObject
 
 ```ts
 import type { VoxelBuilderThreadObject } from "dist/Meta/index";
