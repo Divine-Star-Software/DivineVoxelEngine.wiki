@@ -1,17 +1,14 @@
 
-To get a new chunk with an already populated 3d array of voxels just use the **getBlankChunk** function from the **WorldGeneration** helper class.
+The engine auto-creates chunks when use the functions from the `worldData` which is part of the `DVEW` thread. They will be created when you use the `paintVoxel` function. 
 
-```ts
-const chunk = DVEW.worldGeneration.getBlankChunk(false,myvoxels);
-```
+If you want to get a blank chunk object you can do this:
 
-If you want just a blank chunk to work with you can do:
 
 ```ts
 const blankChunk = DVEW.worldGeneration.getBlankChunk();
 ```
 
-Once you have your chunk is ready you have to add it to the world's current data by calling **setChunk** from the **WorldData** class.
+Once you have your chunk is ready you have to add it to the world's current data by calling **setChunk** from the **worldData** object.
 ```ts
 DVEW.worldData.setChunk(x, y, z, chunk);
 ```
