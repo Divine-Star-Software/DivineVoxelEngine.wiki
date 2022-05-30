@@ -3,7 +3,7 @@ The **WorldData** object is very important because it holds all of the data for 
 When generating data for the first time you can use the **paintVoxel** function. This will auto-create a region and chunk if it does not exist, add it to the right palette, and adjust the height map if need be. You should only use this function when generating a new chunk. If you need to update the chunk use the voxel add and remove functions.
 
 ```ts
-DVEW.worldData.paintVoxel("dve:dreamstonepillar","default",x ,y ,z);
+DVEW.worldData.paintVoxel(voxelId, voxelStateId ,x ,y ,z);
 ```
 Here are its parameters:
 
