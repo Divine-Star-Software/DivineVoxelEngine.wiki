@@ -1,6 +1,4 @@
-## Easy Add
-
-To easily add a voxel to the world's data for the first time you can use the **paintVoxel** function from World Data.
+To add a voxel to the world's data for the first time you can use the **paintVoxel** function from World Data.
 
 ```ts
 DVEW.worldData.paintVoxel("dve:dreamstonepillar","default",x ,y ,z);
