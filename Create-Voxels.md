@@ -18,7 +18,7 @@ In order to create a voxel for the engine, you must create an object that is the
 |---|---|---|
 | data | `VoxelData` | The voxel's data. |
 | trueShapeId | number |  A number for the voxel shape. Does not need to be manually set. Just include it in the object. |
-| hooks |  Record<`VoxelBuilderThreadHooks`,(`DVEB`: `DivineVoxelEngineBuilder`) => any> | A record of strings and functions. The hooks run on certain events in the `DVEB` thread. |
+| hooks |  Record<`VoxelBuilderThreadHooks`,(`DVEB`: `DivineVoxelEngineBuilder`) => any> | A record of strings mapped to functions. The hooks run on certain events in the `DVEB` thread. |
 | process | (`data`: `VoxelProcessData`, `DVEB`: `DivineVoxelEngineBuilder`) => void | A function that is called when processing a voxel for building a chunk mesh. |  
 
 ## Voxel Process Data
