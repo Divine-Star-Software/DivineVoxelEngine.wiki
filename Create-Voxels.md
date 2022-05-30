@@ -1,44 +1,49 @@
-To create a voxel you must create a class that implements the VoxelInterface. 
+In order to create a voxel for the engine, you must create an object that is the type `VoxelData` and an object that is the type `VoxelBuilderThreadObject` for the `DVEB` thread.
 
+## Voxel Data Type
+|Property| Type |Info|
+|---|---|---|
+| name | string | The full name of the voxel |
+| id | string |  The id of the voxel. |
+| shapeId | string |  The string id of the default shape of the voxel. |  
+| substance | `VoxelSubstanceType` | The voxel substance type. |
+| defaultState | any[] | The default state information for voxel palettes. |  
+| states | undefined \| any[] | An array of state information. This is not required. |  
+| lightSource | undefined \| boolean | An optional boolean that specifies if the voxel is a light source. |  
+| lightValue | undefined \|  number | An optional number that specifies the voxel's encoded light value. |  
 
-All voxels must have VoxelData attached to them. 
+## Voxel Builder Thread Object
 
-The data is defined as:
-|Property| Info|
-|---|---|
-| name | The full name of the voxel |
-| id |  The id of the voxel. |
-| shapeId | The string id of the default shape of the voxel. |  
-| substance | The voxel substance type. |
-| defaultState | The default state information for voxel palettes. |  
-| states | An array of state information. This is not required. |  
-| lightSource | An optional boolean that specifies if the voxel is a light source. |  
-| lightValue | An optional number that specifies the voxel's encoded light value. |  
+|Property| Type |Info|
+|---|---|---|
+| data | `VoxelData` | The voxel's data. |
+| trueShapeId | number |  A number for the voxel shape. Does not need to be manually set. Just include it in the object. |
+| hooks |  Record<`VoxelBuilderThreadHooks`,(`DVEB`: `DivineVoxelEngineBuilder`) => any> | A record of strings and functions. The hooks run on certain events in the `DVEB` thread. |
+| process | (`data`: `VoxelProcessData`, `DVEB`: `DivineVoxelEngineBuilder`) => void | A function that is called when processing a voxel for building a chunk mesh. |  
 
-All voxels must have a process function that is passed VoxelProccessData. 
-
-VoxelProcess data is defined as:
-|Property| Info|
-|---|---|
-| voxelState | The string ID for the voxel's state. |
-| voxelData | The data from the chunk for the voxel. It is the encoded byte data. |
-| exposedFaces | An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
-| aoTemplate | The template being created for the ambient occlusion shading. |
-| lightTemplate| The template being created for the lighting shading. |
-| uvTemplate | The template being created for UV mapping of the mesh. |
-| shapeTemplate | The template being created that represents the numbered version of the shapeId for each voxel. |
-| shapeStateTemplate | The template being created that represents the shape states that will be passed to the voxel shape. |
-| chunkX | The current chunk X position. |
-| chunkY | The current chunk Y position. |
-| chunkZ | The current chunk Z position. |
-| x | The current x position relative to the chunk. |
-| y | The current y position relative to the chunk. |
-| z | The current z position relative to the chunk. |
+## Voxel Process Data
+|Property | Type | Info |
+|---|---|---|
+| exposedFaces | number[] |An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
+| faceStates | number[] |An array of 0/1 numbers for the six faces that represent whether or not the faces mesh quad should be flipped for smooth lighting | 
+| voxelState | string | The string ID for the voxel's state. |
+| voxelData | number |The data from the chunk for the voxel. It is the encoded byte data. |
+| aoTemplate | number[] | The template being created for the ambient occlusion shading. |
+| lightTemplate| number[] |The template being created for the lighting shading. |
+| uvTemplate | number[] |The template being created for UV mapping of the mesh. |
+| shapeTemplate |number[] | The template being created that represents the numbered version of the shapeId for each voxel. |
+| shapeStateTemplate |number[] | The template being created that represents the shape states that will be passed to the voxel shape. |
+| chunkX | number |The current chunk X position. |
+| chunkY | number |TThe current chunk Y position. |
+| chunkZ | number |TThe current chunk Z position. |
+| x | number |TThe current x position relative to the chunk. |
+| y | number |TThe current y position relative to the chunk. |
+| z | number |TThe current z position relative to the chunk. |
 
 In the process function, the UVS for each face that will be represented must be added to the UV template. 
 To run the default sun light, AO shading, color, and RGB lighting run:
 ```ts
-  this.voxelHelper.processVoxelLight(data, this);
+  DVEB.voxelHelper.processVoxelLight(data, this);
 ```
 
 Also in the process function, you must provide the current shape id for the voxel. To pass it the default id just do:
@@ -48,72 +53,65 @@ Also in the process function, you must provide the current shape id for the voxe
 
 If you want to override them you must push data onto the correct templates. 
 
-Here is an example voxel:
+Here is an example voxel set up. 
+
+#### VoxelData
+
 ```ts
-import type {
- VoxelData,
- VoxelInteface,
- VoxelProcessData,
-} from "../../../../out/Meta/World/Voxels/Voxel.types";
-import type { VoxelHelperInterface } from "../../../../out/Meta/World/Voxels/VoxelHelper.interface";
+import type { VoxelData } from "dist/Meta/index";
 
-export class Dreamestone implements VoxelInteface {
- data = <VoxelData>{
-  name: "Dream Stone",
-  shapeId: "Box",
-  id: "dve:dreamstone",
-  substance: "solid",
-  defaultState: ["dve:dreamstone", 0],
- };
- hooks = {};
- trueShapeId = 0;
+export const DebugBoxVoxelData: VoxelData = {
+ name: "Debug Box",
+ shapeId: "Box",
+ id: "dve:debugbox",
+ substance: "solid",
+ defaultState: ["dve:debugbox", 0],
+ lightSource: true,
+ lightValue: 0b1111_1111_1111_1111,
+};
 
- constructor(public voxelHelper: VoxelHelperInterface) {}
+```
 
- process(data: VoxelProcessData): void {
-  let topUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "dreamstone",
-   "grassy-top"
-  );
-  let bottomUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "dreamstone"
-  );
-  let sideUV = this.voxelHelper.textureManager.getTextureUV(
-   "solid",
-   "dreamstone",
-   "grassy-side"
-  );
+#### Voxel Data
+
+```ts
+import type { VoxelBuilderThreadObject } from "dist/Meta/index";
+import { DebugBoxVoxelData } from "./DebugBox.voxel.data.js";
+
+export const DebugBoxVoxelBuilderThread: VoxelBuilderThreadObject = {
+ data: DebugBoxVoxelData,
+ trueShapeId: 1,
+ hooks: {},
+ process (data, DVEB) {
+  let topUV = DVEB.textureManager.getTextureUV("solid", "debug", "top");
+  let bottomUV = DVEB.textureManager.getTextureUV("solid", "debug", "bottom");
+  let northUV = DVEB.textureManager.getTextureUV("solid", "debug", "north");
+  let southUV = DVEB.textureManager.getTextureUV("solid", "debug", "south");
+  let eastUV = DVEB.textureManager.getTextureUV("solid", "debug", "east");
+  let westUV = DVEB.textureManager.getTextureUV("solid", "debug", "west");
 
   if (data.exposedFaces[0]) {
    data.uvTemplate.push(topUV);
-  } else {
-   sideUV = bottomUV;
   }
   if (data.exposedFaces[1]) {
    data.uvTemplate.push(bottomUV);
   }
   if (data.exposedFaces[2]) {
-   data.uvTemplate.push(sideUV);
+   data.uvTemplate.push(westUV);
   }
   if (data.exposedFaces[3]) {
-   data.uvTemplate.push(sideUV);
+   data.uvTemplate.push(eastUV);
   }
   if (data.exposedFaces[4]) {
-   data.uvTemplate.push(sideUV);
+   data.uvTemplate.push(northUV);
   }
   if (data.exposedFaces[5]) {
-   data.uvTemplate.push(sideUV);
+   data.uvTemplate.push(southUV);
   }
-
-//pass the default shape state
-  data.shapeStateTemplate.push(0);
-//pass the default shape id
   data.shapeTemplate.push(this.trueShapeId);
-//do the default calculation for light colors
-  this.voxelHelper.processVoxelLight(data, this);
-  return;
- }
-}
+  data.shapeStateTemplate.push(0);
+  DVEB.voxelHelper.processVoxelLight(data, this.data);
+ },
+};
+
 ```
