@@ -1,91 +1,104 @@
 Divine Voxel Engine runs in four separate contexts. Them being:
-- Main Thread
-- World Thread 
-- Mesh Builder Thread
-- Fluid Mesh Builder Thread
+- Render Thread (`DVER`)
+  - This is the main thread in the browser. Handles the rendering of the world. 
+- World Thread (`DVEW`)
+  - This thread handles all the world's data and syncs it between the threads using Shared Array Buffers. 
+- Mesh Builder Thread (`DVEB`)
+  - This thread handles the actual construction of the visual representation of the world data. 
+- Propagation Thread (`DVEP`)
+  - This thread handles things like light propagation and removal. 
 
-It must be imported and initialized in each. 
 
-## Main Thread Initialization
+For each part of the engine that runs in a thread, there is an object that you must import and run its `$INIT` function. 
+
+Please note all `$INIT` functions are async so you must use `await` to ensure that everything works correctly. 
+
+## Render Thread Initialization
+
+For the render thread, you just import the `DVER` object into the main context of the browser. This thread will handle the initialization of all the other threads.
+Its `$INIT` function will either take a path to the worker's script or the actual Worker objects.
+
+But before you run the `$INIT` function make sure to register the textures beforehand. 
+
+Then after your Babylon.js scene is set up you pass the scene in the **$SCENEINIT** function. 
+
+|Property| Type | Note | 
+|---|---|---|
+| worldWorker | string \| Worker | The thread for `DVEW`. |
+| builderWorker |  string \| Worker[] | The thread for `DVEB`. |
+| propagationWorker | string \| Worker[] | The thread for `DVEP`. |
+| nexusWorker | undefined \| string \| Worker | An optional thread. Its object is `DVEN`. |
+
 
 This is the basic initialization for the main thread:
 
 ```ts
-import { DivineVoxelEngine } from "../../out/Core/DivineVoxelEngine.js";
-
-(async()=>{
-const DVE = new DivineVoxelEngine();
-
+import { DVER } from "../../dist/Render/DivineVoxelEngineRender.js";
+import { RegisterTexutres } from "../Shared/Functions/RegisterTextures.js";
+RegisterTexutres(DVER);
 //Before the babylon.js scene is created run:
 await DVE.$INIT({
- worldWorkerPath: "../../../js/World1/World/index.js",
- builderWorkerPath: "../../../js/Shared/Builder/builder.js",
- fluidBuilderWorkerPath: "../../../js/Shared/FluidBuilder/fluidbuilder.js",
+ worldWorker: "../../../js/World1/World/index.js",
+ builderWorker: "../../../js/Shared/Builder/builder.js",
+ propagationWorker: "../../../js/Shared/FluidBuilder/fluidbuilder.js",
 });
 
 //After the babylon.js scene is created run:
 await DVE.$SCENEINIT({ scene: scene });
-})();
-
 ```
-First, you import Divine Voxel Engine then create the object itself. Then you run the **$INIT** function and pass it the location of the worker scripts for each context. Right now the path is relative to the scripts that receive them. 
-Then after your Babylon.js scene is set up you pass the scene in the **$SCENEINIT** function. 
 
 ## World Thread Initialization
+
+To initialize the world thread you must import the `DVEW` object into the world workers script. 
+
+But before you run the `$INIT` function make sure to register the voxel data beforehand. 
+
+You can pass a callback function or just use `await` to ensure that is ready to use. 
 
 This is the basic initialization for the world thread:
 
 ```ts
-import { DivineVoxelEngineWorld } from "../../../out/World/DivineVoxelEngineWorld.js";
-
-const DVEW = new DivineVoxelEngineWorld(self as any);
-
-//register your textures
-//register your voxels
-
-//on init done function
-const start = () => {
-}
-
-(async () => {
- await DVEW.$INIT({
-  onReady: start,
-  onMessage: (message: string, data: any[]) => {},
- });
-})();
-
+import { DVEW } from "../../../dist/World/DivineVoxelEngineWorld.js";
+import { RegisterVoxels } from "../../Shared/Functions/RegisterVoxelData.js";
+//Make sure to register the voxels before running $INIT
+RegisterVoxels(DVEW);
+await DVEW.$INIT({ onReady: () => {} });
 ```
-First, you import and create Divine Voxel Engine World. Then you register all your textures than your voxels. Then you can run **$INIT**. 
-You must pass it a start function to run once it is done, and a function to receive custom messages from the main thread. 
 
-If you need to do more stuff after initialization make sure to wrap it an async function and wait for it to be done.
+## Builder Thread Initialization
 
-## Mesh Builder Thread Initialization
+To initialize the builder thread you must import the `DVEB` object into the builder workers script. 
 
-This is the basic initialization for the mesh builder thread:
+But before you run the `$INIT` function make sure to register the voxel builder thread objects and custom voxel shapes beforehand. 
+
+You can pass a callback function or just use `await` to ensure that is ready to use. 
+
+This is the basic initialization for the builder thread:
 
 ```ts
-import { DivineVoxelEngineBuilder } from "../../../out/Builder/DivineVoxelEngineBuilder.js";
-
-const DVEB = new DivineVoxelEngineBuilder();
-
-//register your custom shapes
-
-DVEB.$INIT((self as any));
+import { DVEB } from "../../../dist/Builder/DivineVoxelEngineBuilder.js";
+import { RegisterVoxelsForBuilderThread } from "../../Shared/Functions/RegisterVoxelsBuilderThread.js";
+//register your custom shapes if any
+//then register voxel objects for the builder thread
+ RegisterVoxelsForBuilderThread(DVEB);
+await DVEB.$INIT({ onReady: () => {} });
 ```
-First, you import Divine Voxel Engine Builder then you can register your custom voxel shapes. Then you must run **$INIT**. 
+## Propagation Thread Initialization
 
-## Fluid Mesh Builder Thread Initialization
+To initialize the propagation thread you must import the `DVEP` object into the world workers script. 
 
-This is the basic initialization for the fluid mesh builder thread:
+But before you run the `$INIT` function make sure to register the voxel data beforehand. 
+
+You can pass a callback function or just use `await` to ensure that is ready to use. 
+
+This is the basic initialization for the propagation thread:
 
 ```ts
-import {DivineVoxelEngineFluidBuilder} from "../../../out/Builder/FluidBuilder/DivineVoxelEngineFluidBuilder.js";
-
-const DVEFB = new DivineVoxelEngineFluidBuilder();
-
-//register custom fluid voxel shapes
-
-DVEFB.$INIT((self as any));
+import { DVEP } from "../../../dist/Propagation/DivineVoxelEngineWorldPropagation.js";
+import { RegisterVoxels } from "../Functions/RegisterVoxelData.js";
+//register voxel data
+RegisterVoxels(DVEP);
+await DVEP.$INIT({ onReady: () => {} });
 ```
-First, you import Divine Voxel Engine Fluid Builder then you can register your custom fluid voxel shapes. Then you must run **$INIT**. 
+
+
