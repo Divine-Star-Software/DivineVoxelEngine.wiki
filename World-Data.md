@@ -1,4 +1,4 @@
-The **WorldData** class is very important because it holds all of the data for the chunks of the world. 
+The **WorldData** object is very important because it holds all of the data for the chunks of the world. 
 
 When generating data for the first time you can use the **paintVoxel** function. This will auto-create a region and chunk if it does not exist, add it to the right palette, and adjust the height map if need be. You should only use this function when generating a new chunk. If you need to update the chunk use the voxel add and remove functions.
 
@@ -20,9 +20,9 @@ Here are its parameters:
 To remove or add a voxel and auto rebuild you can do this:
 ```ts
 //add
-DVEW.worldData.requestVoxelAdd(x, y, z, voxelId, voxelStateId);
+await DVEW.worldData.requestVoxelAdd(x, y, z, voxelId, voxelStateId);
 //remove
-DVEW.worldData.requestVoxelBeRemoved(x, y, z);
+await DVEW.worldData.requestVoxelBeRemoved(x, y, z);
 ```
 #### Request Voxel Add
 
@@ -51,6 +51,7 @@ DVEW.worldData.getLight(x,y,z);
 DVEW.worldData.setLight(x,y,z,0);
 DVEW.worldData.getVoxel(x,y,z);
 DVEW.worldData.getData(x,y,z);
+//Dangerous to use unless you know what you are doing. 
 DVEW.worldData.setData(x,y,z,0)
 ```
 
