@@ -51,7 +51,6 @@ To change the example world go into **electron/app/index.html** and change the f
 - [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Generation-Helper)
 ### Lighting
 - [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
-- [Manual Light Propagation](/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
 - [Enable & Disable Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/Enable-&-Disable-Lighting)
 ### Voxel Shapes
