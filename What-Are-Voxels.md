@@ -22,13 +22,11 @@ The engine categorizes voxels into four substances. Them being:
 
 Solid and transparent voxels are combined into the same mesh per chunk. 
 
-Fluid, magma, and flora voxels have their own mesh. Flora and magma meshes have a per chunk mesh.
-
-While the fluid voxel type is combined into one mesh for the whole world. 
+Fluid, magma, and flora voxels have their own per-chunk mesh.
 
 The voxel substances are also used to calculate exactly which face is exposed. So, for instance, flora voxels don't get culled when next to a solid one.
 
-## Voxel Data
+## Raw Voxel Data
 
 Voxels are stored as encoded numbers in the chunk data. Encoded means the actual data for the voxel is not the number itself but the bits of the number.
 
