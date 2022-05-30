@@ -10,7 +10,7 @@ It only has one function called **addToChunkMesh** that needs to be implemented.
 | `positions` | number[] | The positions array for the whole chunk mesh. | 
 | `indices` | number[] | The indices array for the whole chunk mesh. | 
 | `RGBLightColors` | number[] | The RGBLightColors array for the whole chunk mesh. | 
-| `sunLightColors`  number[] | The sunLightColors array for the whole chunk mesh. | 
+| `sunLightColors` | number[] | The sunLightColors array for the whole chunk mesh. | 
 | `AOColors` | number[] | The AOColors array for the whole chunk mesh. | 
 | `colors` | number[] | The colors array for the whole chunk mesh. | 
 | `uvs` | number[] | The uvs array for the whole chunk mesh. | 
