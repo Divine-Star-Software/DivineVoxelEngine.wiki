@@ -8,7 +8,6 @@ Here is a high-level overview of how to use the engine:
 3. Register any custom voxel shapes.
 4. Register textures and animations.
 5. Create and register voxels.
-6. Create or use the global voxel palette.
 6. Populate the world's data with chunks that contain arrays of voxel data.
 7. Request chunks to be built or removed.
 
