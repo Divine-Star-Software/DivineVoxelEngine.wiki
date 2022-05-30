@@ -25,12 +25,15 @@ But before you run the `$INIT` function make sure to register the textures befor
 
 After your Babylon.js `scene` is set up you must pass the scene to the `DVER` `$SCENEINIT` function. 
 
+### `DVER` `$INIT` fucntion paramets. 
 |Property| Type | Note | 
 |---|---|---|
 | worldWorker | string \| Worker | The thread for `DVEW`. |
 | builderWorker |  string \| Worker[] | The thread for `DVEB`. |
 | propagationWorker | string \| Worker[] | The thread for `DVEP`. |
 | nexusWorker | undefined \| string \| Worker | An optional thread. Its object is `DVEN`. |
+
+You can also pass overrides for the engine settings here as well. Please see : [Engine Options](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
 
 
 This is the basic initialization for the main thread:
