@@ -1,77 +1,28 @@
- To register a voxel you must first import and initialize them. Then you call **registerVoxel** from the voxel manager and pass it the object.
+To register voxels for the engine you must register their `VoxelData` in the `DVEW` and `DVEP` thread and also register their `VoxelBuilderThreadObject` objects in the `DVEB` thread. `DVEP`, `DVEW`, and `DVEB` have a `voxelManager` object that has either a `registerVoxelData` or `registerVoxel` function.
 
-To add it to the global voxel palette you must call **registerVoxelForGlobalPalette**. 
-
-To add the voxel to the per-chunk palette you must call **registerVoxelForPerChunkVoxelPalette**.
-
-This will automatically add the voxel and all its states.
-
-Here is an example:
+## Register Voxels For `DVEP` and `DVEW`: 
 
 ```ts
-import { Dreamestone } from "../Voxels/Solid/DreamStone.js";
-import { DreamGrassBlock } from "../Voxels/Solid/DreamGrassBlock.js";
-import { DebugBox } from "../Voxels/Solid/DebugBox.js";
-import { DreamStonePillar } from "../Voxels/Solid/DreamStonePillar.js";
-import { DreamGrass } from "../Voxels/Flora/DreamGrass.js";
-import { LiquidDreamEther } from "../Voxels/Fluid/LiquidDreamEther.js";
+//types
+import type { DivineVoxelEngineWorld } from "../../../dist/World/DivineVoxelEngineWorld.js"; //voxels
+//voxels
+import { DebugBoxVoxelData } from "../Voxels/Solid/DebugBox/DebugBox.voxel.data.js";
 
-export function RegisterVoxels(
- DVEW: DivineVoxelEngineWorld,
- voxelPaletteMode: "global" | "per-chunk"
-) {
- //solid
- const debugBlock = new DebugBox(DVEW.voxelHelper);
- DVEW.voxelManager.registerVoxelData(debugBlock);
- const dreamStone = new Dreamestone(DVEW.voxelHelper);
- DVEW.voxelManager.registerVoxelData(dreamStone);
- const dreamStonePillar = new DreamStonePillar(DVEW.voxelHelper);
- DVEW.voxelManager.registerVoxelData(dreamStonePillar);
- const dreamGrassBlock = new DreamGrassBlock(DVEW.voxelHelper);
- DVEW.voxelManager.registerVoxelData(dreamGrassBlock);
+export function RegisterVoxels(DVEW: DivineVoxelEngineWorld | DivineVoxelEnginePropagation) {
+ DVEW.voxelManager.registerVoxelData(DebugBoxVoxelData);
+}
+```
 
- //flora
- const dreamGrass = new DreamGrass(DVEW.voxelHelper);
- DVEW.voxelManager.registerVoxelData(dreamGrass);
+## Register Voxels For `DVEB`:
 
- //fluid
- const liquidDreamEther = new LiquidDreamEther(DVEW.voxelHelper);
- DVEW.voxelManager.registerVoxelData(liquidDreamEther);
+```ts
+//types
+import type { DivineVoxelEngineBuilder } from "../../../dist/Builder/DivineVoxelEngineBuilder.js"; //voxels
+//voxels
+import { DebugBoxVoxelBuilderThread } from "../../Shared/Voxels/Solid/DebugBox/DebugBox.voxel.builder.js";
 
- if (voxelPaletteMode == "global") {
-  //solid
-  DVEW.worldGeneration.registerVoxelForGlobalPalette(debugBlock);
-  DVEW.worldGeneration.registerVoxelForGlobalPalette(dreamStone);
-  DVEW.worldGeneration.registerVoxelForGlobalPalette(
-   dreamStonePillar
-  );
-  DVEW.worldGeneration.registerVoxelForGlobalPalette(
-   dreamGrassBlock
-  );
-  //flora
-  DVEW.worldGeneration.registerVoxelForGlobalPalette(dreamGrass);
-  //fluid
-  DVEW.worldGeneration.registerVoxelForGlobalPalette(
-   liquidDreamEther
-  );
- }
- if (voxelPaletteMode == "per-chunk") {
-  //solid
-  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(debugBlock);
-  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(dreamStone);
-  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(
-   dreamStonePillar
-  );
-  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(
-   dreamGrassBlock
-  );
-  //flora
-  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(dreamGrass);
-  //fluid
-  DVEW.worldGeneration.registerVoxelForPerChunkVoxelPalette(
-   liquidDreamEther
-  );
- }
+export function RegisterVoxelsForBuilderThread(DVEB: DivineVoxelEngineBuilder) {
+ DVEB.voxelManager.registerVoxel(DebugBoxVoxelBuilderThread);
 }
 ```
 
