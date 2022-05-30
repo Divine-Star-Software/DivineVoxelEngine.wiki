@@ -72,6 +72,12 @@ Here is the settings type defintion:
 
 ```ts
 export type EngineSettingsData = {
+ nexus?: {
+  enabled: boolean;
+ };
+ server?: {
+  enabled: boolean;
+ };
  textureOptions?: {
   width: number;
   height: number;
@@ -79,6 +85,12 @@ export type EngineSettingsData = {
  };
  world?: {
   voxelPaletteMode: "global" | "per-region";
+  maxX : number,
+  minX : number,
+  maxZ : number,
+  minZ : number,
+  maxY : number,
+  minY : number
  };
  regions?: {
   regionXPow2: number;
@@ -93,7 +105,6 @@ export type EngineSettingsData = {
  };
  updating?: {
   autoRebuild: boolean;
-  rebuildMode: "sync" | "async";
  };
  lighting?: {
   doAO: boolean;
@@ -112,8 +123,6 @@ export type EngineSettingsData = {
   doSunLight: boolean;
   doRGBLight: boolean;
  };
- meshing?: {
-  maxBuilderThreads: number;
- };
 };
+
 ```
