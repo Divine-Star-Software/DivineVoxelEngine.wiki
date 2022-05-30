@@ -1,35 +1,13 @@
-Currently, the default texture size is 16x16. Texture size and creation are handled in the texture creator in the main thread. All textures must be the same size and be the same width and height. So if you want to change that you must alter the texture creator. 
+In order to register a texture for use you must register it in the main thread using the `textureManager` which is part of the `DVER` object. 
+
 
 To register a texture you must do the following:
 ```ts
-export function RegisterTexutres(DVEW: DivineVoxelEngineWorld) {
- DVEW.textureManager.defineDefaultTexturePath("assets/textures");
+import type { DivineVoxelEngineRender } from "../../../out/Render/DivineVoxelEngineRender.js";
+export function RegisterTexutres(DVER: DivineVoxelEngineRender) {
+ DVER.textureManager.defineDefaultTexturePath("assets/textures");
 
- DVEW.textureManager.registerTexture("solid", {
-  name: "Debug Texture",
-  id: "debug",
-  frames: 0,
-  varations: {
-   top: { frames: 0 },
-   bottom: { frames: 0 },
-   north: { frames: 0 },
-   south: { frames: 0 },
-   east: { frames: 0 },
-   west: { frames: 0 },
-  },
- });
-
- DVEW.textureManager.registerTexture("solid", {
-  name: "Dream Stone Textures",
-  id: "dreamstone",
-  frames: 0,
-  varations: {
-   "grassy-top": { frames: 0 },
-   "grassy-side": { frames: 0 },
-  },
- });
-
- DVEW.textureManager.registerTexture("fluid", {
+ DVER.textureManager.registerTexture("fluid", {
   name: "Liquid Dream Ether Texture",
   id: "liquid-dream-ether",
   frames: 0,
@@ -41,7 +19,6 @@ export function RegisterTexutres(DVEW: DivineVoxelEngineWorld) {
    },
   },
  });
-
 }
 
 ```
