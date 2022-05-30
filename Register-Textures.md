@@ -1,32 +1,25 @@
 In order to register a texture for use you must register it in the main thread using the `textureManager` which is part of the `DVER` object. 
 
+The `textureManager` has a function called `registerTexture` its first parameter being the `VoxelSubstanceType` that the texture will belong to. This is important because when the engine creates the material for each `VoxelSubstanceType` it will only pass the textures that are needed for it. So, only fluid textures can be accessed by the fluid material. 
 
-To register a texture you must do the following:
-```ts
-import type { DivineVoxelEngineRender } from "../../../out/Render/DivineVoxelEngineRender.js";
-export function RegisterTexutres(DVER: DivineVoxelEngineRender) {
- DVER.textureManager.defineDefaultTexturePath("assets/textures");
+The second parameter is the actual texture data.
 
- DVER.textureManager.registerTexture("fluid", {
-  name: "Liquid Dream Ether Texture",
-  id: "liquid-dream-ether",
-  frames: 0,
-  varations: {
-   still: {
-    frames: 6,
-    animKeys: [1, 2, 3, 4, 5, 6, 5, 4, 3, 2],
-    globalFrameTime: 2,
-   },
-  },
- });
-}
+## Texture Data 
+_The texture data also includes `TextureAnimationData`_
+|Property| Type| Info|
+|---|---|---|
+| `name` | string | The name of the texture. |
+| `id` | string | The id for the texture. |
+| `path` | undefined \| string | An override for the specific texture path. |
+| `variations` | Record<string, `TextureAnimationData`>  | A record of texture variations and their animation data. |
 
-```
-First, you must set the default asset path. You can specify other paths directly on each texture though. 
-Then you run **registerTexture** from the Texture Manager. You must provide it the voxel substance type that the texture will be used for. 
-Then its name, id, how many animation frames it has (must be greater than 1 if it is animated), if it is animated you must then provide its keys which is just an array index order for the frames of the animated texture. 
-
-After all of that, you can supply it with variations. Varations exist in the same folder as the texture and can be used to create different versions of the same thing.
+## Texture Animation Data
+|Property| Type| Info|
+|---|---|---|
+| `frames` | number | The number of animation frames for the texture. Must be set to 0 if it is not animated.  |
+| `animKeys` | undefined \| number[] | If the texture is animated this must be set. It specifies the animation frame order. |
+| `globalFrameTime` | undefined \| number | Sets a frame time for every frame of the animation. |
+| `animKeyFrameTimes` | undefined \| number[]  | Sets a frame time for every given frame in the `animKeys` property. |
 
 ### File Structure 
 
@@ -48,79 +41,26 @@ liquid-dream-ether/still-2.png
 liquid-dream-ether/still-3.png
 ```
 
-### Animations
-
-Another thing to note about animations is that you have two options for setting delays for each frame. 
-
-You can set **globalFrameTime** to set a delay for every frame.
-
-Or you can provide **animKeyFrameTimes** which is an array of delay times for every keyframe. 
-
-
-###  Texture Data
-The current type definition for the texture data that is needed when registering is:
+Here is an example of registering a texture with varations and animations: 
 ```ts
-export type TextureAnimationData = {
-    /**# Frames
-  * If the texture has animation frames the number of frames must be set to the number
-  * texture animatoin images. This number must be greater than 1.
-  *
-  * The number will be used to locate all the associated frames.
-  *
-  * Example: If you specify 3 frames for a texture with the ID **dreamstone** the folder would look like this:
-  * - dreamstone/default-1.png
-  * - dreamstone/default-2.png
-  * - dreamstone/default-3.png
-  */
- frames: number;
- /**# Anim Keys
-  * If the texture is animated you must supply the anim key frames which
-  * is just the order of the frames.
-  */
- animKeys?: number[]; 
-/**# Global Frame Time
- * ---
- * Specifies how many frames every anim key should be display. 
- */
- globalFrameTime ?: number,
- /**# Anim Key Frame Time
-  * ---
-  * If set globalFrameTime will be ignored. 
-  * Specifies how many frames every anim should be displayed.
-  * You must supply a number for every animKey.  
-  */
- animKeyFrameTimes ?: number[]
+import type { DivineVoxelEngineRender } from "../../../out/Render/DivineVoxelEngineRender.js";
+export function RegisterTexutres(DVER: DivineVoxelEngineRender) {
+//Override the default locatiom if need be. 
+ DVER.textureManager.defineDefaultTexturePath("assets/textures");
+
+ DVER.textureManager.registerTexture("fluid", {
+  name: "Liquid Dream Ether Texture",
+  id: "liquid-dream-ether",
+  frames: 0,
+  variations: {
+   still: {
+    frames: 6,
+    animKeys: [1, 2, 3, 4, 5, 6, 5, 4, 3, 2],
+    globalFrameTime: 2,
+   },
+  },
+ });
 }
-export type TextureData = {
- /**# Name
-  * The name of the texutre.
-  */
- name: string;
- /**# ID
-  * The id of the texture.
-  * This will be used to locate the file.
-  */
- id: string;
- /**# Path
-  * If the texture is not in the default path specify it here.
-  */
- path?: string;
- /**# Varations
-  * The name of the texture must be default with the folder being its ID.
-  * Variations allow you to add variations to the same texture.
-  *
-  * If you add a variation of "grassy-top" you must you include in the
-  * folder of the texture one with the name 'grassy-top'.
-  *
-  * So the files in that folder would be for a texture with the ID **dreamstone**
-  * - dreamstone/default.png
-  * - dreamstone/grassy-top.png
-  */
- varations?: Record<string, TextureAnimationData>;
-}
-& TextureAnimationData
-;
+
 ```
-
-
 
