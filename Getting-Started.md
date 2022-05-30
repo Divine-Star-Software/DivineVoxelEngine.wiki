@@ -1,4 +1,4 @@
-# Starting With The Repo
+## Starting With The Repo
 The easiest way to get started is to download the repo and check out the Election folder. There you will find all the examples and a working app you can play around with. 
 
 Since the repo does not include the node modules just make sure to do this:
@@ -10,7 +10,7 @@ npm run start
 
 This will just install the needed dependencies. 
 
-# Starting Your Own Project
+## Starting Your Own Project
 
 Divine Voxel Engine has only two dependencies.
 They are:
