@@ -7,40 +7,40 @@ DVEW.worldData.paintVoxel("dve:dreamstonepillar","default",x ,y ,z);
 ```
 Here are its parameters:
 
-| Parameter | Info |
-| --- | --- |
-| voxeId | The string id of the voxel. |
-| voxelStateId | The voxel's state id. |
-| x | The world space position x to paint to. | 
-| y | The world space position y to paint to. | 
-| z | The world space position z to paint to. | 
+| Parameter | Type | Info |
+| --- | --- | --- |
+| `voxeId` | string | The string id of the voxel. |
+| `voxelStateId` | string | The voxel's state id. |
+| `x` | number | The world space position x to paint to. | 
+| `y` | number | The world space position y to paint to. | 
+| `z` | number | The world space position z to paint to. | 
 
 ### Add or Remove Voxels
 
-To remove or add a voxel and auto rebuild you can do this:
+To remove or add a voxel and auto rebuild chunks and run light updates you can do this:
 ```ts
 //add
-await DVEW.worldData.requestVoxelAdd(x, y, z, voxelId, voxelStateId);
+await DVEW.worldData.requestVoxelAdd(voxelId, voxelStateId, x, y, z);
 //remove
 await DVEW.worldData.requestVoxelBeRemoved(x, y, z);
 ```
 #### Request Voxel Add
 
-| Parameter | Info |
-| --- | --- |
-| voxeId | The string id of the voxel. |
-| voxelStateId | The voxel's state id. |
-| x | The world space position x to add the voxel to. | 
-| y | The world space position y to add the voxel to. | 
-| z | The world space position z to add the voxel to. | 
+| Parameter | Type | Info |
+| --- | --- | --- |
+| `voxeId` | string | The string id of the voxel. |
+| `voxelStateId` | string | The voxel's state id. |
+| `x` | number | The world space position x to add to. | 
+| `y` | number | The world space position y to add to. | 
+| `z` | number | The world space position z to add to. | 
 
 #### Request Voxel Remove
 
-| Parameter | Info |
-| --- | --- |
-| x | The world space position x to remove. | 
-| y | The world space position y to remove. | 
-| z | The world space position z to remove. | 
+| Parameter | Type | Info |
+| --- | --- | --- |
+| `x` | number | The world space position x to remove. | 
+| `y` | number | The world space position y to remove. | 
+| `z` | number | The world space position z to remove. | 
 
 
 ## Other Functions
@@ -57,13 +57,6 @@ DVEW.worldData.setData(x,y,z,0)
 
 With them, you can add and access voxel data anywhere without worrying about the relative position. 
 
-But given a chunk X, Y, and Z the actual positon of a voxel is defined as:
-
-```ts
-const trueX = voxelRelativePosition.x + ChunkX;
-const trueY = voxelRelativePosition.y + ChunkY;
-const trueZ = voxelRelativePosition.z + ChunkZ;
-```
 
 ### Chunks
 
