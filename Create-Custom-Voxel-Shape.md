@@ -44,367 +44,127 @@ The return data type is as follows:
 
 Here is an example shape:
 ```ts
-import type { ShapeHelperInterface } from "Meta/Builder/Shapes/ShapeHelper.interface";
+import { DVEB } from "../../../DivineVoxelEngineBuilder.js";
 import type {
  VoxelShapeAddData,
- VoxelShapeAddReturnData,
  VoxelShapeInterface,
 } from "Meta/Builder/Shapes/VoxelShape.interface";
 
-type BoxFaceFunction = (data: VoxelShapeAddData) => VoxelShapeAddReturnData;
+type BoxFaceFunction = (data: VoxelShapeAddData) => void;
 
-export class BoxVoxelShape implements VoxelShapeInterface {
- id = "Box";
- width: number = 0.5;
- depth: number = 0.5;
- height: number = 0.5;
- constructor(public shapeHelper: ShapeHelperInterface) {}
- faces: Record<number, BoxFaceFunction> = {
-  //add top face
-  0: (data: VoxelShapeAddData) => {
-   data.positions.push(
-    data.position.x + -this.width,
-    data.position.y + this.height,
-    data.position.z + -this.depth,
-    data.position.x + -this.width,
-    data.position.y + this.height,
-    data.position.z + this.depth,
-    data.position.x + this.width,
-    data.position.y + this.height,
-    data.position.z + this.depth,
-    data.position.x + this.width,
-    data.position.y + this.height,
-    data.position.z + -this.depth
-   );
-   data.indices.push(
-    data.indicieIndex + 3,
-    data.indicieIndex + 2,
-    data.indicieIndex,
-    data.indicieIndex + 2,
-    data.indicieIndex + 1,
-    data.indicieIndex
-   );
-   const uv = data.unTemplate[data.uvTemplateIndex];
-   data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateLightColor(
-    data.RGBLightColors,
-    data.sunLightColors,
-    data.lightTemplate,
-    data.lightIndex
-   );
-   this.shapeHelper.calculateAOColor(
-    data.AOColors,
-    data.aoTemplate,
-    data.aoIndex
-   );
+const shapeDimensions = {
+ width: 0.5,
+ depth: 0.5,
+ height: 0.5,
+};
 
-   return {
-    newIndicieIndex: data.indicieIndex + 4,
-    newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newlightIndex: data.lightIndex + 4,
-    newColorIndex: data.colorIndex + 4,
-    newAOIndex: data.aoIndex + 4,
-   };
-  },
-  //add bottom face
-  1: (data: VoxelShapeAddData) => {
-   data.positions.push(
-    data.position.x + -this.width,
-    data.position.y + -this.height,
-    data.position.z + -this.depth,
-    data.position.x + this.width,
-    data.position.y + -this.height,
-    data.position.z + -this.depth,
-    data.position.x + this.width,
-    data.position.y + -this.height,
-    data.position.z + this.depth,
-    data.position.x + -this.width,
-    data.position.y + -this.height,
-    data.position.z + this.depth
-   );
-   data.indices.push(
-    data.indicieIndex + 2,
-    data.indicieIndex + 1,
-    data.indicieIndex,
-
-    data.indicieIndex + 3,
-    data.indicieIndex + 2,
-    data.indicieIndex
-   );
-   const uv = data.unTemplate[data.uvTemplateIndex];
-   data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateLightColor(
-    data.RGBLightColors,
-    data.sunLightColors,
-    data.lightTemplate,
-    data.lightIndex
-   );
-   this.shapeHelper.calculateAOColor(
-    data.AOColors,
-    data.aoTemplate,
-    data.aoIndex
-   );
-
-   return {
-    newIndicieIndex: data.indicieIndex + 4,
-    newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newlightIndex: data.lightIndex + 4,
-    newColorIndex: data.colorIndex + 4,
-    newAOIndex: data.aoIndex + 4,
-   };
-  },
-  //add west face
-  2: (data: VoxelShapeAddData) => {
-   data.positions.push(
-    data.position.x + this.width,
-    data.position.y + this.height,
-    data.position.z + -this.depth,
-
-    data.position.x + this.width,
-    data.position.y + this.height,
-    data.position.z + this.depth,
-
-    data.position.x + this.width,
-    data.position.y + -this.height,
-    data.position.z + this.depth,
-
-    data.position.x + this.width,
-    data.position.y + -this.height,
-    data.position.z + -this.depth
-   );
-   data.indices.push(
-    data.indicieIndex + 2,
-    data.indicieIndex + 1,
-    data.indicieIndex,
-
-    data.indicieIndex + 3,
-    data.indicieIndex + 2,
-    data.indicieIndex
-   );
-   const uv = data.unTemplate[data.uvTemplateIndex];
-   data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateLightColor(
-    data.RGBLightColors,
-    data.sunLightColors,
-    data.lightTemplate,
-    data.lightIndex
-   );
-   this.shapeHelper.calculateAOColor(
-    data.AOColors,
-    data.aoTemplate,
-    data.aoIndex
-   );
-   return {
-    newIndicieIndex: data.indicieIndex + 4,
-    newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newlightIndex: data.lightIndex + 4,
-    newColorIndex: data.colorIndex + 4,
-    newAOIndex: data.aoIndex + 4,
-   };
-  },
-  //add east face
-  3: (data: VoxelShapeAddData) => {
-   data.positions.push(
-    data.position.x + -this.width,
-    data.position.y + this.height,
-    data.position.z + this.depth,
-    data.position.x + -this.width,
-    data.position.y + this.height,
-    data.position.z + -this.depth,
-
-    data.position.x + -this.width,
-    data.position.y + -this.height,
-    data.position.z + -this.depth,
-    data.position.x + -this.width,
-    data.position.y + -this.height,
-    data.position.z + this.depth
-   );
-   data.indices.push(
-    data.indicieIndex + 2,
-    data.indicieIndex + 1,
-    data.indicieIndex,
-
-    data.indicieIndex + 3,
-    data.indicieIndex + 2,
-    data.indicieIndex
-   );
-   const uv = data.unTemplate[data.uvTemplateIndex];
-   data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateLightColor(
-    data.RGBLightColors,
-    data.sunLightColors,
-    data.lightTemplate,
-    data.lightIndex
-   );
-   this.shapeHelper.calculateAOColor(
-    data.AOColors,
-    data.aoTemplate,
-    data.aoIndex
-   );
-   return {
-    newIndicieIndex: data.indicieIndex + 4,
-    newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newlightIndex: data.lightIndex + 4,
-    newColorIndex: data.colorIndex + 4,
-    newAOIndex: data.aoIndex + 4,
-   };
-  },
-  //add north face
-  4: (data: VoxelShapeAddData) => {
-   data.positions.push(
-    data.position.x + -this.width,
-    data.position.y + this.height,
-    data.position.z + -this.depth,
-
-    data.position.x + this.width,
-    data.position.y + this.height,
-    data.position.z + -this.depth,
-    data.position.x + this.width,
-    data.position.y + -this.height,
-    data.position.z + -this.depth,
-
-    data.position.x + -this.width,
-    data.position.y + -this.height,
-    data.position.z + -this.depth
-   );
-   data.indices.push(
-    data.indicieIndex + 2,
-    data.indicieIndex + 1,
-    data.indicieIndex,
-
-    data.indicieIndex + 3,
-    data.indicieIndex + 2,
-    data.indicieIndex
-   );
-   const uv = data.unTemplate[data.uvTemplateIndex];
-   data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateLightColor(
-    data.RGBLightColors,
-    data.sunLightColors,
-    data.lightTemplate,
-    data.lightIndex
-   );
-   this.shapeHelper.calculateAOColor(
-    data.AOColors,
-    data.aoTemplate,
-    data.aoIndex
-   );
-   return {
-    newIndicieIndex: data.indicieIndex + 4,
-    newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newlightIndex: data.lightIndex + 4,
-    newColorIndex: data.colorIndex + 4,
-    newAOIndex: data.aoIndex + 4,
-   };
-  },
-  //add south face
-  5: (data: VoxelShapeAddData) => {
-   data.positions.push(
-    data.position.x + this.width,
-    data.position.y + this.height,
-    data.position.z + this.depth,
-    data.position.x + -this.width,
-    data.position.y + this.height,
-    data.position.z + this.depth,
-    data.position.x + -this.width,
-    data.position.y + -this.height,
-    data.position.z + this.depth,
-    data.position.x + this.width,
-    data.position.y + -this.height,
-    data.position.z + this.depth
-   );
-   data.indices.push(
-    data.indicieIndex + 2,
-    data.indicieIndex + 1,
-    data.indicieIndex,
-    data.indicieIndex + 3,
-    data.indicieIndex + 2,
-    data.indicieIndex
-   );
-   const uv = data.unTemplate[data.uvTemplateIndex];
-   data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
-   this.shapeHelper.calculateLightColor(
-    data.RGBLightColors,
-    data.sunLightColors,
-    data.lightTemplate,
-    data.lightIndex
-   );
-   this.shapeHelper.calculateAOColor(
-    data.AOColors,
-    data.aoTemplate,
-    data.aoIndex
-   );
-   return {
-    newIndicieIndex: data.indicieIndex + 4,
-    newUVTemplateIndex: data.uvTemplateIndex + 1,
-    newlightIndex: data.lightIndex + 4,
-    newColorIndex: data.colorIndex + 4,
-    newAOIndex: data.aoIndex + 4,
-   };
-  },
- };
-
- addToChunkMesh(data: VoxelShapeAddData) {
-  data.position.x += this.width;
-  data.position.z += this.depth;
-  data.position.y += this.height;
-
-  if (this.shapeHelper.util.isFaceExposexd(data.face, "top")) {
-   const newData = this.faces[0](data);
-   data.indicieIndex = newData.newIndicieIndex;
-   data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.lightIndex = newData.newlightIndex;
-   data.aoIndex = newData.newAOIndex;
-   data.colorIndex = newData.newColorIndex;
-  }
-  if (this.shapeHelper.util.isFaceExposexd(data.face, "bottom")) {
-   const newData = this.faces[1](data);
-   data.indicieIndex = newData.newIndicieIndex;
-   data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.lightIndex = newData.newlightIndex;
-   data.aoIndex = newData.newAOIndex;
-   data.colorIndex = newData.newColorIndex;
-  }
-  if (this.shapeHelper.util.isFaceExposexd(data.face, "west")) {
-   const newData = this.faces[2](data);
-   data.indicieIndex = newData.newIndicieIndex;
-   data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.lightIndex = newData.newlightIndex;
-   data.aoIndex = newData.newAOIndex;
-   data.colorIndex = newData.newColorIndex;
-  }
-  if (this.shapeHelper.util.isFaceExposexd(data.face, "east")) {
-   const newData = this.faces[3](data);
-   data.indicieIndex = newData.newIndicieIndex;
-   data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.lightIndex = newData.newlightIndex;
-   data.aoIndex = newData.newAOIndex;
-   data.colorIndex = newData.newColorIndex;
-  }
-  if (this.shapeHelper.util.isFaceExposexd(data.face, "north")) {
-   const newData = this.faces[4](data);
-   data.indicieIndex = newData.newIndicieIndex;
-   data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.lightIndex = newData.newlightIndex;
-   data.aoIndex = newData.newAOIndex;
-   data.colorIndex = newData.newColorIndex;
-  }
-  if (this.shapeHelper.util.isFaceExposexd(data.face, "south")) {
-   const newData = this.faces[5](data);
-   data.indicieIndex = newData.newIndicieIndex;
-   data.uvTemplateIndex = newData.newUVTemplateIndex;
-   data.lightIndex = newData.newlightIndex;
-   data.aoIndex = newData.newAOIndex;
-   data.colorIndex = newData.newColorIndex;
-  }
-  return {
-   newIndicieIndex: data.indicieIndex,
-   newUVTemplateIndex: data.uvTemplateIndex,
-   newColorIndex: data.colorIndex,
-   newlightIndex: data.lightIndex,
-   newAOIndex: data.aoIndex,
-  };
+const processDefaultFaceData = (data: VoxelShapeAddData, flip: boolean) => {
+ const uv = data.unTemplate[data.uvTemplateIndex];
+ if (!flip) {
+  data.uvs.push(0, 0, uv, 1, 0, uv, 1, 1, uv, 0, 1, uv);
+ } else {
+  data.uvs.push(1, 0, uv, 1, 1, uv, 0, 1, uv, 0, 0, uv);
  }
-}
+ DVEB.shapeHelper.calculateLightColor(
+  data.RGBLightColors,
+  data.sunLightColors,
+  data.lightTemplate,
+  data.lightIndex
+ );
+ DVEB.shapeHelper.calculateAOColor(
+  data.AOColors,
+  data.aoTemplate,
+  data.aoIndex
+ );
+ data.uvTemplateIndex += 1;
+ data.lightIndex += 4;
+ data.colorIndex += 4;
+ data.aoIndex += 4;
+};
+
+const faceFunctions: Record<number, BoxFaceFunction> = {
+ //add top face
+ 0: (data: VoxelShapeAddData) => {
+  const flip = DVEB.shapeHelper.shouldFaceFlip(data.face, "top");
+  DVEB.shapeBuilder.addFace("top", data.position, shapeDimensions, data, flip);
+  processDefaultFaceData(data, flip);
+ },
+ //add bottom face
+ 1: (data: VoxelShapeAddData) => {
+  const flip = DVEB.shapeHelper.shouldFaceFlip(data.face, "bottom");
+  DVEB.shapeBuilder.addFace(
+   "bottom",
+   data.position,
+   shapeDimensions,
+   data,
+   flip
+  );
+  processDefaultFaceData(data, flip);
+ },
+ //add east face
+ 2: (data: VoxelShapeAddData) => {
+  const flip = DVEB.shapeHelper.shouldFaceFlip(data.face, "east");
+  DVEB.shapeBuilder.addFace("east", data.position, shapeDimensions, data, flip);
+  processDefaultFaceData(data, flip);
+ },
+ //add west face
+ 3: (data: VoxelShapeAddData) => {
+  const flip = DVEB.shapeHelper.shouldFaceFlip(data.face, "west");
+  DVEB.shapeBuilder.addFace("west", data.position, shapeDimensions, data, flip);
+  processDefaultFaceData(data, flip);
+ },
+ //add north face
+ 4: (data: VoxelShapeAddData) => {
+  const flip = DVEB.shapeHelper.shouldFaceFlip(data.face, "south");
+  DVEB.shapeBuilder.addFace(
+   "south",
+   data.position,
+   shapeDimensions,
+   data,
+   flip
+  );
+  processDefaultFaceData(data, flip);
+ },
+ //add south face
+ 5: (data: VoxelShapeAddData) => {
+  const flip = DVEB.shapeHelper.shouldFaceFlip(data.face, "north");
+  DVEB.shapeBuilder.addFace(
+   "north",
+   data.position,
+   shapeDimensions,
+   data,
+   flip
+  );
+  processDefaultFaceData(data, flip);
+ },
+};
+
+export const BoxVoxelShape: VoxelShapeInterface = {
+ id: "Box",
+ addToChunkMesh(data: VoxelShapeAddData) {
+  data.position.x += shapeDimensions.width;
+  data.position.z += shapeDimensions.depth;
+  data.position.y += shapeDimensions.height;
+  if (DVEB.shapeHelper.isFaceExposexd(data.face, "top")) {
+   faceFunctions[0](data);
+  }
+  if (DVEB.shapeHelper.isFaceExposexd(data.face, "bottom")) {
+   faceFunctions[1](data);
+  }
+  if (DVEB.shapeHelper.isFaceExposexd(data.face, "east")) {
+   faceFunctions[2](data);
+  }
+  if (DVEB.shapeHelper.isFaceExposexd(data.face, "west")) {
+   faceFunctions[3](data);
+  }
+  if (DVEB.shapeHelper.isFaceExposexd(data.face, "south")) {
+   faceFunctions[4](data);
+  }
+  if (DVEB.shapeHelper.isFaceExposexd(data.face, "north")) {
+   faceFunctions[5](data);
+  }
+  return DVEB.shapeHelper.produceShapeReturnData(data);
+ },
+};
 
 ```
