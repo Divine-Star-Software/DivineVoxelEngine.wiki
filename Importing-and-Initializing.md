@@ -28,10 +28,10 @@ After your Babylon.js `scene` is set up you must pass the scene to the `DVER` `$
 ### `DVER` `$INIT` fucntion paramets. 
 |Property| Type | Note | 
 |---|---|---|
-| worldWorker | string \| Worker | The thread for `DVEW`. |
-| builderWorker |  string \| Worker[] | The thread for `DVEB`. |
-| propagationWorker | string \| Worker[] | The thread for `DVEP`. |
-| nexusWorker | undefined \| string \| Worker | An optional thread. Its object is `DVEN`. |
+| `worldWorker` | string \| Worker | The thread for `DVEW`. |
+| `builderWorker` |  string \| Worker[] | The thread for `DVEB`. |
+| `propagationWorker` | string \| Worker[] | The thread for `DVEP`. |
+| `nexusWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVEN`. |
 
 You can also pass overrides for the engine settings here as well. Please see : [Engine Options](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
 
