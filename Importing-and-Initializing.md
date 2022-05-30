@@ -5,8 +5,10 @@ Divine Voxel Engine runs in four separate contexts. Them being:
   - This thread handles all the world's data and syncs it between the threads using Shared Array Buffers. 
 - Mesh Builder Thread (`DVEB`)
   - This thread handles the actual construction of the visual representation of the world data. 
+  - Multiple Workers are needed for this. So, if you create the workers themselves you must create an array of them. 
 - Propagation Thread (`DVEP`)
   - This thread handles things like light propagation and removal. 
+  - Multiple Workers are needed for this. So, if you create the workers themselves you must create an array of them. 
 
 
 For each part of the engine that runs in a thread, there is an object that you must import and run its `$INIT` function. 
