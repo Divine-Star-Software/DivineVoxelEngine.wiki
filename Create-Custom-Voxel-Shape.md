@@ -5,26 +5,28 @@ To make a custom voxel shape you must first make a class that implements the **V
 
 It only has one function called **addToChunkMesh** that needs to be implemented. The function takes this data:
 
-| Property | Info |
-| --- | --- |
-| positions | The positions array for the whole chunk mesh. | 
-| indices | The indices array for the whole chunk mesh. | 
-| RGBLightColors | The RGBLightColors array for the whole chunk mesh. | 
-| sunLightColors | The sunLightColors array for the whole chunk mesh. | 
-| AOColors | The AOColors array for the whole chunk mesh. | 
-| colors | The colors array for the whole chunk mesh. | 
-| uvs | The uvs array for the whole chunk mesh. | 
-| face | An encoded number that describes what faces are visible | 
-| indicieIndex | The index for the indicie count of the whole chunk mesh. | 
-| unTemplate | An UInt16 Array that has each UV index created from the voxel. |
-| uvTemplateIndex | The current index of the uvTemplate | 
-| colorTemplate | A Float32 Array that has each color created from the voxel. |
-| colorTemplateIndex | The current index of the colorTemplate. | 
-| lightTemplate | A Float32 Array that has each encoded light color created from the voxel. |
-| lightIndex | The current index of the light template. | 
-| aoTemplate|  A Float32 Array that has each sun light color created from the voxel. |
-| aoIndex| The current index of the aoTemplate. | 
-| position | An object that has the x, y, and x of the voxel. |
+| Property | Type | Info |
+| --- | --- | --- |
+| `positions` | number[] | The positions array for the whole chunk mesh. | 
+| `indices` | number[] | The indices array for the whole chunk mesh. | 
+| `RGBLightColors` | number[] | The RGBLightColors array for the whole chunk mesh. | 
+| `sunLightColors`  number[] | The sunLightColors array for the whole chunk mesh. | 
+| `AOColors` | number[] | The AOColors array for the whole chunk mesh. | 
+| `colors` | number[] | The colors array for the whole chunk mesh. | 
+| `uvs` | number[] | The uvs array for the whole chunk mesh. | 
+| `face` | number | An encoded number that describes what faces are visible | 
+| `indicieIndex`  | number | The index for the indicie count of the whole chunk mesh. | 
+| `shapeStateTemplate` | number[] | A array for shape states. |
+| `shapeStateIndex` | number | The current index of the shapeStateTemplate. | 
+| `unTemplate` | number[]  | An array that has each UV index created from the voxel. |
+| `uvTemplateIndex` | number | The current index of the uvTemplate | 
+| `colorTemplate` | number[]  | An array that has each color created from the voxel. |
+| `colorTemplateIndex` | number | The current index of the colorTemplate. | 
+| `lightTemplate` | number  | number[] | An array that has each encoded light color created from the voxel. |
+| `lightIndex` | number | The current index of the light template. | 
+| `aoTemplate` | number[] |  An array that has each sun light color created from the voxel. |
+| `aoIndex` | number | The current index of the aoTemplate. | 
+| `position` | {x:number,y:number,z:number} | An object that has the x, y, and x of the voxel. |
 
 The function is called in a loop that builds each chunk mesh. You have direct access to update the data of the mesh based on the template data. 
 
@@ -34,13 +36,13 @@ The function must return an object with the new indexes for the mesh indices and
 
 The return data type is as follows:
 
-| Property | Info |
-| --- | --- |
-| newIndicieIndex | The new index for the indices of the whole chunk mesh. | 
-| newUVTemplateIndex | The new index for the uv template of the whole chunk mesh. | 
-| newColorIndex | The new index for the color template of the whole chunk mesh. | 
-| newLightIndex | The new index for the light color template of the whole chunk mesh. | 
-| newAOIndex | The new index for the s AO color template of the whole chunk mesh. | 
+| Property |  Type | Info |
+| --- | --- | --- |
+| `newIndicieIndex` | number | The new index for the indices of the whole chunk mesh. | 
+| `newUVTemplateIndex` | number | The new index for the uv template of the whole chunk mesh. | 
+| `newColorIndex` | number | The new index for the color template of the whole chunk mesh. | 
+| `newLightIndex` | number | The new index for the light color template of the whole chunk mesh. | 
+| `newAOIndex` | number | The new index for the s AO color template of the whole chunk mesh. | 
 
 Here is an example shape:
 ```ts
