@@ -6,6 +6,7 @@ Below are their ids and other info.
 | ID |  Description | Faces |
 | --- | --- | --- |
 | Box | A box or cube. Defined as 1x1x1 meters. | 6 |
+| HalfBox| Same as the box but cut in half. | 6 |
 | FullBoxDiagonalIntersection | Two double-sided faces that create a diagonal cross. Useful for plants. | 2 | 
 
 
