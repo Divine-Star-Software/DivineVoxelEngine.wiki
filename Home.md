@@ -46,9 +46,8 @@ To change the example world go into **electron/app/index.html** and change the f
 ### Multi Threading 
 - [Matrix & Matrix Central Hub](/Divine-Star-Software/DivineVoxelEngine/wiki/Matrix-&-Matrix-Central-Hub)
 - [Matrix Hub & World Matrix](/Divine-Star-Software/DivineVoxelEngine/wiki/Matrix-Hub-&-World-Matrix)
-### World Generation
+### World Data & Generation
 - [World Data](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Data)
-- [World Generation Helper](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Generation-Helper)
 ### Lighting
 - [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
