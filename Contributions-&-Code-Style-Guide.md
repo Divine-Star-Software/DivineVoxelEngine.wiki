@@ -23,11 +23,12 @@ To keep the code consistent and understandable I follow some guidelines.
 
 - Camel case for variables. No capital letters unless it is an acronym.
 - Camel case with first char capitalized for classes and imported functions.
-- A class that handles many functions and actions must be called a Manager. 
-- A class that handles communication with other threads must be called [Name Of Thread]Comm.
+- An object that handles many functions and actions must be called a Manager. 
+- An object that handles communication with other threads must be called [Name Of Thread]Comm.
 - All files that just have types must have .types in the file name. 
 - All files that have an interface must have .interface in the name. 
 - Each function and variable name must make sense and actually describe what it is and what it does. 
+- Do not use classes only use objects unless an object needs to be made more than once. 
     
 ## Project Structure
 
@@ -43,9 +44,9 @@ To keep the code consistent and understandable I follow some guidelines.
         - Divine Voxel Engine World - **DVEW** - World Data and Processing Thread
         - Divine Voxel Engine Nexus - **DVEN** - Entity and Logic Thread
         - Divine Voxel Engine Builder - **DVEB** - Mesh Builder Thread
-        - Divine Voxel Engine Fluid Builder - **DVEFB** - Fluid Mesh Builder Thread
+        - Divine Voxel Engine Propagation- **DVEP* - Light Propagation Thread
 - Important initial logic is set up in special init functions. 
-- If a bunch of contexts needs to use some specific code it is attached to the UTIL class.
+- If a bunch of contexts needs to use some specific code it is attached to the UTIL object.
 - If in a context there needs to be a lot of interaction between several classes then it must be broken out into a function.
 
 ## Philosophy 
