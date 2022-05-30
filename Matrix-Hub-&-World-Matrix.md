@@ -8,9 +8,9 @@ import { MatrixHub } from "../dist/Matrix/MatrixHub.js";
 import { WorldMatrix } from "../dist/Matrix/WorldMatrix.js";
 
 //returns voxel id and state id
-WorldMatrix .getVoxel(0,0,0);
+WorldMatrix.getVoxel(0,0,0);
 //returns the raw voxel data
-WorldMatrix .getData(0,0,0);
-//writes raw voxel data
+WorldMatrix.getData(0,0,0);
+//writes raw voxel data !! Dangerous to do this unless you know what you are doing. 
 WorldMatrix.setData(0,0,0);
 ```
