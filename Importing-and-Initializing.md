@@ -23,7 +23,7 @@ Its `$INIT` function will either take a path to the worker's script or the actua
 
 But before you run the `$INIT` function make sure to register the textures beforehand. 
 
-Then after your Babylon.js scene is set up you pass the scene in the **$SCENEINIT** function. 
+After your Babylon.js `scene` is set up you must pass the scene to the `DVER` `$SCENEINIT` function. 
 
 |Property| Type | Note | 
 |---|---|---|
