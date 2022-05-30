@@ -26,7 +26,7 @@ It only has one function called **addToChunkMesh** that needs to be implemented.
 | `lightIndex` | number | The current index of the light template. | 
 | `aoTemplate` | number[] |  An array that has each sun light color created from the voxel. |
 | `aoIndex` | number | The current index of the aoTemplate. | 
-| `position` | {x:number,y:number,z:number} | An object that has the x, y, and x of the voxel. |
+| `position` | {`x`: number, `y`: number, `z`: number} | An object that has the x, y, and x of the voxel. |
 
 The function is called in a loop that builds each chunk mesh. You have direct access to update the data of the mesh based on the template data. 
 
