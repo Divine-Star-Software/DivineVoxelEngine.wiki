@@ -3,42 +3,42 @@ In order to create a voxel for the engine, you must create an object that is the
 ## Voxel Data Type
 |Property| Type |Info|
 |---|---|---|
-| name | string | The full name of the voxel |
-| id | string |  The id of the voxel. |
-| shapeId | string |  The string id of the default shape of the voxel. |  
-| substance | `VoxelSubstanceType` | The voxel substance type. |
-| defaultState | any[] | The default state information for voxel palettes. |  
-| states | undefined \| any[] | An array of state information. This is not required. |  
-| lightSource | undefined \| boolean | An optional boolean that specifies if the voxel is a light source. |  
-| lightValue | undefined \|  number | An optional number that specifies the voxel's encoded light value. |  
+| `name` | string | The full name of the voxel |
+| `id` | string |  The id of the voxel. |
+| `shapeId` | string |  The string id of the default shape of the voxel. |  
+| `substance` | `VoxelSubstanceType` | The voxel substance type. |
+| `defaultState` | any[] | The default state information for voxel palettes. |  
+| `states` | undefined \| any[] | An array of state information. This is not required. |  
+| `lightSource` | undefined \| boolean | An optional boolean that specifies if the voxel is a light source. |  
+| `lightValue` | undefined \|  number | An optional number that specifies the voxel's encoded light value. |  
 
 ## Voxel Builder Thread Object
 
 |Property| Type |Info|
 |---|---|---|
-| data | `VoxelData` | The voxel's data. |
-| trueShapeId | number |  A number for the voxel shape. Does not need to be manually set. Just include it in the object. |
-| hooks |  Record<`VoxelBuilderThreadHooks`,(`DVEB`: `DivineVoxelEngineBuilder`) => any> | A record of strings mapped to functions. The hooks run on certain events in the `DVEB` thread. |
-| process | (`data`: `VoxelProcessData`, `DVEB`: `DivineVoxelEngineBuilder`) => void | A function that is called when processing a voxel for building a chunk mesh. |  
+| `data` | `VoxelData` | The voxel's data. |
+| `trueShapeId` | number |  A number for the voxel shape. Does not need to be manually set. Just include it in the object. |
+| `hooks` |  Record<`VoxelBuilderThreadHooks`,(`DVEB`: `DivineVoxelEngineBuilder`) => any> | A record of strings mapped to functions. The hooks run on certain events in the `DVEB` thread. |
+| `process` | (`data`: `VoxelProcessData`, `DVEB`: `DivineVoxelEngineBuilder`) => void | A function that is called when processing a voxel for building a chunk mesh. |  
 
 ## Voxel Process Data
 |Property | Type | Info |
 |---|---|---|
-| exposedFaces | number[] |An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
-| faceStates | number[] |An array of 0/1 numbers for the six faces that represent whether or not the faces mesh quad should be flipped for smooth lighting | 
-| voxelState | string | The string ID for the voxel's state. |
-| voxelData | number |The data from the chunk for the voxel. It is the encoded byte data. |
-| aoTemplate | number[] | The template being created for the ambient occlusion shading. |
-| lightTemplate| number[] |The template being created for the lighting shading. |
-| uvTemplate | number[] |The template being created for UV mapping of the mesh. |
-| shapeTemplate |number[] | The template being created that represents the numbered version of the shapeId for each voxel. |
-| shapeStateTemplate |number[] | The template being created that represents the shape states that will be passed to the voxel shape. |
-| chunkX | number |The current chunk X position. |
-| chunkY | number |TThe current chunk Y position. |
-| chunkZ | number |TThe current chunk Z position. |
-| x | number |TThe current x position relative to the chunk. |
-| y | number |TThe current y position relative to the chunk. |
-| z | number |TThe current z position relative to the chunk. |
+| `exposedFaces` | number[] |An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
+| `faceStates` | number[] |An array of 0/1 numbers for the six faces that represent whether or not the faces mesh quad should be flipped for smooth lighting | 
+| `voxelState` | string | The string ID for the voxel's state. |
+| `voxelData` | number |The data from the chunk for the voxel. It is the encoded byte data. |
+| `aoTemplate` | number[] | The template being created for the ambient occlusion shading. |
+| `lightTemplate` | number[] |The template being created for the lighting shading. |
+| `uvTemplate` | number[] |The template being created for UV mapping of the mesh. |
+| `shapeTemplate` |number[] | The template being created that represents the numbered version of the shapeId for each voxel. |
+| `shapeStateTemplate` |number[] | The template being created that represents the shape states that will be passed to the voxel shape. |
+| `chunkX` | number |The current chunk X position. |
+| `chunkY` | number |TThe current chunk Y position. |
+| `chunkZ` | number |TThe current chunk Z position. |
+| `x` | number |TThe current x position relative to the chunk. |
+| `y` | number |TThe current y position relative to the chunk. |
+| `z` | number |TThe current z position relative to the chunk. |
 
 In the process function, the UVS for each face that will be represented must be added to the UV template. 
 To run the default sun light, AO shading, color, and RGB lighting run:
