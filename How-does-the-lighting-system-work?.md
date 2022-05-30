@@ -2,7 +2,6 @@
 
 The lighting system is enabled by default. If you just want to use it just generate the chunks using the **paintVoxel** function specified in World Data. This will create the right type of data for the light system to work. Also to make a voxel a light source just add it to its data. 
 
-If you want to do things manually check out: [Manual Light Propagation](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Manual-Light-Propagation)
 
 ## How do I define the Voxel Light?
 
