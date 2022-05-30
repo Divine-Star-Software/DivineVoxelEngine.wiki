@@ -17,7 +17,8 @@ Please note all `$INIT` functions are async so you must use `await` to ensure th
 
 ## Render Thread Initialization
 
-For the render thread, you just import the `DVER` object into the main context of the browser. This thread will handle the initialization of all the other threads.
+For the render thread, you just import the `DVER` object into the main context of the browser. This thread will handle the initialization of all the other threads. Please note if you pass the a path is must be relative to the current location of the script. I recommend creating the Workers your self for production use. 
+
 Its `$INIT` function will either take a path to the worker's script or the actual Worker objects.
 
 But before you run the `$INIT` function make sure to register the textures beforehand. 
@@ -40,9 +41,9 @@ import { RegisterTexutres } from "../Shared/Functions/RegisterTextures.js";
 RegisterTexutres(DVER);
 //Before the babylon.js scene is created run:
 await DVER.$INIT({
- worldWorker: "../../../js/World1/World/index.js",
- builderWorker: "../../../js/Shared/Builder/builder.js",
- propagationWorker: "../../../js/Shared/FluidBuilder/fluidbuilder.js",
+ worldWorker: "pathToWorldWorkerScript.js",
+ builderWorker: "pathToWBuilderWorkerScript.js",
+ propagationWorker: "pathPropagationWorkerScript.js",
 });
 
 //After the babylon.js scene is created run:
