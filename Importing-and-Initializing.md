@@ -37,14 +37,14 @@ import { DVER } from "../../dist/Render/DivineVoxelEngineRender.js";
 import { RegisterTexutres } from "../Shared/Functions/RegisterTextures.js";
 RegisterTexutres(DVER);
 //Before the babylon.js scene is created run:
-await DVE.$INIT({
+await DVER.$INIT({
  worldWorker: "../../../js/World1/World/index.js",
  builderWorker: "../../../js/Shared/Builder/builder.js",
  propagationWorker: "../../../js/Shared/FluidBuilder/fluidbuilder.js",
 });
 
 //After the babylon.js scene is created run:
-await DVE.$SCENEINIT({ scene: scene });
+await DVER.$SCENEINIT({ scene: scene });
 ```
 
 ## World Thread Initialization
