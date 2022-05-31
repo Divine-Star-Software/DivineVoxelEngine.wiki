@@ -14,5 +14,5 @@
 - [Babylon.Js Forum : Custom shadows with ShadowDepthWrapper](https://forum.babylonjs.com/t/custom-shadows-with-shadowdepthwrapper/9797)
 - [HTML 5 Game Dev Forum: Shadows in Custom Shader](https://www.html5gamedevs.com/topic/29860-shadows-in-custom-shader/)
 - [Babylon.Js  Docs: Material Plugins](https://doc.babylonjs.com/divingDeeper/materials/using/materialPlugins)
- - Could rewrite all the materials to just use the material plugin in the system and keep all the standard material shaders. 
+     - Could rewrite all the materials to just use the material plugin in the system and keep all the standard material shaders. 
 
