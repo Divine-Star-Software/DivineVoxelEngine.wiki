@@ -13,6 +13,7 @@ Properties for `textureOptions`.
 _Note: Textures must be the same width and height._
 
 ### World Options
+Properties for `world`.
 |Property| Type| Info|
 |---|---|---|
 | `voxelPaletteMode` | "global" | "per-region" | The voxel palette mode for finding the true id of voxels. |
@@ -26,6 +27,7 @@ _Note: Textures must be the same width and height._
 _Note: Infinite Y range can be done but will not work with sunlight propagation._
 
 ### Region Options
+Properties for `regions`.
 |Property| Type| Info|
 |---|---|---|
 | `regionXPow2` | number | The X size of a region defined as a power of 2. |
@@ -33,6 +35,7 @@ _Note: Infinite Y range can be done but will not work with sunlight propagation.
 | `regionYPow2` | number | The Y size of a region defined as a power of 2. |
 
 ### Chunk Options
+Properties for `chunks`.
 |Property| Type| Info|
 |---|---|---|
 | `chunkXPow2` | number | The X size of a chunk defined as a power of 2. The max is 5. |
@@ -40,11 +43,13 @@ _Note: Infinite Y range can be done but will not work with sunlight propagation.
 | `chunkYPow2` | number | The Y size of a chunk defined as a power of 2. The max is 7. |
 
 ### Updating Options 
+Properties for `updating`.
 |Property| Type| Info|
 |---|---|---|
 | `autoRebuild` | boolean | Whether or not to rebuild on voxel add or remove. |
 
 ### Light Options
+Properties for `lighting`.
 |Property| Type| Info|
 |---|---|---|
 | `doAO` | boolean | Whether or not to calculate and display ambient occlusion. |
@@ -55,11 +60,13 @@ _Note: Infinite Y range can be done but will not work with sunlight propagation.
 
 
 ### Voxel Options 
+Properties for `voxels`.
 |Property| Type| Info|
 |---|---|---|
 | `doColors` | boolean | This is a WIP. Whether or not to calculate and display colored voxels. |
 
 ### Material Options 
+Properties for `materials`.
 |Property| Type| Info|
 |---|---|---|
 | `doAO` |boolean | Whether or not to display ambient occlusion. |
