@@ -9,9 +9,9 @@ To-Do List for the project. This contains some far-off goals for the project as 
 ## Shaders, Materials, & Meshes
 - [ ] Create a way to turn on and off shader effects.
 - [x] Re-write fluid and magma shaders to ignore AO.
-- [ ] Re-write flora shaders to account for RGB light and sunlight.
+- [x] Re-write flora shaders to account for RGB light and sunlight.
 - [x] Re-write fluid shaders to account for RGB light and sunlight.
-- [ ] Fix lighting problems with the fluid substance. Including smooth shading and light updating. 
+- [x] Fix lighting problems with the fluid substance. Including smooth shading and light updating. 
 - [ ] Re-write solid, flora, magma, fluid shaders to account for colors.
 - [x] Create a way to ignore AO, colors, RGB light, and sunlight.
 - [ ] Implement Babylon's dynamic light to create sunlight that uses the Shadow Generator to create shadows. 
@@ -35,7 +35,7 @@ To-Do List for the project. This contains some far-off goals for the project as 
 - [ ] Create more voxels shapes.
   - [ ] Half Box [slab]
      - [ ] Top State
-     - [ ] Bottom State
+     - [x] Bottom State
      - [ ] West State
      - [ ] East State
      - [ ] North State
@@ -88,10 +88,10 @@ To-Do List for the project. This contains some far-off goals for the project as 
 - [ ] Create a light filter for colored glass.
 - [x] Create auto-updating of light on voxel light source add and remove. 
 - [ ] Create auto-updating of light on normal voxel add and remove. 
-- [ ] Update sunlight propagation for going through the fluid substance. 
+- [x] Update sunlight propagation for going through the fluid substance. 
 - [x] When running a light update or remove create a list of chunks that need to be re-built and have a function to re-build them automatically. 
-- [ ] When creating a chunk for the first time create a list of light values and positions that need to be propagated. 
-- [ ] Update sunlight propagation to start at the highest solid or light holding voxel and fill with full sunlight. Then add only the air or light holding voxels that are at or one higher than the generated height map voxels. 
+- [x] When creating a chunk for the first time create a list of light values and positions that need to be propagated. 
+- [x] Update sunlight propagation to start at the highest solid or light holding voxel and fill with full sunlight. Then add only the air or light holding voxels that are at or one higher than the generated height map voxels. 
 
 ## Math & Physics
 - [ ] Create helper classes for world generation that have random number generators and types of useful noise. 
