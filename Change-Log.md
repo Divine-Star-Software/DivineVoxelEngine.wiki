@@ -1,3 +1,20 @@
+6-6-2022
+- Added new objects to `UTIL`. 
+  - `HeightByte` handles the reading and setting of chunk height map data.
+  - `PositionByte` is used to store a voxel space position in one number. 
+- Fixed bugs with `LightByte` removing sunlight when running an RGB light calculation. 
+- Added new sun light example that shows cases in a world that represents the "worst-case scenario" meaning many world columns of vastly different heights. 
+- Added to the `Queues` object is a queue to handle sunlight propagation for a world column. 
+- Sunlight propagation starts at the relative max position of the world column. This means for any given world column it will start at the highest position of its immediate neighbors. 
+- Changed the way chunks are stored in a region. Chunks are now stored in World Columns whose position hash is just the X/Z chunk coordinates. 
+- Added functions to `DVEW` to build world columns and to fill world columns with empty chunks. 
+- Added actual world bounds to the object `WorldBounds`. By default the X/Z range is infinite. 
+- Height map is auto updated on `paintVoxel`, `requestVoxelAdd` and `requestVoxelRemove`. 
+- `requestVoxelAdd` and `requestVoxelRemove` now return a promise. This means you can use `await` on them to wait for all light updates and chunk updates to be finished before doing anything else. 
+
+
+
+
 5-19-2022
 - Created functions in the `Matrix` and `MatrixCentralHub` to sync and release whole regions. 
 - Added a new half box shape. 
