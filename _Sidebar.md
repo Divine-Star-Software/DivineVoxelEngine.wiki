@@ -39,6 +39,7 @@
 - [Multi-Threading](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Multi---Threading)
 - [Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Lighting)
 - [Data](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Data)
+- [Shaders](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Shaders)
 - [Meshing](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Meshing)
 - [Texturing](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Texturing)
 - [World Interaction](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-World-Interaction)
