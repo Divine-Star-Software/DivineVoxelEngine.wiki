@@ -34,6 +34,11 @@
 - [Create Custom Voxel Shape](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Custom-Voxel-Shape)
 - [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
+### Other
+- [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
+- [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
+- [Contributions & Code Style Guide](/Divine-Star-Software/DivineVoxelEngine/wiki/Contributions-&-Code-Style-Guide)
+- [To Do](/Divine-Star-Software/DivineVoxelEngine/wiki/To-Do)
 ### Research
 - [Main](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
 - [Multi-Threading](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Multi---Threading)
@@ -46,8 +51,3 @@
 - [Phyiscs](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Physics)
 - [Server Use](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Server-Use)
 - [Mobile Development](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Mobile-Development)
-### Other
-- [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
-- [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
-- [Contributions & Code Style Guide](/Divine-Star-Software/DivineVoxelEngine/wiki/Contributions-&-Code-Style-Guide)
-- [To Do](/Divine-Star-Software/DivineVoxelEngine/wiki/To-Do)
