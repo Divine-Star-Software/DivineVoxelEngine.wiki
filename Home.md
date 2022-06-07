@@ -16,11 +16,12 @@ The best way to learn how to use the engine is to check out the examples in the 
 To just test things download a stable release go into the electron directory and run:
 
 ```console
+cd electron
 npm i -S
 npm run start
 ```
-This will install the needed dependencies and start an Electron app with an example world. 
-To change the example world go into **electron/app/index.html** and change the file imported from the TestWorld folder.
+
+Once it starts you can explore all the demos by selecting them on the home screen. 
 
 ### About
 - [Features](/Divine-Star-Software/DivineVoxelEngine/wiki/Features)
