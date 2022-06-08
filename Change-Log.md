@@ -1,3 +1,8 @@
+6-8-2022
+- Removed `DVEB` and `DVEP` threads and moved them into a thread called `DVEC` or `DivineVoxelEngineConstructor`. 
+  - Reduced memory usage and start time by a lot.
+  - This is a big breaking change but will be worth it. 
+
 6-6-2022
 - Added new objects to `UTIL`. 
   - `HeightByte` handles the reading and setting of chunk height map data.
