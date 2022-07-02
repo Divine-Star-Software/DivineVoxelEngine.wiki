@@ -19,3 +19,4 @@ With a BigInt the engine could store more data about a voxel. Currently, each vo
 - [0 FPS: Implementing Multidimensional Arrays in JavaScript](https://0fps.net/2013/05/22/implementing-multidimensional-arrays-in-javascript/)
 - [Stack Exchange: How can I optimize a Minecraft-Esque voxel world?](https://gamedev.stackexchange.com/questions/12938/how-can-i-optimise-a-minecraft-esque-voxel-world)
 - [Minecraft Modern Wiki: Chunk Format](https://wiki.vg/Chunk_Format?fbclid=IwAR3kPm6zns0Eirr1oGRN-CvBuMd1oGLqRoXQA9TqFzoR5ov-mkkFEIj_0Is)
+- [Minecraft Modern Wiki: Region Files](https://wiki.vg/Region_Files)
