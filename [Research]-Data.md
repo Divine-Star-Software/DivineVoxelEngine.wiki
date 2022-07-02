@@ -6,6 +6,7 @@ With a BigInt the engine could store more data about a voxel. Currently, each vo
 
 ## Data Saving
 - [Node.JS Docs: Zlib](https://nodejs.org/api/zlib.html)
+- [Github: Pake](https://github.com/nodeca/pako)
 
 ## Data Structuring
 
