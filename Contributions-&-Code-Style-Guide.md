@@ -38,13 +38,12 @@ To keep the code consistent and understandable I follow some guidelines.
 - Functions with a $ sign are meant to be called only once.
     - Such is the case with all the main contexts' main managers.
     - Each has an "$INIT" function. 
-- Important classes are grouped together into a parent class in each context. 
+- Important objects are grouped together into a parent object in each context. 
     - Their parent classes for each context are:
-        - Divine Voxel Engine - **DVE** - Main Thread
+        - Divine Voxel Engine - **DVER** - Render Thread
         - Divine Voxel Engine World - **DVEW** - World Data and Processing Thread
         - Divine Voxel Engine Nexus - **DVEN** - Entity and Logic Thread
-        - Divine Voxel Engine Builder - **DVEB** - Mesh Builder Thread
-        - Divine Voxel Engine Propagation- **DVEP* - Light Propagation Thread
+        - Divine Voxel Engine Constructor - **DVEC** - Mesh Builder & Light Propagation Thread
 - Important initial logic is set up in special init functions. 
 - If a bunch of contexts needs to use some specific code it is attached to the UTIL object.
 - If in a context there needs to be a lot of interaction between several classes then it must be broken out into a function.
