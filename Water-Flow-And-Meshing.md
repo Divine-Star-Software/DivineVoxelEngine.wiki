@@ -43,7 +43,7 @@ V4                V3
 | North | `V1` = `TV3` & `V2` = `TV2` |
 
 
-### Slip Side Face
+### Multi - Level Side Face
 ```console      
                   V2
                /  |
