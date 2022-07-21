@@ -1,6 +1,8 @@
+```console
    N
 W -|- E 
    S
+```
 
 ### Top Face
 
@@ -45,7 +47,7 @@ V4                V3
 ```console
                   L2
                  2V2
-            P  /  |
+           P   /  |
     1V2 2V1  /    |
            / \    |
         /  |      |
@@ -55,13 +57,27 @@ L1    /    |   \  |
    |     \ |     \|         
    |--------------|
 1V4     1V3 2V4  2V3
-
+F1           F2
 
 ````
 
-```math
-$\sqrt{3x-1}+(1+x)^2$
+```TS
+//example east face 
+let lMax = vertexLevels.v4l;
+let lMin =  vertexLevels.v3l;
+if(lMax < lMin) {
+   lMin = vertexLevels.v4l;
+   lMax = vertexLevels.v3l;
+}
+const p = 1 - ( ( ( (lMax - lMin) / 2) + lMin) ) / 15);
+
+//make face 1 using half dimensions 
+transform.v1.y = vertexLevels.v4v;
+transform.v2.y = p;
+processFace("east");
+//make face 2 using half dimensions
+position.z += .5;
+transform.v1.y = p;
+transform.v2.y = vertexLevels.v3v;
+processFace("east");
 ```
-
-
-
