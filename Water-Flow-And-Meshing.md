@@ -68,10 +68,30 @@ const p = 1 - (((1 + vertexLevels.v4v) + (1 + vertexLevels.v3v)) / 2);
 //make face 1 using half dimensions 
 transform.v1.y = vertexLevels.v4v;
 transform.v2.y = p;
-processFace("east");
+const uvs1= {
+  ws1 : 0,
+  ws2 : 0,
+  hs1 : vertexLevels.v4v,
+  hs2 : p,
+  we1 : 0.5,
+  we2 : 0.5,
+  he1 : 1,
+  he2 : 1,
+};
+buildFace("east",uvs1);
 //make face 2 using half dimensions
 position.z += .5;
 transform.v1.y = p;
 transform.v2.y = vertexLevels.v3v;
-processFace("east");
+const uvs2 = {
+  ws1 : 0,
+  ws2 : 0,
+  hs1 : p,
+  hs2 : vertexLevels.v3v,
+  we1 : 0.5,
+  we2 : 0.5,
+  he1 : 1,
+  he2 : 1,
+};
+buildFace("east",uvs2);
 ```
