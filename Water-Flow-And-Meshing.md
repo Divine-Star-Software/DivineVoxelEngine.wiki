@@ -62,15 +62,9 @@ F1           F2
 ````
 
 ```TS
-//example east face 
-let lMax = vertexLevels.v4l;
-let lMin =  vertexLevels.v3l;
-if(lMax < lMin) {
-   lMin = vertexLevels.v4l;
-   lMax = vertexLevels.v3l;
-}
-const p = 1 - ( ( ( (lMax - lMin) / 2) + lMin) ) / 15);
 
+//example east face 
+const p = 1 - (((1 + vertexLevels.v4v) + (1 + vertexLevels.v3v)) / 2);
 //make face 1 using half dimensions 
 transform.v1.y = vertexLevels.v4v;
 transform.v2.y = p;
