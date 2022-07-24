@@ -17,7 +17,7 @@ To-Do List for the project. This contains some far-off goals for the project as 
 - [ ] Implement Babylon's dynamic light to create sunlight that uses the Shadow Generator to create shadows. 
 
 ## Fluid And Magma Substance
-- [ ] Create flow algorithm. Could be like sunlight propagation with additional constraints. 
+- [x] Create flow algorithm. Could be like sunlight propagation with additional constraints. 
 - [ ] Create different voxel shapes for each level.
 - [ ] Create auto-update on voxel add o remove.
 
@@ -30,8 +30,8 @@ To-Do List for the project. This contains some far-off goals for the project as 
    - Rich voxels contain data. Think of a chest in Minecraft with items. 
 
 ## Voxel Shapes
-- [ ] Add normal calculation for lighting. 
-- [ ] Implement shape state template. 
+- [x] Add normal calculation for lighting. 
+- [x] Implement shape state template. 
 - [ ] Create more voxels shapes.
   - [ ] Half Box [slab]
      - [ ] Top State
@@ -46,15 +46,15 @@ To-Do List for the project. This contains some far-off goals for the project as 
      - [ ] Top East State
      - [ ] Top North State
      - [ ] Top South State
-     - [ ] Bottom West State
-     - [ ] Bottom East State
-     - [ ] Bottom North State
-     - [ ] Bottom South State
-  - [ ] Wall/Hanging Flat Face [Used for a vine, ladder, or a hanging plant.]
-     - [ ] West State
-     - [ ] East State
-     - [ ] North State
-     - [ ] South State
+     - [x] Bottom West State
+     - [x] Bottom East State
+     - [x] Bottom North State
+     - [x] Bottom South State
+  - [x] Wall/Hanging Flat Face [Used for a vine, ladder, or a hanging plant.]
+     - [x] West State
+     - [x] East State
+     - [x] North State
+     - [x] South State
 
 ## Regions
 - [x] Create a region system to store collections of chunks. 
@@ -78,26 +78,23 @@ To-Do List for the project. This contains some far-off goals for the project as 
 ## World Data & Chunk Processing
 - [x] Create a chunk update, Que, when doing light updates, adding, removing, and so on.
 - [x] Create a way to run the chunk update, Que. 
-- [ ] When building a chunk for the first time create a Que for light sources that need to be propagated.
-- [ ] When adding/removing a voxel update the heightmap.
-- [ ] Create an easy way to add voxels into the world. The user won't have to worry about creating chunks, height maps, or voxel palettes. 
+- [x] When adding/removing a voxel update the heightmap.
+- [x] Create an easy way to add voxels into the world. The user won't have to worry about creating chunks, height maps, or voxel palettes. 
 
 ## Lighting
-- [ ] Create a way to ignore AO, colors, RGB light, and sunlight calculations and processing.
+- [x] Create a way to ignore AO, colors, RGB light, and sunlight calculations and processing.
 - [x] Create an easy way to update light up a world and do updates. 
-- [ ] Create a light filter for colored glass.
 - [x] Create auto-updating of light on voxel light source add and remove. 
-- [ ] Create auto-updating of light on normal voxel add and remove. 
+- [x] Create auto-updating of light on normal voxel add and remove. 
 - [x] Update sunlight propagation for going through the fluid substance. 
 - [x] When running a light update or remove create a list of chunks that need to be re-built and have a function to re-build them automatically. 
 - [x] When creating a chunk for the first time create a list of light values and positions that need to be propagated. 
 - [x] Update sunlight propagation to start at the highest solid or light holding voxel and fill with full sunlight. Then add only the air or light holding voxels that are at or one higher than the generated height map voxels. 
 
 ## Math & Physics
-- [ ] Create helper classes for world generation that have random number generators and types of useful noise. 
-- [ ] Create helper class that can do collision detection in the world thread.
+- [ ] Create a helper class that can do collision detection in the world thread.
 - [ ] Create a helper class that does pathfinding. 
-- [ ] Create a function to get what voxel is closest given a position, direction, and distance. 
+- [x] Create a function to get what voxel is closest given a position, direction, and distance. 
 
 ## Multi-Threading 
 - [x] Create an _active_ chunk system. Active chunks will be loaded into a shared array buffer that can be accessed by multiple threads. 
