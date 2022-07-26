@@ -1,1 +1,2 @@
 - [Babylon.Js Forum : Multiple custom shaders overlap](https://forum.babylonjs.com/t/multiple-custom-shaders-overlap/31124)
+- [Babylon.Js Playground - Sky box shader. ](https://playground.babylonjs.com/#11GAIH#209)
