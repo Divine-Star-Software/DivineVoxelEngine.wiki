@@ -1,2 +1,4 @@
 - [Babylon.Js Forum : Multiple custom shaders overlap](https://forum.babylonjs.com/t/multiple-custom-shaders-overlap/31124)
 - [Babylon.Js Playground - Sky box shader. ](https://playground.babylonjs.com/#11GAIH#209)
+- [Babylon.Js Player - Material Plugin Working With Raw2d Texture Array](https://playground.babylonjs.com/#HBWKYN#6)
+  - [Babylon.Js Forum Post Related To Playground] - [How best to extend simple/standard Material to use 2D Array Texture?](https://forum.babylonjs.com/t/how-best-to-extend-simple-standard-material-to-use-2d-array-texture/32032)
