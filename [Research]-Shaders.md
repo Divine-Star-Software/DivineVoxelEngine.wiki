@@ -2,3 +2,4 @@
 - [Babylon.Js Playground - Sky box shader. ](https://playground.babylonjs.com/#11GAIH#209)
 - [Babylon.Js Player - Material Plugin Working With Raw2d Texture Array](https://playground.babylonjs.com/#HBWKYN#6)
   - [Babylon.Js Forum Post Related To Playground] - [How best to extend simple/standard Material to use 2D Array Texture?](https://forum.babylonjs.com/t/how-best-to-extend-simple-standard-material-to-use-2d-array-texture/32032)
+- [Babylon.Js Forum - Set Custom Attributes With A Material Plugin](https://forum.babylonjs.com/t/using-custom-attribute-with-material-plugin/31142/8)
