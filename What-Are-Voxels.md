@@ -41,6 +41,26 @@ The engine has functions to deal with the encoding and decoding of the values so
 
 Given the format of the data, we can store 65,536 voxels for any given voxel palette. While for the light values the engine stores sunlight and RGB light in 4 bits for each type which uses the rest of the available bits. This limits the values to a level of 0 - 15 for all light types.
 
+The raw voxel data also has another 32 bit half for storing level, level state, shape state, and the other voxel id for dual voxels. 
+
+First 32 bits. 
+|Property| Bits | Info|
+|---|---|---|
+| `sun light` | 4 | The sun light value for the voxel. 0 - 15 |
+| `red light` | 4 | The red light value for the voxel. 0 - 15 |
+| `green light` | 4 | The green light value for the voxel. 0 - 15 |
+| `blue light` | 4 | The blue light value for the voxel. 0 - 15 |
+| `voxel id` | 16 | The true voxel id. 0 - 65535 |
+
+
+Second 32 bits. 
+|Property| Bits | Info|
+|---|---|---|
+| `level` | 4 | The level of the voxel (primarily used for water flow) 0 - 15 |
+| `level state` | 2 | The level state of the voxel (primarily used for water flow). 0 - 3 |
+| `shape state` | 10 | The shape state for the voxel. 0 - 1024 |
+| `dual voxel id` | 16 | The true dual voxel id. 0 - 65535  |
+
 ## Voxel Palettes
 
 Voxel palettes are records that store voxel ids and their states. You can have one voxel in many states. Each state is registered to the voxel palette. 
