@@ -23,50 +23,64 @@ Please see [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Regi
 After your textures are registered you can access the actual UV information from the `DVEB` thread to pass the actual UV data to the mesher.  
 
 ```ts
-  let topUV = DVEB.textureManager.getTextureUV("solid", "debug", "top");
+  let uv = DVEB.textureManager.getTextureUV("solid", "dreamlamp");
 ```
 
-You have to populate the UV template for the given chunk in each voxel builder thread object process function. 
+**In order to use the texture data you must cache it by using the hook `texturesRegistered`. After the hook is ran all texture data will be cleared.**
+
+You have to populate the UV template for the given chunk in each voxel constructor thread object process function. 
 Here is an example:
 ```ts
-export const DebugBoxVoxelBuilderThread: VoxelBuilderThreadObject = {
- data: DebugBoxVoxelData,
- trueShapeId: 1,
- hooks: {},
- process (data, DVEB) {
-  let topUV = DVEB.textureManager.getTextureUV("solid", "debug", "top");
-  let bottomUV = DVEB.textureManager.getTextureUV("solid", "debug", "bottom");
-  let northUV = DVEB.textureManager.getTextureUV("solid", "debug", "north");
-  let southUV = DVEB.textureManager.getTextureUV("solid", "debug", "south");
-  let eastUV = DVEB.textureManager.getTextureUV("solid", "debug", "east");
-  let westUV = DVEB.textureManager.getTextureUV("solid", "debug", "west");
-
+import type { VoxelConstructorObject } from "../../../../../out/Meta/index.js";
+let uv = 0;
+export const DreamLampVoxelConstructorThread: VoxelConstructorObject = {
+ id: "dve:dreamlamp",
+ hooks: {
+  texturesRegistered: (DVEB) => {
+   uv = DVEB.textureManager.getTextureUV("solid", "dreamlamp");
+  },
+ },
+ process: function (data, DVEB) {
   if (data.exposedFaces[0]) {
-   data.uvTemplate.push(topUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[1]) {
-   data.uvTemplate.push(bottomUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[2]) {
-   data.uvTemplate.push(westUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[3]) {
-   data.uvTemplate.push(eastUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[4]) {
-   data.uvTemplate.push(northUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[5]) {
-   data.uvTemplate.push(southUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
-  data.shapeTemplate.push(this.trueShapeId);
-  data.shapeStateTemplate.push(0);
-  DVEB.voxelHelper.processVoxelLight(data, this.data);
- }
-}
+
+  DVEB.processor.processVoxelLight(data);
+ },
+};
+
 ```
 
 This information will be sent to the mesher and used to will be used to generate the correct mesh. 
 
 So, depending on the actual number of faces of the voxel you may have to add more or less UVS. 
+
+Also in order to access overlay textures you must do this:
+
+```ts
+const overlayUV = DVEB.textureManager.getTextureUV("fluid", "foam", "top", true);
+```
+After that, you can populate the `overlayUVTemplate` with up to four different uvs. 
+Just set them all to `0` if you do not want to add an overlay. 
 
