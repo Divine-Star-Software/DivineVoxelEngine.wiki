@@ -69,11 +69,56 @@ Properties for `voxels`.
 Properties for `materials`.
 |Property| Type| Info|
 |---|---|---|
+| `mode` | "classic" | "standard" | This is a WIP. Determines whether or not to use the custom shader materials or the Babylon.Js standard materials. |
 | `doAO` |boolean | Whether or not to display ambient occlusion. |
 | `doSunLight` | boolean | Whether or not display sunlight. |
 | `doRGBLight` | boolean | Whether or not to display RGB light.  |
 | `disableFloraShaderEffects` | boolean | This is a WIP. Whether or not to disable the default flora shader effects. |
 | `disableFluidShaderEffects` | boolean | This is a WIP. Whether or not to disable the default fluid shader effects. |
+
+### Meshes Options
+Properties for `meshes`.
+|Property| Type| Info|
+|---|---|---|
+| `clearChachedGeometry` | boolean | If set all cached mesh geometry will be auto cleared. |
+| `checkMagmaCollisions` | boolean | If set collisions will be checked for all magma meshes. |
+| `checkFluidCollisions` | boolean | If set collisions will be checked for all fluid meshes. |
+| `checkFloraCollisions` | boolean | If set collisions will be checked for all flora meshes. |
+| `checkSolidCollisions` | boolean | If set collisions will be checked for all solid meshes. |
+| `seralize` | boolean | If set all chunk meshes will be auto serlized via Babylon.Js |
+| `pickable` | boolean | If set all chunk meshes will be set to pickable. |
+
+### Nexus Options
+Properties for `nexus`.
+|Property| Type| Info|
+|---|---|---|
+| `enabled` | boolean | Sets the nexus thread to enabled. Must be set in order to use that thread. |
+| `autoSyncChunks` | boolean | If set to true chunks will be auto synced into the thread. |
+| `autoSyncVoxelPalette` | boolean | If set to true the voxel palette will be auto synced into the thread. |
+
+### Rich World Options
+Properties for `richWorld`.
+|Property| Type| Info|
+|---|---|---|
+| `enabled` | boolean | Sets the rich world thread to enabled. Must be set in order to use that thread. |
+| `autoSyncChunks` | boolean | If set to true chunks will be auto synced into the thread. |
+| `autoSyncVoxelPalette` | boolean | If set to true the voxel palette will be auto synced into the thread. |
+
+### FX Options
+Properties for `fx`.
+|Property| Type| Info|
+|---|---|---|
+| `enabled` | boolean | Sets the fx thread to enabled. Must be set in order to use that thread. |
+| `autoSyncChunks` | boolean | If set to true chunks will be auto synced into the thread. |
+| `autoSyncVoxelPalette` | boolean | If set to true the voxel palette will be auto synced into the thread. |
+
+### Data Options
+Properties for `data`.
+|Property| Type| Info|
+|---|---|---|
+| `enabled` | boolean | Sets the data thread to enabled. Must be set in order to use that thread. |
+| `autoSyncChunks` | boolean | If set to true chunks will be auto synced into the thread. |
+
 
 Here is the settings type defintion:
 
