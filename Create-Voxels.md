@@ -7,10 +7,20 @@ In order to create a voxel for the engine, you must create an object that is the
 | `id` | string |  The id of the voxel. |
 | `shapeId` | string |  The string id of the default shape of the voxel. |  
 | `substance` | `VoxelSubstanceType` | The voxel substance type. |
-| `defaultState` | any[] | The default state information for voxel palettes. |  
-| `states` | undefined \| any[] | An array of state information. This is not required. |  
+| `states` | number \| undefined | The total number of extra states for the voxel. |  
 | `lightSource` | undefined \| boolean | An optional boolean that specifies if the voxel is a light source. |  
 | `lightValue` | undefined \|  number | An optional number that specifies the voxel's encoded light value. |  
+| `material` | string |  The material of the voxel. |  
+| `hardness` | number |  The hardness of the voxel. |  
+| `isRich` | boolean \| undefined | If set the voxel will be defined as rich data voxel. | 
+| `physics` | `VoxelPhysicsData` | See table below for `VoxelPhysicsData` defintion. |
+
+`VoxelPhysicsData`
+|Property| Type |Info|
+|---|---|---|
+| `collider` | string | The name of the physics collider for the voxel. |
+| `checkCollisions` | boolean | Whether or not collisions should be ignored for the voxel. |
+
 
 ## Voxel Builder Thread Object
 
