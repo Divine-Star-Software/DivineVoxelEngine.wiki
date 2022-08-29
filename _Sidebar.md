@@ -24,8 +24,7 @@
 - [Matrix & Matrix Central Hub](/Divine-Star-Software/DivineVoxelEngine/wiki/Matrix-&-Matrix-Central-Hub)
 - [Matrix Hub & World Matrix](/Divine-Star-Software/DivineVoxelEngine/wiki/Matrix-Hub-&-World-Matrix)
 ### Queues
-- [Queues](/Divine-Star-Software/DivineVoxelEngine/wiki/Queues)
-
+- [Queues For Mutli Threaded Operations](/Divine-Star-Software/DivineVoxelEngine/wiki/Queues)
 ### World Data & Generation
 - [World Data](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Data)
 ### Lighting
