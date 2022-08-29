@@ -1,15 +1,19 @@
-
-The engine auto-creates chunks when use the functions from the `worldData` which is part of the `DVEW` thread. They will be created when you use the `paintVoxel` function. 
-
-If you want to get a blank chunk object you can do this:
-
+Chunks are auto-created when using these functions:
 
 ```ts
-const blankChunk = DVEW.worldGeneration.getBlankChunk();
+DVEW.worldData.paintVoxel("dve:dream-leafs", 0, 0, x, y, z);
+DVEW.worldData.paintDualVoxel(
+"dve:liquiddreamether",
+0,
+0,
+"dve:dreamgrass",
+0,
+x,
+y,
+z
+);
+await DVEW.worldData.requestVoxelAdd("dve:dreamstonepillar","default",0,0, x, y, z);
 ```
 
-Once you have your chunk is ready you have to add it to the world's current data by calling **setChunk** from the **worldData** object.
-```ts
-DVEW.worldData.setChunk(x, y, z, chunk);
-```
+Check out [Use Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Voxels) for more info. 
 
