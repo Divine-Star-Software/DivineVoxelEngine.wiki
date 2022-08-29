@@ -17,14 +17,18 @@ DVEW.matrixCentralHub.releaseChunkInThread("my-thread",0,0,0);
 
 To correctly access the voxel data you must sync the voxel palette which you can do with these functions:
 ```ts
-//sync global palette in all threads 
-DVEW.matrixCentralHub.syncGlobalVoxelPalette();
-//sync global palatte in a specific thread
-DVEW.matrixCentralHub.syncGlobalVoxelPaletteInThread("my-thread");
-//sync region palatte in all threads 
-DVEW.matrixCentralHub.syncRegionVoxelPalette(0,0,0);
-//sync region palatte in a specific thread
-DVEW.matrixCentralHub.syncRegionVoxelPaletteInThread("my-thread",0,0,0);
+//sync voxel palette in all threads 
+DVEW.matrixCentralHub.syncVoxelPalette();
+//sync voxel palette in a specific thread
+DVEW.matrixCentralHub.syncVoxelPaletteInThread("my-thread");
+```
+
+To sync voxel data in a thread(s) you can do:
+```ts
+//sync voxel data in all threads 
+DVEW.matrixCentralHub.syncVoxelData();
+//sync voxel data in a threads 
+DVEW.matrixCentralHub.syncVoxelDataInThread("my-thread");
 ```
 
 In order to access the chunk data from the other thread please see: [Matrix Hub & World Matrix](/Divine-Star-Software/DivineVoxelEngine/wiki/Matrix-Hub-&-World-Matrix).
