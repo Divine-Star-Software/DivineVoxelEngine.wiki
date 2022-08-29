@@ -1,3 +1,4 @@
+[Home](/Divine-Star-Software/DivineVoxelEngine/wiki)
 ### About
 - [Features](/Divine-Star-Software/DivineVoxelEngine/wiki/Features)
 - [General Overview](/Divine-Star-Software/DivineVoxelEngine/wiki/General-Overview)
