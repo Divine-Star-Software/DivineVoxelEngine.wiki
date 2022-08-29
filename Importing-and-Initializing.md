@@ -3,12 +3,11 @@ Divine Voxel Engine runs in four separate contexts. Them being:
   - This is the main thread in the browser. Handles the rendering of the world. 
 - World Thread (`DVEW`)
   - This thread handles all the world's data and syncs it between the threads using Shared Array Buffers. 
-- Mesh Builder Thread (`DVEB`)
+- Mesh Builder Thread (`DVEC`)
   - This thread handles the actual construction of the visual representation of the world data. 
+  - This thread also handles light updates, water flow, and multi-threaded world generation. 
   - Multiple Workers are needed for this. So, if you create the workers themselves you must create an array of them. 
-- Propagation Thread (`DVEP`)
-  - This thread handles things like light propagation and removal. 
-  - Multiple Workers are needed for this. So, if you create the workers themselves you must create an array of them. 
+
 
 
 For each part of the engine that runs in a thread, there is an object that you must import and run its `$INIT` function. 
@@ -29,9 +28,11 @@ After your Babylon.js `scene` is set up you must pass the scene to the `DVER` `$
 |Property| Type | Note | 
 |---|---|---|
 | `worldWorker` | string \| Worker | The thread for `DVEW`. |
-| `builderWorker` |  string \| Worker[] | The thread for `DVEB`. |
-| `propagationWorker` | string \| Worker[] | The thread for `DVEP`. |
+| `constructorWorker` |  string \| Worker[] | The thread for `DVEC`. |
 | `nexusWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVEN`. |
+| `richWorldWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVERW`. |
+| `dataWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVED`. |
+| `fxWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVEFX`. |
 
 You can also pass overrides for the engine settings here as well. Please see : [Engine Options](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
 
@@ -71,9 +72,9 @@ RegisterVoxels(DVEW);
 await DVEW.$INIT({ onReady: () => {} });
 ```
 
-## Builder Thread Initialization
+## Constructor Thread Initialization
 
-To initialize the builder thread you must import the `DVEB` object into the builder workers script. 
+To initialize the constructor thread you must import the `DVEC` object into the builder workers script. 
 
 But before you run the `$INIT` function make sure to register the voxel builder thread objects and custom voxel shapes beforehand. 
 
@@ -83,28 +84,11 @@ This is the basic initialization for the builder thread:
 
 ```ts
 import { DVEB } from "../../../dist/Builder/DivineVoxelEngineBuilder.js";
-import { RegisterVoxelsForBuilderThread } from "../../Shared/Functions/RegisterVoxelsBuilderThread.js";
+import { RegisterVoxelsForConstructorThread } from "../../Shared/Functions/RegisterVoxelsConstructorThread.js";
 //register your custom shapes if any
 //then register voxel objects for the builder thread
  RegisterVoxelsForBuilderThread(DVEB);
 await DVEB.$INIT({ onReady: () => {} });
-```
-## Propagation Thread Initialization
-
-To initialize the propagation thread you must import the `DVEP` object into the world workers script. 
-
-But before you run the `$INIT` function make sure to register the voxel data beforehand. 
-
-You can pass a callback function or just use `await` to ensure that is ready to use. 
-
-This is the basic initialization for the propagation thread:
-
-```ts
-import { DVEP } from "../../../dist/Propagation/DivineVoxelEngineWorldPropagation.js";
-import { RegisterVoxels } from "../Functions/RegisterVoxelData.js";
-//register voxel data
-RegisterVoxels(DVEP);
-await DVEP.$INIT({ onReady: () => {} });
 ```
 
 
