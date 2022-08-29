@@ -41,11 +41,11 @@ To-Do List for the project. This contains some far-off goals for the project as 
      - [ ] North State
      - [ ] South State
   - [ ] Quarter Box [pillar middle]
-  - [ ] Stairs
-     - [ ] Top West State
-     - [ ] Top East State
-     - [ ] Top North State
-     - [ ] Top South State
+  - [x] Stairs
+     - [x] Top West State
+     - [x] Top East State
+     - [x] Top North State
+     - [x] Top South State
      - [x] Bottom West State
      - [x] Bottom East State
      - [x] Bottom North State
