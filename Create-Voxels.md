@@ -57,7 +57,9 @@ For more info about override functions see [ShapeOverrides](/Divine-Star-Softwar
 In the process function, the UVS for each face that will be represented must be added to the UV template. 
 To run the default sun light, AO shading, color, and RGB lighting run:
 ```ts
-  DVEB.voxelHelper.processVoxelLight(data, this);
+  DVEB.voxelHelper.processVoxelLight(data);
+  //to disable AO calc do this:
+  DVEB.voxelHelper.processVoxelLight(data, true);
 ```
 
 
