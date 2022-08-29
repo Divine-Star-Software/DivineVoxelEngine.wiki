@@ -79,51 +79,76 @@ Here is the settings type defintion:
 
 ```ts
 export type EngineSettingsData = {
- nexus?: {
+ nexus: {
+  enabled: boolean;
+  autoSyncChunks: boolean;
+  autoSyncVoxelPalette: boolean;
+ };
+ data: {
+  enabled: boolean;
+  autoSyncChunks: boolean;
+ };
+ richWorld: {
+  enabled: boolean;
+  autoSyncChunks: boolean;
+  autoSyncVoxelPalette: boolean;
+ };
+ fx: {
+  enabled: boolean;
+  autoSyncChunks: boolean;
+  autoSyncVoxelPalette: boolean;
+ };
+ server: {
   enabled: boolean;
  };
- server?: {
-  enabled: boolean;
- };
- textureOptions?: {
+ textureOptions: {
   width: number;
   height: number;
   animationTime: number;
  };
- world?: {
-  voxelPaletteMode: "global" | "per-region";
-  maxX : number,
-  minX : number,
-  maxZ : number,
-  minZ : number,
-  maxY : number,
-  minY : number
+ world: {
+  maxX: number;
+  minX: number;
+  maxZ: number;
+  minZ: number;
+  maxY: number;
+  minY: number;
  };
- regions?: {
+ regions: {
   regionXPow2: number;
   regionYPow2: number;
   regionZPow2: number;
  };
- chunks?: {
+ chunks: {
   autoHeightMap: boolean;
   chunkXPow2: number;
   chunkYPow2: number;
   chunkZPow2: number;
  };
- updating?: {
+ updating: {
   autoRebuild: boolean;
  };
- lighting?: {
+ lighting: {
   doAO: boolean;
   doSunLight: boolean;
   doRGBLight: boolean;
   autoRGBLight: boolean;
   autoSunLight: boolean;
  };
- voxels?: {
+ voxels: {
   doColors: boolean;
  };
- materials?: {
+ meshes: {
+  clearChachedGeometry: boolean;
+  checkMagmaCollisions: boolean;
+  checkFluidCollisions: boolean;
+  checkFloraCollisions: boolean;
+  checkSolidCollisions: boolean;
+  seralize: boolean;
+  pickable: boolean;
+ };
+ materials: {
+  mode : "classic" | "standard",
   disableFloraShaderEffects: boolean;
   disableFluidShaderEffects: boolean;
   doAO: boolean;
