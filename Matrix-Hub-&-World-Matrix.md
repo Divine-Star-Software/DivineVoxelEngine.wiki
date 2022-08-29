@@ -12,5 +12,5 @@ WorldMatrix.getVoxel(0,0,0);
 //returns the raw voxel data
 WorldMatrix.getData(0,0,0);
 //writes raw voxel data !! Dangerous to do this unless you know what you are doing. 
-WorldMatrix.setData(0,0,0);
+WorldMatrix.setData(0,0,0,0);
 ```
