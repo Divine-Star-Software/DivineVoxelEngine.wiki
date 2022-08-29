@@ -45,15 +45,8 @@ Given the format of the data, we can store 65,536 voxels for any given voxel pal
 
 Voxel palettes are records that store voxel ids and their states. You can have one voxel in many states. Each state is registered to the voxel palette. 
 
-Voxel Palettes have two modes. They would be global and pre-region. Global means there is one static voxel palette for the current world data. Per-region means each region has its own voxel palette for each chunk to use. 
-
 They are used to make storing the voxel data more efficient. Luckily the engine handles all of this stuff for you so you don't have to worry too much about it. 
 
-## Voxel Objects
+## Voxel Objects And Data
 
-The voxel ids encoded into the chunk data point to different objects for different threads. In the `DVEB` thread they point to objects that implement the `VoxelBuilderThreadObject` interface. In the `DVEW` and `DVEP` thread the id points to objects that are of the type `VoxelData`. 
- 
-
-
-
-
+The voxel ids encoded into the chunk data point to different objects for different threads. In the `DVEC` thread they point to objects that implement the `VoxelConstructorObject` type. In the `DVEW` thread the id points to objects that are of the type `VoxelData`. 
