@@ -26,29 +26,33 @@ In order to create a voxel for the engine, you must create an object that is the
 
 |Property| Type |Info|
 |---|---|---|
-| `data` | `VoxelData` | The voxel's data. |
-| `trueShapeId` | number |  A number for the voxel shape. Does not need to be manually set. Just include it in the object. |
-| `hooks` |  Record<`VoxelBuilderThreadHooks`,(`DVEB`: `DivineVoxelEngineBuilder`) => any> | A record of strings mapped to functions. The hooks run on certain events in the `DVEB` thread. |
+| `id` | string | The id for the voxel. |
+| `hooks` |  Record<`VoxelConstructorThreadHooks`,(`DVEB`: `DivineVoxelEngineBuilder`) => any> | A record of strings mapped to functions. The hooks run on certain events in the `DVEC` thread. |
 | `process` | (`data`: `VoxelProcessData`, `DVEB`: `DivineVoxelEngineBuilder`) => void | A function that is called when processing a voxel for building a chunk mesh. |  
+| `cullFace` | (`data`: `CullFaceOverride`) => boolean \| undefined | A function that is used to override face culling. |  
+| `aoOverRide` | (`data`: `AOAddOverride`) => boolean \| undefined | A function that is used to override AO. |  
+
+
+For more info about override functions see [ShapeOverrides](/Divine-Star-Software/DivineVoxelEngine/wiki/Shape-Overrides)
 
 ## Voxel Process Data
 |Property | Type | Info |
 |---|---|---|
 | `exposedFaces` | number[] |An array of 0/1 numbers for the six faces that represent whether or not they are exposed. |
 | `faceStates` | number[] |An array of 0/1 numbers for the six faces that represent whether or not the faces mesh quad should be flipped for smooth lighting | 
-| `voxelState` | string | The string ID for the voxel's state. |
-| `voxelData` | number |The data from the chunk for the voxel. It is the encoded byte data. |
+| `textureRotations` | number[] | An array of texture rotations for each cardinal direction. Rotations being `0`, `90`, `180`, `270`, or `360`.   | 
+| `voxelState` | number | The number of the voxel state. |
+| `level` | number | The number that defiens the voxel's current level.  |
+| `levelState` | number | The number that defiens the voxel's level state.  |
+| `voxelShapeState` | number | The number that defiens the voxel's current shape state.  |
 | `aoTemplate` | number[] | The template being created for the ambient occlusion shading. |
 | `lightTemplate` | number[] |The template being created for the lighting shading. |
 | `uvTemplate` | number[] |The template being created for UV mapping of the mesh. |
 | `shapeTemplate` |number[] | The template being created that represents the numbered version of the shapeId for each voxel. |
 | `shapeStateTemplate` |number[] | The template being created that represents the shape states that will be passed to the voxel shape. |
-| `chunkX` | number |The current chunk X position. |
-| `chunkY` | number |TThe current chunk Y position. |
-| `chunkZ` | number |TThe current chunk Z position. |
-| `x` | number |TThe current x position relative to the chunk. |
-| `y` | number |TThe current y position relative to the chunk. |
-| `z` | number |TThe current z position relative to the chunk. |
+| `x` | number |TThe current x position. |
+| `y` | number |TThe current y position. |
+| `z` | number |TThe current z position. |
 
 In the process function, the UVS for each face that will be represented must be added to the UV template. 
 To run the default sun light, AO shading, color, and RGB lighting run:
@@ -56,71 +60,69 @@ To run the default sun light, AO shading, color, and RGB lighting run:
   DVEB.voxelHelper.processVoxelLight(data, this);
 ```
 
-Also in the process function, you must provide the current shape id for the voxel. To pass it the default id just do:
-```ts
-  data.shapeTemplate.push(this.trueShapeId);
-```
-
-If you want to override them you must push data onto the correct templates. 
 
 Here is an example voxel set up. 
 
 #### VoxelData
 
 ```ts
-import type { VoxelData } from "dist/Meta/index";
+import type { VoxelData } from "/dist/Meta/index";
 
-export const DebugBoxVoxelData: VoxelData = {
- name: "Debug Box",
+export const DreamLampVoxelData: VoxelData = {
+ name: "Dream Lamp",
  shapeId: "Box",
- id: "dve:debugbox",
+ id: "dve:dreamlamp",
  substance: "solid",
- defaultState: ["dve:debugbox", 0],
  lightSource: true,
- lightValue: 0b1111_1111_1111_1111,
+ lightValue: 0b1111_0000_1111_0000,
+ material : "stone",
+ hardnress : 1000,
+ physics: {
+  collider: "Box",
+  checkCollisions: true,
+ },
 };
-
 ```
 
 #### VoxelBuilderThreadObject
 
 ```ts
-import type { VoxelBuilderThreadObject } from "dist/Meta/index";
-import { DebugBoxVoxelData } from "./DebugBox.voxel.data.js";
-
-export const DebugBoxVoxelBuilderThread: VoxelBuilderThreadObject = {
- data: DebugBoxVoxelData,
- trueShapeId: 1,
- hooks: {},
- process (data, DVEB) {
-  let topUV = DVEB.textureManager.getTextureUV("solid", "debug", "top");
-  let bottomUV = DVEB.textureManager.getTextureUV("solid", "debug", "bottom");
-  let northUV = DVEB.textureManager.getTextureUV("solid", "debug", "north");
-  let southUV = DVEB.textureManager.getTextureUV("solid", "debug", "south");
-  let eastUV = DVEB.textureManager.getTextureUV("solid", "debug", "east");
-  let westUV = DVEB.textureManager.getTextureUV("solid", "debug", "west");
-
+import type { VoxelData } from "/dist/Meta/index";
+let uv = 0;
+export const DreamLampVoxelBuilderThread: VoxelConstructorObject = {
+ id: "dve:dreamlamp",
+ hooks: {
+  texturesRegistered: (DVEB) => {
+   uv = DVEB.textureManager.getTextureUV("solid", "dreamlamp");
+  },
+ },
+ process: function (data, DVEB) {
   if (data.exposedFaces[0]) {
-   data.uvTemplate.push(topUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[1]) {
-   data.uvTemplate.push(bottomUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[2]) {
-   data.uvTemplate.push(westUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[3]) {
-   data.uvTemplate.push(eastUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[4]) {
-   data.uvTemplate.push(northUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
   if (data.exposedFaces[5]) {
-   data.uvTemplate.push(southUV);
+   data.uvTemplate.push(uv);
+   data.overlayUVTemplate.push(0, 0, 0, 0);
   }
-  data.shapeTemplate.push(this.trueShapeId);
-  data.shapeStateTemplate.push(0);
-  DVEB.voxelHelper.processVoxelLight(data, this.data);
+
+  DVEB.processor.processVoxelLight(data);
  },
 };
 
