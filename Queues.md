@@ -23,12 +23,12 @@ If it returns `0` it will get run in, if it returns `1` it will be added back to
 | ---- | --- | --- | --- |
 | `addToRGBUpdateQue`       | `x` : number, `y` : number, `z`:number | void    | Adds a voxel to the RGB light update queue.     |                         
 | `addToRGBRemoveQue`       | `x` : number, `y` : number, `z`:number | void    | Adds a voxel to the RGB light remove queue. |                              
-| `runRGBUpdateQue`         || void    | Run the RGB light update queue.|                                         
-| `runRGBRemoveQue`         || void    | Run the RGB light remove queue. |                                      
+| `runRGBUpdateQue`         | filter: `QueueFilter` | void    | Run the RGB light update queue.|                                         
+| `runRGBRemoveQue`         | filter: `QueueFilter` | void    | Run the RGB light remove queue. |                                      
 | `awaitAllRGBLightUpdates` || Promise | Returns a promise that will resolve when all RGB light updates are done. |
 | `awaitAllRGBLightRemove`  || Promise | Returns a promise that will resolve when all RGB light removes are done. |
-| `areRGBLightUpdatesAllDone`  || Promise | boolean | Returns true if all RGB light updates are done. |
-| `areRGBLightRemovesAllDone`  || Promise | boolean | Returns true if all RGB light removes are done. |
+| `areRGBLightUpdatesAllDone`  || boolean | Returns true if all RGB light updates are done. |
+| `areRGBLightRemovesAllDone`  || boolean | Returns true if all RGB light removes are done. |
 
 ### Sun Light
 
@@ -36,12 +36,12 @@ If it returns `0` it will get run in, if it returns `1` it will be added back to
 | ---- | --- | --- | --- |
 | `addToSunLightUpdateQue`       | `x` : number, `y` : number, `z`:number | void    | Adds a voxel to the sunlight update queue.     |                         
 | `addToSunLightRemoveQue`       | `x` : number, `y` : number, `z`:number | void    | Adds a voxel to the sunlight remove queue. |                              
-| `runSunLightUpdateQue`         || void    | Run the sunlight update queue.|                                         
-| `runSunLightRemoveQue`         || void    | Run the sunlight remove queue. |                                      
+| `runSunLightUpdateQue`         | filter: `QueueFilter` | void    | Run the sunlight update queue.|                                         
+| `runSunLightRemoveQue`         | filter: `QueueFilter` | void    | Run the sunlight remove queue. |                                      
 | `awaitAllSunLightUpdates` || Promise | Returns a promise that will resolve when all sunlight updates are done. |
 | `awaitAllSunLightRemove`  || Promise | Returns a promise that will resolve when all sunlight removes are done. |
-| `areSunLightUpdatesAllDone`  || Promise | boolean | Returns true if all sunlight updates are done. |
-| `areSunLightRemovesAllDone`  || Promise | boolean | Returns true if all sunlight removes are done. |
+| `areSunLightUpdatesAllDone`  || boolean | Returns true if all sunlight updates are done. |
+| `areSunLightRemovesAllDone`  || boolean | Returns true if all sunlight removes are done. |
 
 ### Sun Light Propagation
 
@@ -49,6 +49,38 @@ If it returns `0` it will get run in, if it returns `1` it will be added back to
 | ---- | --- | --- | --- |
 | `addWorldColumnToSunLightQue`       | `x` : number, `z`:number | void    | Adds a world column to the sunlight propagation queue.     |                         
 | `runWorldColumnSunLightAndUpateQue` || Promise | Returns a promise that will resolve when all sunlight propagation for world columns are done. |
+
+
+
+> ## ⚠️ The following queues are for work-in-progress features.
+
+### Flow 
+
+| Property                  | Arguments                              | Returns | Info |                                                                    
+| ---- | --- | --- | --- |
+| `addToFlowRunQue`       | `x` : number, `y` : number, `z`:number | void    | Adds a voxel to the flow run update queue.     |                         
+| `addToFlowRemoveQue`       | `x` : number, `y` : number, `z`:number | void    | Adds a voxel to the flow remove queue. |                              
+| `runFlowRuneQue`         | filter: `QueueFilter`  | void    | Run the flow run update queue.|                                         
+| `runFlowRemoveQue`         | filter: `QueueFilter`  | void    | Run the flow remove queue. |                                      
+| `awaitAllFlowRuns` || Promise | Returns a promise that will resolve when all flow runs are done. |
+| `awaitAllFlowRemoves`  || Promise | Returns a promise that will resolve when all flow removes are done. |
+| `areFlowRunsAllDone`  ||  boolean | Returns true if all flow runs are done. |
+| `areFlowRemovesAllDone`  ||  boolean | Returns true if all flow removes are done. |
+
+
+### Multi-Threaded World Generation 
+
+The queue is populated when you call the `generate` function on `DVEW`.
+
+```ts
+DVEW.generation(0,0);
+await DVEW.queues.awaitAllGenerationsToBeDone();
+```
+
+| Property                  | Arguments                              | Returns | Info |                                                                    
+| ---- | --- | --- | --- |                                 
+| `awaitAllGenerationsToBeDone` || Promise | Returns a promise that will resolve when all world columns are generated. |
+
 
 
 
