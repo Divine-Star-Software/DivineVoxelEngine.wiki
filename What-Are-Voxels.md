@@ -55,10 +55,10 @@ First 32 bits.
 Second 32 bits.
 |Property| Bits | Info|Range|
 |---|---|---|---|
-| `level` | 4 | The level of the voxel (primarly used for water flow).| 0 - 15 |
-| `level state` | 2 | The level of the voxel (primarly used for water flow).| 0 - 3 |
-| `shape state` | 10 | The shape state for the voxel.| 0 - 1024 |
-| `dual voxel id` | 16 | The true udal voxel id.| 0 - 65535 |
+| `level` | 4 | The level of the voxel (primarily used for water flow).| 0 - 15 |
+| `level state` | 2 | The level of the voxel (primarily used for water flow).| 0 - 3 |
+| `shape state` | 10 | The shape state for the voxel.| 0 - 1023 |
+| `dual voxel id` | 16 | The true dual voxel id.| 0 - 65535 |
 
 ## Voxel Palettes
 
