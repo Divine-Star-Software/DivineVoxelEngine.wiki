@@ -44,22 +44,22 @@ Given the format of the data, we can store 65,536 voxels for any given voxel pal
 The raw voxel data also has another 32 bit half for storing level, level state, shape state, and the other voxel id for dual voxels. 
 
 First 32 bits. 
-|Property| Bits | Info|
+|Property| Bits | Info| Range|
 |---|---|---|
-| `sun light` | 4 | The sun light value for the voxel. 0 - 15 |
-| `red light` | 4 | The red light value for the voxel. 0 - 15 |
-| `green light` | 4 | The green light value for the voxel. 0 - 15 |
-| `blue light` | 4 | The blue light value for the voxel. 0 - 15 |
-| `voxel id` | 16 | The true voxel id. 0 - 65535 |
+| `sun light` | 4 | The sun light value for the voxel.| 0 - 15 |
+| `red light` | 4 | The red light value for the voxel.| 0 - 15 |
+| `green light` | 4 | The green light value for the voxel. |0 - 15 |
+| `blue light` | 4 | The blue light value for the voxel|. 0 - 15 |
+| `voxel id` | 16 | The true voxel id.| 0 - 65535 |
 
 
 Second 32 bits. 
-|Property| Bits | Info|
+|Property| Bits | Info|Range|
 |---|---|---|
-| `level` | 4 | The level of the voxel (primarily used for water flow) 0 - 15 |
-| `level state` | 2 | The level state of the voxel (primarily used for water flow). 0 - 3 |
-| `shape state` | 10 | The shape state for the voxel. 0 - 1024 |
-| `dual voxel id` | 16 | The true dual voxel id. 0 - 65535  |
+| `level` | 4 | The level of the voxel (primarly used for water flow)| 0 - 15 |
+| `level state` | 2 | The level of the voxel (primarly used for water flow).| 0 - 3 |
+| `shape state` | 10 | The shape state for the voxel.| 0 - 1024 |
+| `dual voxel id` | 16 | The true udal voxel id.| 0 - 65535  |
 
 ## Voxel Palettes
 
