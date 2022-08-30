@@ -53,7 +53,7 @@
 ### FX Thread
 - [About](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
 
-### Other
+#### Other
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
 - [Contributions & Code Style Guide](/Divine-Star-Software/DivineVoxelEngine/wiki/Contributions-&-Code-Style-Guide)
