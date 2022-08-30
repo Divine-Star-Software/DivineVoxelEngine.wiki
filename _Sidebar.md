@@ -38,6 +38,21 @@
 - [Shape Overrides](/Divine-Star-Software/DivineVoxelEngine/wiki/Shape-Overrides)
 - [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
 - [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
+
+## Optional Threads
+
+### Rich World Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Rich-World-Thread)
+
+### Nexus Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Nexus-Thread)
+
+### Data Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Thread)
+
+### FX Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
+
 ### Other
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
