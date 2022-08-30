@@ -8,9 +8,8 @@ Below are their ids and other info.
 | Box | A box or cube. Defined as 1x1x1 meters. | 6 |
 | HalfBox| Same as the box but cut in half. | 6 |
 | FullBoxDiagonalIntersection | Two double-sided faces that create a diagonal cross. Useful for plants. | 2 | 
-
-
-## Fluid Shapes
-| ID |  Description | Faces |
-| --- | --- | --- |
+| Stair | Stair-like shape. | variable |
+| Pabel | A flat-face panel that clings to the wall. | 2 |
 | FluidSourceBlock | A source block for fluid. The top face is double-sided. | 6 |
+
+
