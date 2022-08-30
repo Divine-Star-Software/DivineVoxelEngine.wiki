@@ -9,7 +9,7 @@ Below are their ids and other info.
 | HalfBox| Same as the box but cut in half. | 6 |
 | FullBoxDiagonalIntersection | Two double-sided faces that create a diagonal cross. Useful for plants. | 2 | 
 | Stair | Stair-like shape. | variable |
-| Pabel | A flat-face panel that clings to the wall. | 2 |
+| Panel | A flat-face panel that clings to the wall. | 2 |
 | FluidSourceBlock | A source block for fluid. The top face is double-sided. | 6 |
 
 
