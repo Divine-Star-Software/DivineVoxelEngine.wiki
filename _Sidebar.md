@@ -46,7 +46,6 @@
 - [What are voxels?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxels)
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
-- [Use Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Voxels)
 ### Regions
 - [What are regions?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
 ### Columns
