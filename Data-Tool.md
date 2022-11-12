@@ -54,3 +54,13 @@ let logData = `> raw : ${dataTool.data.raw}
 | `isBarrier` | | `boolean`  | Returns true if the voxel is a barrier. |
 | `isSamevoxel` | x : `number`, y : `number`,z : `number`| `boolean`  |  Returns true if the current voxel and the one at the given XYZ position are the same. |
 
+## Constructor Data Tool
+The `ConstructorDataTool` has the same properties as the normal `DataTool`. 
+
+It can only be used in the `Constructor`. 
+
+Here are its extra functions: 
+| Function | Arguments | Returns | Note | 
+|----------|-----------|---------|------|
+| `getVoxelShapeObj` | | `VoxelShapeInterface`| Returns the shape object for the current voxel. | 
+| `getVoxelObj` | | `VoxelConstructorObject`| Returns the voxel constructor object for the current voxel. | 
