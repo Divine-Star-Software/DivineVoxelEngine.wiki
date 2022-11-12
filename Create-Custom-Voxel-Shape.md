@@ -129,9 +129,6 @@ export const BoxVoxelShape: VoxelShapeInterface = {
     data.neighborVoxel.getVoxelShapeObj().id
    ](data);
   }
-  if (data.neighborVoxel.getVoxelShapeObj().id == "Stair") {
-   return stairCull(data);
-  }
   return data.default;
  },
  aoAddOverride(data) {
@@ -140,21 +137,8 @@ export const BoxVoxelShape: VoxelShapeInterface = {
     data
    );
   }
-  const neighborShape = data.neighborVoxel.getVoxelShapeObj();
-  if (neighborShape.id == "HalfBox") {
-   if (data.neighborVoxel.getShapeState() == 0) {
-    return false;
-   }
-  }
-  if (neighborShape.id == "Box") {
-   return true;
-  }
-  if (neighborShape.id == "Panel") {
-   return false;
-  }
   return data.default;
  },
-
  registerShapeAOFlipOverride(shapeId, func) {
   this.aoAddOverrideFunctions[shapeId] = func;
  },
@@ -191,61 +175,4 @@ export const BoxVoxelShape: VoxelShapeInterface = {
  },
 };
 
-const stairCullFunctions: Record<
- DirectionNames,
- (data: FaceDataOverride) => boolean
-> = {
- top: (data) => {
-  const neighborVoxelShapeState = data.neighborVoxel.getShapeState();
-  if (
-   (neighborVoxelShapeState >= 0 && neighborVoxelShapeState <= 3) ||
-   (neighborVoxelShapeState >= 8 && neighborVoxelShapeState <= 11)
-  ) {
-   return false;
-  }
-  return true;
- },
- bottom: (data) => {
-  const neighborVoxelShapeState = data.neighborVoxel.getShapeState();
-  if (
-   (neighborVoxelShapeState >= 4 && neighborVoxelShapeState <= 7) ||
-   (neighborVoxelShapeState >= 12 && neighborVoxelShapeState <= 15)
-  ) {
-   return false;
-  }
-  return true;
- },
- east: (data) => {
-  const neighborVoxelShapeState = data.neighborVoxel.getShapeState();
-  if (neighborVoxelShapeState == 1 || neighborVoxelShapeState == 5)
-   return false;
-  return true;
- },
- west: (data) => {
-  const neighborVoxelShapeState = data.neighborVoxel.getShapeState();
-  if (neighborVoxelShapeState == 3 || neighborVoxelShapeState == 7)
-   return false;
-  return true;
- },
- north: (data) => {
-  const neighborVoxelShapeState = data.neighborVoxel.getShapeState();
-  if (neighborVoxelShapeState == 0 || neighborVoxelShapeState == 4)
-   return false;
-  return true;
- },
- south: (data) => {
-  const neighborVoxelShapeState = data.neighborVoxel.getShapeState();
-  if (neighborVoxelShapeState == 2 || neighborVoxelShapeState == 6)
-   return false;
-  return true;
- },
-};
-const stairCull = (data: FaceDataOverride) => {
- return stairCullFunctions[data.face](data);
-};
-Footer
-© 2022 GitHub, Inc.
-Footer navigation
-[Terms](https://docs.github.com/en/github/site-policy/github-terms-of-service)
-[Privacy](https://docs.github.com/en/github/site-policy/github-privacy-statement)
 ```
