@@ -68,6 +68,6 @@ tasks.voxelUpdate.paint.add(x,y,z,brush.getRaw());
 ```
 | Tasks | Add Arguments | Note | 
 |----------|-----------|------|
-| `erease` | x : `number`, y : `number`, z : `number`, radius : `number` | Adds the given xyz position to the erase tasks queue. | 
-| `paint` | x : `number`, y : `number`, z : `number`, radius : `number` | Adds the given xyz position and raw voxel data to the paint tasks queue. | 
+| `erease` | x : `number`, y : `number`, z : `number` | Adds the given xyz position to the erase tasks queue. | 
+| `paint` | x : `number`, y : `number`, z : `number`, data : `number[]` | Adds the given xyz position and raw voxel data to the paint tasks queue. | 
 
