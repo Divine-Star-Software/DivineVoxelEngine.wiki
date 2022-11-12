@@ -16,7 +16,6 @@ _Note: Textures must be the same width and height._
 Properties for `world`.
 |Property| Type| Info|
 |---|---|---|
-| `voxelPaletteMode` | "global" | "per-region" | The voxel palette mode for finding the true id of voxels. |
 | `maxX` | number \| Infinity | The max X range for the world. |
 | `minX` | number \| -Infinity | The min X range for the world. |
 | `maxZ` | number \| Infinity | The max Z range for the world. |
