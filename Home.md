@@ -9,7 +9,7 @@
 ---
 
 ## Wiki 
-Currently, the Wiki is being updated for release Alpha 1.2. 
+Currently, the Wiki is being updated for release Alpha 1.2.4. 
 
 The best way to learn how to use the engine is to check out the examples in the **TestWolrds** folder which is inside the **electron** folder..
 
