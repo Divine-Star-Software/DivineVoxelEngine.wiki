@@ -25,7 +25,14 @@ let logData = `> raw : ${dataTool.data.raw}
 | Function | Arguments | Returns | Note | 
 |----------|-----------|---------|------|
 | `setDimension` | dimensionId :  `string` | `self`  | Sets the current dimension to load data in from. |      |
-| `loadIn` | x : number, y : `number`,z : `number`| `boolean`  |  Loads in the given XYZ position. Returns false if it failed to load in. |
+| `loadIn` | x : `number`, y : `number`,z : `number`| `boolean`  |  Loads in the given XYZ position. Returns false if it failed to load in. |
+| `commit` | heightMapUpdate : `1` \| `2` \| `0` = 0 | `self` | Commits the raw voxel data to the set XYZ position. For `heightMapUpdate` use `1` for adding a voxel and use `2` for removing a voxel. Use `0` for when you only change properties of a voxel.  |
+| `setSecondary` | `boolean` | `self `| If set to true the data tool will load and set data for the secondary voxel. |
+| `loadInRaw` | rawData : `number[]` | `void` | Load in raw voxel data directly. |
+| `getId` | base ?: `boolean` = false | `number`  | Returns the voxels numeric id. If `base` is set to true it will return the base id. |
+| `getStringId` |   | `string`  | Returns the voxels string id. |
+| `setId` | id : `number` | `self`  | Sets the id for the current voxel. |
+| `isRenderable` | | `boolean`  | Returns true if the current voxel is able to be rendered into a mesh. |
 | `getLight` | | `number`  | Returns the current light value. |
 | `setLight` | | `number`  | Sets the current light value. |
 | `getLevel` | | `number`  | Returns the current level value. |
@@ -34,4 +41,16 @@ let logData = `> raw : ${dataTool.data.raw}
 | `setLevelState` | | `number`  | Sets the current level state value. |
 | `getShapeState` | | `number`  | Returns the current shape state value. |
 | `setShapeState` | | `number`  | Sets the current shape state value. |
+| `getShapeId` | | `number`  | Returns the numeric shape id of the voxel. |
+| `isLightSource` | | `boolean`  | Returns true if the current voxel is a light source. |
+| `getLightSourceValue` | | `number`  | Returns light source value if the voxel is a light source. |
+| `getSubstance` | | `VoxelSubstanceType`  | Returns voxels substance type. |
+| `getTemplateSubstance` | | `VoxelTemplateSubstanceType`  | Returns voxels template substance type. |
+| `getState` | | `number`  | Returns the current voxels state. |
+| `isRich` | | `boolean`  | Returns true if the current voxel is a rich voxel. |
+| `setAir` | | `self`  | Turns the current voxel into air. |
+| `isAir` | | `boolean`  | Returns true if the voxel is air. |
+| `setBarrier` | | `self`  | Turns the current voxel into a barrier. |
+| `isBarrier` | | `boolean`  | Returns true if the voxel is a barrier. |
+| `isSamevoxel` | x : `number`, y : `number`,z : `number`| `boolean`  |  Returns true if the current voxel and the one at the given XYZ position are the same. |
 
