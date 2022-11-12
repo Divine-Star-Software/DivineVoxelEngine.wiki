@@ -52,8 +52,6 @@
 - [What are columns](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-columns%3F)
 ### Chunks
 - [What is a chunk?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
-- [Create Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Chunks)
-- [Build Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Build--Chunks)
 ## Multi-Threading 
 - [Data Sync](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Sync)
 
