@@ -5,7 +5,7 @@ It can be used to fill columns with sunlight for global illumination and trigger
 
 
 ```ts
-const tasks = new TaskTool();
+const tasks = TaskTool();
 for (let x = startX; x < endX; x += 16) {
  for (let z = startZ; z < endZ; z += 16) {
   WorldGen.generateWorldColumn(x, z);
