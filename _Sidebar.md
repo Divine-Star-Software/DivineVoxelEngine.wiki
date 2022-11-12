@@ -17,7 +17,7 @@
 
 ## Tools
 
-- [About Tools](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
+- [About Tools](/Divine-Star-Software/DivineVoxelEngine/wiki/About-Tools)
 - [Brush Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
 - [Task Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Task-Tool)
 - [Data Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Tool)
