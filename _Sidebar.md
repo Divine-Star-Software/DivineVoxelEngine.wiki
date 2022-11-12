@@ -22,6 +22,14 @@
 
 #### FX Thread
 - [About](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
+
+## Tools
+
+- [Brush Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
+- [Task Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Task-Tool)
+- [Data Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Tool)
+- [Builder Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Builder-Tool)
+
 ## Renderer 
 ### Textures
 - [How do I use textures?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
