@@ -22,7 +22,7 @@
 
 #### FX Thread
 - [About](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
-## Render Thread
+## Renderer 
 ### Textures
 - [How do I use textures?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
 - [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
