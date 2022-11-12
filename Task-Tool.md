@@ -33,11 +33,11 @@ tasks.light.worldSun.add(x,z);
 ```
 | Tasks | Add Arguments | Note | 
 |----------|-----------|------|
-| `rgb`.`update` | x : `number`, y : `number`, z : `number` | Adds the xyz position to the RGB light update tasks queue. | 
-| `rgb`.`remove` | x : `number`, y : `number`, z : `number`  | Adds the xyz position to the RGB light remove tasks queue. |
-| `sun`.`update` | x : `number`, y : `number`, z : `number` | Adds the xyz position to the sunlight update tasks queue. | 
-| `sun`.`remove` | x : `number`, y : `number`, z : `number`  | Adds the xyz position to the sunlight remove tasks queue. | 
-| `worldSun` | x : `number`, z : `number`, y : `number` = 0  | Adds the column at the given xyz position to the world sun tasks queue. | 
+| `rgb`.`update` | x : `number`, y : `number`, z : `number` | Adds the XYZ position to the RGB light update tasks queue. | 
+| `rgb`.`remove` | x : `number`, y : `number`, z : `number`  | Adds the XYZ position to the RGB light remove tasks queue. |
+| `sun`.`update` | x : `number`, y : `number`, z : `number` | Adds the XYZ position to the sunlight update tasks queue. | 
+| `sun`.`remove` | x : `number`, y : `number`, z : `number`  | Adds the XYZ position to the sunlight remove tasks queue. | 
+| `worldSun` | x : `number`, z : `number`, y : `number` = 0  | Adds the column at the given XYZ position to the world sun tasks queue. | 
 ### Flow
 ```ts
 tasks.flow.update.add(x,y,z);
@@ -60,7 +60,7 @@ tasks.explosion.add(x,y,z);
 ```
 | Tasks | Add Arguments | Note | 
 |----------|-----------|------|
-| `explosion` | x : `number`, y : `number`, z : `number`, radius : `number` | Adds the given xyz position and radius to the explosion tasks queue. | 
+| `explosion` | x : `number`, y : `number`, z : `number`, radius : `number` | Adds the given XYZ position and radius to the explosion tasks queue. | 
 ### Voxel Update
 ```ts
 tasks.voxelUpdate.erease.add(x,y,z);
@@ -68,6 +68,6 @@ tasks.voxelUpdate.paint.add(x,y,z,brush.getRaw());
 ```
 | Tasks | Add Arguments | Note | 
 |----------|-----------|------|
-| `erease` | x : `number`, y : `number`, z : `number` | Adds the given xyz position to the erase tasks queue. | 
-| `paint` | x : `number`, y : `number`, z : `number`, data : `number[]` | Adds the given xyz position and raw voxel data to the paint tasks queue. | 
+| `erease` | x : `number`, y : `number`, z : `number` | Adds the given XYZ position to the erase tasks queue. | 
+| `paint` | x : `number`, y : `number`, z : `number`, data : `number[]` | Adds the given XYZ position and raw voxel data to the paint tasks queue. | 
 
