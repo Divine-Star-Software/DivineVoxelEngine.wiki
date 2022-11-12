@@ -3,7 +3,7 @@ The easiest way to get started is to download the repo and check out the Electio
 
 Since the repo does not include the node modules just make sure to do this:
 ```console
-cd electron
+cd tests/electron
 npm i -D
 npm run start
 ```
