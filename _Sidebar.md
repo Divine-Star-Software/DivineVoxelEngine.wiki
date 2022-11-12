@@ -49,9 +49,9 @@
 ### Regions
 - [What are regions?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
 ### Columns
-- [What are columns](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-columns%3F)
+- [What are columns?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-columns%3F)
 ### Chunks
-- [What is a chunk?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
+- [What are chunks?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
 ## Multi-Threading 
 - [Data Sync](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Sync)
 
