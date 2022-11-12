@@ -10,21 +10,14 @@
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
 - [Enable & Disable Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/Enable-&-Disable-Lighting)
 ### Optional Features
-
-#### Rich World Thread
-- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Rich-World-Thread)
-
-#### Nexus Thread
-- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Nexus-Thread)
-
-#### Data Thread
-- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Thread)
-
-#### FX Thread
-- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
+- [Rich World Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Rich-World-Thread)
+- [Nexus Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Nexus-Thread)
+- [Data Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Thread)
+- [FX Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
 
 ## Tools
 
+- [About Tools](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
 - [Brush Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
 - [Task Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Task-Tool)
 - [Data Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Tool)
