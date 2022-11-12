@@ -10,6 +10,12 @@
 - [Use Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
+- [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
+- [Built-In Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Built-In-Voxel-Shapes)
+- [Create Custom Voxel Shape](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Custom-Voxel-Shape)
+- [Shape Overrides](/Divine-Star-Software/DivineVoxelEngine/wiki/Shape-Overrides)
+- [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
+- [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
 ## Tools
 - [About Tools](/Divine-Star-Software/DivineVoxelEngine/wiki/About-Tools)
 - [Brush Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
@@ -31,14 +37,6 @@
 - [Constructor Queues](/Divine-Star-Software/DivineVoxelEngine/wiki/Queues)
 ### Lighting
 - [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
-
-### Voxel Shapes
-- [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
-- [Built-In Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Built-In-Voxel-Shapes)
-- [Create Custom Voxel Shape](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Custom-Voxel-Shape)
-- [Shape Overrides](/Divine-Star-Software/DivineVoxelEngine/wiki/Shape-Overrides)
-- [Register Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Custom-Voxel-Shapes)
-- [Use Custom Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Use-Custom-Voxel-Shapes)
 
 ## World Data
 ### Voxels
