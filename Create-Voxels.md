@@ -1,4 +1,4 @@
-In order to create a voxel for the engine, you must create an object that is the type `VoxelData` and an object that is the type `VoxelBuilderThreadObject` for the `DVEB` thread.
+In order to create a voxel for the engine, you must create an object that is the type `VoxelData` and an object that is the type `VoxelConstructorObject ` for the `DVEC` thread.
 
 ## Voxel Data Type
 |Property| Type |Info|
