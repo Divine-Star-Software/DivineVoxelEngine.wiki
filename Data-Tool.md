@@ -26,7 +26,7 @@ let logData = `> raw : ${dataTool.data.raw}
 |----------|-----------|---------|------|
 | `setDimension` | dimensionId :  `string` | `self`  | Sets the current dimension to load data in from. |      |
 | `loadIn` | x : `number`, y : `number`,z : `number`| `boolean`  |  Loads in the given XYZ position. Returns false if it failed to load in. |
-| `commit` | heightMapUpdate : `1` \| `2` \| `0` = 0 | `self` | Commits the raw voxel data to the set XYZ position. For `heightMapUpdate` use `1` for adding a voxel and use `2` for removing a voxel. Use `0` for when you only change properties of a voxel.  |
+| `commit` | heightMapUpdate : `1` \| `2` \| `0` = 0 | `self` | Commits the raw voxel data to the current XYZ position. For `heightMapUpdate` use `1` for adding a voxel and use `2` for removing a voxel. Use `0` for when you only change properties of a voxel.  |
 | `setSecondary` | `boolean` | `self `| If set to true the data tool will load and set data for the secondary voxel. |
 | `loadInRaw` | rawData : `number[]` | `void` | Load in raw voxel data directly. |
 | `getId` | base ?: `boolean` = false | `number`  | Returns the voxels numeric id. If `base` is set to true it will return the base id. |
