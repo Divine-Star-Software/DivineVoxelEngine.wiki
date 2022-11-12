@@ -54,12 +54,8 @@
 - [What is a chunk?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
 - [Create Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Chunks)
 - [Build Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/Build--Chunks)
-### Multi-Threading 
+## Multi-Threading 
 - [Data Sync](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Sync)
-
-### World Data & Generation
-- [World Data](/Divine-Star-Software/DivineVoxelEngine/wiki/World-Data)
-
 
 
 ## Other
