@@ -5,6 +5,17 @@
 ## Set Up
 - [Getting Started](/Divine-Star-Software/DivineVoxelEngine/wiki/Getting-Started)
 - [Importing and Initializing](/Divine-Star-Software/DivineVoxelEngine/wiki/Importing-and-Initializing)
+## Voxels & Textures
+- [How do I use textures?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
+- [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
+- [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
+- [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
+## Tools
+- [About Tools](/Divine-Star-Software/DivineVoxelEngine/wiki/About-Tools)
+- [Brush Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
+- [Task Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Task-Tool)
+- [Data Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Tool)
+- [Builder Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Builder-Tool)
 ## Customization
 - [Engine Options](/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
@@ -15,18 +26,6 @@
 - [Data Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Thread)
 - [FX Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
 
-## Tools
-
-- [About Tools](/Divine-Star-Software/DivineVoxelEngine/wiki/About-Tools)
-- [Brush Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Brush-Tool)
-- [Task Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Task-Tool)
-- [Data Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Tool)
-- [Builder Tool](/Divine-Star-Software/DivineVoxelEngine/wiki/Builder-Tool)
-
-## Renderer 
-### Textures
-- [How do I use textures?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
-- [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
 ## Constructor
 - [Constructor Tasks](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Sync)
 - [Constructor Queues](/Divine-Star-Software/DivineVoxelEngine/wiki/Queues)
@@ -44,8 +43,6 @@
 ## World Data
 ### Voxels
 - [What are voxels?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxels)
-- [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
-- [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
 ### Regions
 - [What are regions?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
 ### Columns
