@@ -26,4 +26,12 @@ let logData = `> raw : ${dataTool.data.raw}
 |----------|-----------|---------|------|
 | `setDimension` | dimensionId :  `string` | `self`  | Sets the current dimension to load data in from. |      |
 | `loadIn` | x : number, y : `number`,z : `number`| `boolean`  |  Loads in the given XYZ position. Returns false if it failed to load in. |
+| `getLight` | | `number`  | Returns the current light value. |
+| `setLight` | | `number`  | Sets the current light value. |
+| `getLevel` | | `number`  | Returns the current level value. |
+| `setLevel` | | `number`  | Sets the current level value. |
+| `getLevelState` | | `number`  | Returns the current level state value. |
+| `setLevelState` | | `number`  | Sets the current level state value. |
+| `getShapeState` | | `number`  | Returns the current shape state value. |
+| `setShapeState` | | `number`  | Sets the current shape state value. |
 
