@@ -23,7 +23,7 @@ Please see [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Regi
 After your textures are registered you can access the actual UV information from the `DVEB` thread to pass the actual UV data to the mesher.  
 
 ```ts
-  let uv = DVEB.textureManager.getTextureUV("solid", "dreamlamp");
+  let uv = builder.textureManager.getTextureUV("solid", "dreamlamp");
 ```
 
 **In order to use the texture data you must cache it by using the hook `texturesRegistered`. After the hook is ran all texture data will be cleared.**
@@ -36,11 +36,11 @@ let uv = 0;
 export const DreamLampVoxelConstructorThread: VoxelConstructorObject = {
  id: "dve:dreamlamp",
  hooks: {
-  texturesRegistered: (DVEB) => {
-   uv = DVEB.textureManager.getTextureUV("solid", "dreamlamp");
+  texturesRegistered: (builder) => {
+   uv = builder.textureManager.getTextureUV("solid", "dreamlamp");
   },
  },
- process: function (data, DVEB) {
+ process: function (data, builder) {
   if (data.exposedFaces[0]) {
    data.uvTemplate.push(uv);
    data.overlayUVTemplate.push(0, 0, 0, 0);
@@ -66,7 +66,7 @@ export const DreamLampVoxelConstructorThread: VoxelConstructorObject = {
    data.overlayUVTemplate.push(0, 0, 0, 0);
   }
 
-  DVEB.processor.processVoxelLight(data);
+  builder.processor.processVoxelLight(data);
  },
 };
 
@@ -79,7 +79,7 @@ So, depending on the actual number of faces of the voxel you may have to add mor
 Also in order to access overlay textures you must do this:
 
 ```ts
-const overlayUV = DVEB.textureManager.getTextureUV("fluid", "foam", "top", true);
+const overlayUV = builder.textureManager.getTextureUV("fluid", "foam", "top", true);
 ```
 After that, you can populate the `overlayUVTemplate` with up to four different uvs. 
 Just set them all to `0` if you do not want to add an overlay. 
