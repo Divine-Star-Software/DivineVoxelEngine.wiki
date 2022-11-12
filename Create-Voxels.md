@@ -94,11 +94,11 @@ let uv = 0;
 export const DreamLampVoxelBuilderThread: VoxelConstructorObject = {
  id: "dve:dreamlamp",
  hooks: {
-  texturesRegistered: (DVEB) => {
-   uv = DVEB.textureManager.getTextureUV("solid", "dreamlamp");
+  texturesRegistered: (builder) => {
+   uv = builder.textureManager.getTextureUV("solid", "dreamlamp");
   },
  },
- process: function (data, DVEB) {
+ process: function (data, builder) {
   if (data.exposedFaces[0]) {
    data.uvTemplate.push(uv);
    data.overlayUVTemplate.push(0, 0, 0, 0);
@@ -124,7 +124,7 @@ export const DreamLampVoxelBuilderThread: VoxelConstructorObject = {
    data.overlayUVTemplate.push(0, 0, 0, 0);
   }
 
-  DVEB.processor.processVoxelLight(data);
+  builder.processor.processVoxelLight(data);
  },
 };
 
