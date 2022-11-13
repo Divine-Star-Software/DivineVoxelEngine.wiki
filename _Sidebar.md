@@ -27,31 +27,28 @@
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
 - [Enable & Disable Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/Enable-&-Disable-Lighting)
 ### Optional Features
-- [Rich World Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Rich-World-Thread)
-- [Nexus Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Nexus-Thread)
-- [Data Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Thread)
-- [FX Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
 
-## Constructor
+## Threads
+### Render Thread
+### Constructor Thread
 - [Constructor Tasks](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Sync)
 - [Constructor Queues](/Divine-Star-Software/DivineVoxelEngine/wiki/Queues)
-### Lighting
-- [How does the lighting system work?](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
-
-## World Data
-### Voxels
-- [What are voxels?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxels)
-### Regions
-- [What are regions?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
-### Columns
-- [What are columns?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-columns%3F)
-### Chunks
-- [What are chunks?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
-## Multi-Threading 
+- [Lighting System](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
+### World Data Thread
 - [Data Sync](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Sync)
-
-
-## Other
+### Rich World Data Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Rich-World-Thread)
+### Data Loader Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Thread)
+### Nexus Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Nexus-Thread)
+### FX Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
+### Data
+- [Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxels)
+- [Regions](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
+- [Columns](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-columns%3F)
+- [Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
 
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
