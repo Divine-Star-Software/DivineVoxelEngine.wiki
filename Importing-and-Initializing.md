@@ -65,7 +65,7 @@ This is the basic initialization for the world thread:
 ```ts
 import { DVEW } from "../../../dist/World/DivineVoxelEngineWorld.js";
 import { RegisterVoxels } from "../../Shared/Functions/RegisterVoxelData.js";
-//Make sure to register the voxels before running $INIT
+//register the voxel data
 RegisterVoxels(DVEW);
 await DVEW.$INIT();
 ```
