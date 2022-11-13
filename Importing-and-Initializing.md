@@ -33,7 +33,7 @@ But before you run the `$INIT` function make sure to register the textures befor
 | `constructorWorker` |  string \| Worker[] | The thread for `DVEC`. |
 | `nexusWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVEN`. |
 | `richWorldWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVERW`. |
-| `dataWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVED`. |
+| `dataWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVEDL`. |
 | `fxWorker` | undefined \| string \| Worker | An optional thread. Its object is `DVEFX`. |
 
 You can also pass overrides for the engine settings here as well. Please see : [Engine Options](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
