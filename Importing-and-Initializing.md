@@ -1,16 +1,18 @@
-Divine Voxel Engine runs in four separate contexts. Them being:
+Divine Voxel Engine uses various workers. Here is a list of the ones necessary for the engine to work in a specific context.
 - Render Thread (`DVER`)
   - This is the main thread in the browser. Handles the rendering of the world and connects all threads. 
+  - Can only be used in a browser.
 - Server Thread (`DVES`)
-  - This is the main thread in the Node.js server. Handles and connects all threads.
+  - This is the main thread in the Node.js server. Handles and connects all threads. 
+  - Can only be used for a Node.Js server.
 - World Thread (`DVEW`)
   - This thread handles all the world's data and syncs it between the threads using Shared Array Buffers. 
+  - Needed in all contexts.
 - Constructor Thread (`DVEC`)
-  - This thread handles the actual construction of the visual representation of the world data. 
+  - This thread handles the actual construction of the visual representation of the voxel data. 
   - This thread also handles light updates, water flow, and multi-threaded world generation. 
   - Multiple Workers are needed for this. So, if you create the workers themselves you must create an array of them. 
-
-
+  - Needed in all contexts.
 
 For each part of the engine that runs in a thread, there is an object that you must import and run its `$INIT` function. 
 
