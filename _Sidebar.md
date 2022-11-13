@@ -5,11 +5,14 @@
 ## Set Up
 - [Getting Started](/Divine-Star-Software/DivineVoxelEngine/wiki/Getting-Started)
 - [Importing and Initializing](/Divine-Star-Software/DivineVoxelEngine/wiki/Importing-and-Initializing)
-## Creating And Using Voxels, Voxel Shapes, and Textures
+## Voxels, Voxel Shapes, & Textures
+### Textures
 - [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures)
 - [Use Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
+### Voxels
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
+### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
 - [Built-In Voxel Shapes](/Divine-Star-Software/DivineVoxelEngine/wiki/Built-In-Voxel-Shapes)
 - [Create Custom Voxel Shape](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Custom-Voxel-Shape)
