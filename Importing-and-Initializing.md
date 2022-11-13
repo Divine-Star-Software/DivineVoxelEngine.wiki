@@ -42,16 +42,21 @@ This is the basic initialization for the main thread:
 ```ts
 import { DVER } from "../../dist/Render/DivineVoxelEngineRender.js";
 import { RegisterTexutres } from "../Shared/Functions/RegisterTextures.js";
+//register textures
 RegisterTexutres(DVER);
 //Before the babylon.js scene is created run:
+const workers = SetUpWorkers(
+ import.meta.url,
+ "./World/world.js",
+ "./Constructor/constructor.js",
+);
 await DVER.$INIT({
- worldWorker: "pathToWorldWorkerScript.js",
- builderWorker: "pathToWBuilderWorkerScript.js",
- propagationWorker: "pathPropagationWorkerScript.js",
+ worldWorker: workers.worldWorker,
+ constructorWorker: workers. constructorWorkers,
 });
 
 //After the babylon.js scene is created run:
-await DVER.$SCENEINIT();
+await DVER.$SCENEINIT({ scene: scene });
 ```
 
 ## World Thread Initialization
