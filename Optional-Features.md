@@ -1,3 +1,6 @@
+## Server 
+Allows you to run the engine headless on a Node.js server.
+Please see [Server Thread](/Divine-Star-Software/DivineVoxelEngine/wiki/Server-Thread)
 ## Rich Data
 Allows you to store any kind of data at a given XYZ position in the world.
 
