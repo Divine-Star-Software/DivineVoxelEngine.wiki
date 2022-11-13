@@ -1,6 +1,8 @@
 Divine Voxel Engine runs in four separate contexts. Them being:
 - Render Thread (`DVER`)
-  - This is the main thread in the browser. Handles the rendering of the world. 
+  - This is the main thread in the browser. Handles the rendering of the world and connects all threads. 
+- Server Thread (`DVES`)
+  - This is the main thread in the Node.js server. Handles and connects all threads.
 - World Thread (`DVEW`)
   - This thread handles all the world's data and syncs it between the threads using Shared Array Buffers. 
 - Constructor Thread (`DVEC`)
@@ -14,15 +16,15 @@ For each part of the engine that runs in a thread, there is an object that you m
 
 Please note all `$INIT` functions are async so you must use `await` to ensure that everything works correctly. 
 
-## Render Thread Initialization
+## Render Thread And Server Thread Initialization
 
-For the render thread, you must import the `DVER` object into the main context of the browser. This thread will handle the initialization of all the other threads. Please note if you pass a path it must be relative to the current location of the script. I recommend creating the Workers yourself for production use. 
+For the render thread, you must import the `DVER` or `DVES` object into the main context of the browser or server. The object will handle the initialization of all the other threads. Please note if you pass a path it must be relative to the current location of the script. I recommend creating the Workers yourself for production use. 
 
 Its `$INIT` function will either take a path to the worker's script or the actual Worker objects.
 
 But before you run the `$INIT` function make sure to register the textures beforehand. 
 
-After your Babylon.js `scene` is set up you must pass the scene to the `DVER` `$SCENEINIT` function. 
+
 
 ### `DVER` `$INIT` fucntion paramets. 
 |Property| Type | Note | 
@@ -36,12 +38,13 @@ After your Babylon.js `scene` is set up you must pass the scene to the `DVER` `$
 
 You can also pass overrides for the engine settings here as well. Please see : [Engine Options](https://github.com/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
 
+## Render Thread Initilzation 
+This is the basic initialization for the render thread:
 
-This is the basic initialization for the main thread:
 
 ```ts
-import { DVER } from "../../dist/Render/DivineVoxelEngineRender.js";
-import { RegisterTexutres } from "../Shared/Functions/RegisterTextures.js";
+import { DVER } from "dist/Render/DivineVoxelEngineRender.js";
+import { RegisterTexutres } from "Shared/Functions/RegisterTextures.js";
 //register textures
 RegisterTexutres(DVER);
 //Before the babylon.js scene is created run:
@@ -54,10 +57,30 @@ await DVER.$INIT({
  worldWorker: workers.worldWorker,
  constructorWorker: workers. constructorWorkers,
 });
-
 //After the babylon.js scene is created run:
 await DVER.$SCENEINIT({ scene: scene });
 ```
+After your Babylon.js `scene` is set up you must pass the scene to the `DVER` `$SCENEINIT` function. 
+
+## Server Thread Initilzation 
+This is the basic initialization for the server thread:
+
+```ts
+import { DVES } from "dist/Server/DivineVoxelEngineServer.js";
+const workers = SetUpWorkers(
+ import.meta.url,
+ "./World/world.js",
+ "./Constructor/constructor.js",
+);
+DVES.$INIT({
+ worldWorker: world,
+ constructorWorker: constructors,
+ server : {
+    enabled : true
+ }
+});
+```
+
 
 ## World Thread Initialization
 
