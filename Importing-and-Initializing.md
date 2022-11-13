@@ -26,7 +26,7 @@ But before you run the `$INIT` function make sure to register the textures befor
 
 
 
-### `DVER` `$INIT` fucntion paramets. 
+### `DVER` & `DVES` `$INIT` fucntion paramets. 
 |Property| Type | Note | 
 |---|---|---|
 | `worldWorker` | string \| Worker | The thread for `DVEW`. |
