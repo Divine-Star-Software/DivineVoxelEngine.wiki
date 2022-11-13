@@ -39,6 +39,8 @@
 - [Lighting System](/Divine-Star-Software/DivineVoxelEngine/wiki/How-does-the-lighting-system-work%3F)
 ### World Data Thread
 - [Data Sync](/Divine-Star-Software/DivineVoxelEngine/wiki/Data-Sync)
+### Server Thread
+- [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Server-Thread)
 ### Rich World Data Thread
 - [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Rich-World-Thread)
 ### Data Loader Thread
