@@ -20,7 +20,7 @@ Please note all `$INIT` functions are async so you must use `await` to ensure th
 
 ## Render Thread And Server Thread Initialization
 
-For the render thread, you must import the `DVER` or `DVES` object into the main context of the browser or server. The object will handle the initialization of all the other threads. Please note if you pass a path it must be relative to the current location of the script. I recommend creating the Workers yourself for production use. 
+For the main thread, you must import the `DVER` or `DVES` object into the main context of the browser or server. The object will handle the initialization of all the other threads. Please note if you pass a path it must be relative to the current location of the script. I recommend creating the Workers yourself for production use. 
 
 Its `$INIT` function will either take a path to the worker's script or the actual Worker objects.
 
