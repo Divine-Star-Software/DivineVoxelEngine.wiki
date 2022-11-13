@@ -26,7 +26,7 @@
 - [Engine Options](/Divine-Star-Software/DivineVoxelEngine/wiki/Engine-Options)
 - [Adjust Brightness & Sunlight](/Divine-Star-Software/DivineVoxelEngine/wiki/Adjust-Brightness-and-Sunlight)
 - [Enable & Disable Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/Enable-&-Disable-Lighting)
-### Optional Features
+- [Optional Features](/Divine-Star-Software/DivineVoxelEngine/wiki/Optional-Features)
 
 ## Threads
 ### Render Thread
