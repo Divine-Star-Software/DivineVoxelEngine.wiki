@@ -44,17 +44,23 @@
 - [About](/Divine-Star-Software/DivineVoxelEngine/wiki/Nexus-Thread)
 ### FX Thread
 - [About](/Divine-Star-Software/DivineVoxelEngine/wiki/FX-Thread)
+
 ### Data
+
 - [Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxels)
 - [Regions](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-regions%3F)
 - [Columns](/Divine-Star-Software/DivineVoxelEngine/wiki/What-are-columns%3F)
 - [Chunks](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Chunks)
 
+### Other
+
 - [FAQ](/Divine-Star-Software/DivineVoxelEngine/wiki/FAQ)
 - [Change Log](/Divine-Star-Software/DivineVoxelEngine/wiki/Change-Log)
 - [Contributions & Code Style Guide](/Divine-Star-Software/DivineVoxelEngine/wiki/Contributions-&-Code-Style-Guide)
 - [To Do](/Divine-Star-Software/DivineVoxelEngine/wiki/To-Do)
+
 ### Research
+
 - [Main](/Divine-Star-Software/DivineVoxelEngine/wiki/Research)
 - [Multi-Threading](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Multi---Threading)
 - [Lighting](/Divine-Star-Software/DivineVoxelEngine/wiki/%5BResearch%5D-Lighting)
