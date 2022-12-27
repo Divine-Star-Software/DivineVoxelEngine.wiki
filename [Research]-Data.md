@@ -8,6 +8,7 @@ With a BigInt the engine could store more data about a voxel. Currently, each vo
 - [Node.JS Docs: Zlib](https://nodejs.org/api/zlib.html)
 - [Github: Pako](https://github.com/nodeca/pako)
 - [MDN Docs: Compression Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Compression_Streams_API)
+- [Creating a Region File System for a Voxel Game](https://www.reddit.com/r/gamedev/comments/1s63cn/creating_a_region_file_system_for_a_voxel_game/)
 
 ## Data Structuring
 
