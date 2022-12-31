@@ -1,7 +1,7 @@
 Divine Voxel Engine uses a set of objects known as tools. These tools have their own specific purpose and can have extra methods in different contexts. 
 
  
-## All Tool
+## All Tools
 
 | Name | Purpose |
 |-------|----------|
