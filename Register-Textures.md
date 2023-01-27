@@ -41,11 +41,11 @@ liquid-dream-ether/still-2.png
 liquid-dream-ether/still-3.png
 ```
 
-Here is an example of registering a texture with varations and animations: 
+Here is an example of registering a texture with variations and animations: 
 ```ts
 import type { DivineVoxelEngineRender } from "../../../out/Render/DivineVoxelEngineRender.js";
-export function RegisterTexutres(DVER: DivineVoxelEngineRender) {
-//Override the default locatiom if need be. 
+export function RegisterTextures(DVER: DivineVoxelEngineRender) {
+//Override the default location if need be. 
  DVER.textureManager.defineDefaultTexturePath("assets/textures");
 
  DVER.textureManager.registerTexture("fluid", {
