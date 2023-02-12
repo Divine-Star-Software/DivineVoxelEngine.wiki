@@ -11,6 +11,8 @@
 - [Use Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/How-To-Use-Textures)
 ### Voxels
 - [Create Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Create-Voxels)
+- [Voxel Data](/Divine-Star-Software/DivineVoxelEngine/wiki/Voxel-Data)
+- [Voxel Constructors](/Divine-Star-Software/DivineVoxelEngine/wiki/Voxel-Constructors)
 - [Register Voxels](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Voxels)
 ### Voxel Shapes
 - [What are voxel shapes?](/Divine-Star-Software/DivineVoxelEngine/wiki/What-Are-Voxel-Shapes)
