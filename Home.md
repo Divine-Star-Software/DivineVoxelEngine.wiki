@@ -9,19 +9,9 @@
 ---
 
 ## Wiki 
-Currently, the Wiki is being updated for release Alpha 1.2.4. 
+Currently, the Wiki is being updated for release Alpha 1.3.1. 
 
-The best way to learn how to use the engine is to check out the examples in the **TestWolrds** folder which is inside the **electron** folder.
-
-To just test things download a stable release go into the electron directory and run:
-
-```console
-cd tests/electron
-npm i -S
-npm run start
-```
-
-Once it starts you can explore all the demos by selecting them on the home screen. 
+Check out the [DVE Testing](https://github.com/Divine-Star-Software/DVETesting) repo for up-to-date working examples.
 
 ## About
 - [Features](/Divine-Star-Software/DivineVoxelEngine/wiki/Features)
