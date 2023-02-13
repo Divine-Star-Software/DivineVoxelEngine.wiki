@@ -29,15 +29,15 @@ To keep the code consistent and understandable I follow some guidelines.
 - All files that have an interface must have .interface in the name. 
 - Each function and variable name must make sense and actually describe what it is and what it does. 
 - Do not use classes only use objects unless an object needs to be made more than once. 
-    
+ - Functions with a $ sign are meant to be called only once.
+    - Such is the case with all the main contexts' main managers.
+    - Each has an "$INIT" function. 
+   
 ## Project Structure
 
 - The source code is split up between the different contexts. 
   - The exception is the Fluid Mesh Builder which is nested in the Builder Context folder. Since they are so close together in function.
 - The Meta folder is just for types and interfaces. 
-- Functions with a $ sign are meant to be called only once.
-    - Such is the case with all the main contexts' main managers.
-    - Each has an "$INIT" function. 
 - Important objects are grouped together into a parent object in each context. 
     - Their parent classes for each context are:
         - Divine Voxel Engine - **DVER** - Render Thread
