@@ -1,86 +1,58 @@
-In order to use textures, you must follow some guidelines. 
+You can use the textures you registered with a `VoxelConstructor`. 
 
-Each texture must be the same width and height. That is the limitation of the 2d Texture Array buffer. 
-
-To set the width and height for your textures you can pass this to the `$INIT` function for the main engine:
-```ts
-await DVER.$INIT({
- worldWorkerPath: worldWorker,
- builderWorkerPath: builderWorkers,
- propagationWorker: propagationWorkers,
- textureOptions : {
-     width : 32,
-     height : 32
- }
-});
-```
-
-
-After all of that, you must create your textures and store each of them in a folder. The name of the folder must be its id. 
-
-Please see [Register Textures](/Divine-Star-Software/DivineVoxelEngine/wiki/Register-Textures) for more info.
-
-After your textures are registered you can access the actual UV information from the `DVEB` thread to pass the actual UV data to the mesher.  
+Here is an example of a custom `VoxelConstructor` that grabs the registered texture data and uses it. 
 
 ```ts
-  let uv = builder.textureManager.getTextureUV("solid", "dreamlamp");
-```
+import type { DivineVoxelEngineConstructor } from "../../../out/Constructor/DivineVoxelEngineConstructor";
+export function GetMarkerBox(DVEC: DivineVoxelEngineConstructor) {
+ const textures: number[] = [];
+ DVEC.hooks.texturesRegistered.addToRun((textureMangager) => {
+  for (let i = 0; i < 16; i++) {
+   textures.push(
+    textureMangager.getTextureUV(["#dve_solid", "light-debug", `light-level-${i}`])
+   );
+  }
+ });
 
-**In order to use the texture data you must cache it by using the hook `texturesRegistered`. After the hook is ran all texture data will be cleared.**
+ return DVEC.voxelManager.registerVoxel({
+  id: "dve_markerbox",
+  process(templater) {
+   const uv = textures[templater.currentVoxel.getState()];
 
-You have to populate the UV template for the given chunk in each voxel constructor thread object process function. 
-Here is an example:
-```ts
-import type { VoxelConstructorObject } from "../../../../../out/Meta/index.js";
-let uv = 0;
-export const DreamLampVoxelConstructorThread: VoxelConstructorObject = {
- id: "dve:dreamlamp",
- hooks: {
-  texturesRegistered: (builder) => {
-   uv = builder.textureManager.getTextureUV("solid", "dreamlamp");
+   if (templater.isFaceExpposed("top")) {
+    templater.addUV(textures[uv]).addOverlayUVs([0]);
+   }
+   if (templater.isFaceExpposed("bottom")) {
+    templater.addUV(textures[uv]).addOverlayUVs([0]);
+   }
+   if (templater.isFaceExpposed("east")) {
+    templater.addUV(textures[uv]).addOverlayUVs([0]);
+   }
+   if (templater.isFaceExpposed("west")) {
+    templater.addUV(textures[uv]).addOverlayUVs([0]);
+   }
+   if (templater.isFaceExpposed("south")) {
+    templater.addUV(textures[uv]).addOverlayUVs([0]);
+   }
+   if (templater.isFaceExpposed("north")) {
+    templater.addUV(textures[uv]).addOverlayUVs([0]);
+   }
+   templater.processVoxelLight();
   },
- },
- process: function (data, builder) {
-  if (data.exposedFaces[0]) {
-   data.uvTemplate.push(uv);
-   data.overlayUVTemplate.push(0, 0, 0, 0);
-  }
-  if (data.exposedFaces[1]) {
-   data.uvTemplate.push(uv);
-   data.overlayUVTemplate.push(0, 0, 0, 0);
-  }
-  if (data.exposedFaces[2]) {
-   data.uvTemplate.push(uv);
-   data.overlayUVTemplate.push(0, 0, 0, 0);
-  }
-  if (data.exposedFaces[3]) {
-   data.uvTemplate.push(uv);
-   data.overlayUVTemplate.push(0, 0, 0, 0);
-  }
-  if (data.exposedFaces[4]) {
-   data.uvTemplate.push(uv);
-   data.overlayUVTemplate.push(0, 0, 0, 0);
-  }
-  if (data.exposedFaces[5]) {
-   data.uvTemplate.push(uv);
-   data.overlayUVTemplate.push(0, 0, 0, 0);
-  }
-
-  builder.processor.processVoxelLight(data);
- },
-};
+ });
+}
 
 ```
 
-This information will be sent to the mesher and used to will be used to generate the correct mesh. 
-
-So, depending on the actual number of faces of the voxel you may have to add more or less UVS. 
-
-Also in order to access overlay textures you must do this:
-
+You will only have access to the texture data in the `texturesRegistered` hook. 
+So, just make sure to grab the textures you need and store them how you see fit. 
 ```ts
-const overlayUV = builder.textureManager.getTextureUV("fluid", "foam", "top", true);
+ const textures: number[] = [];
+ DVEC.hooks.texturesRegistered.addToRun((textureMangager) => {
+  for (let i = 0; i < 16; i++) {
+   textures.push(
+    textureMangager.getTextureUV(["#dve_solid", "light-debug", `light-level-${i}`])
+   );
+  }
+ });
 ```
-After that, you can populate the `overlayUVTemplate` with up to four different uvs. 
-Just set them all to `0` if you do not want to add an overlay. 
-
